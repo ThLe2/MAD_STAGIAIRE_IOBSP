@@ -31,7 +31,18 @@
     {
       "code": "defaut",
       "libelle": "Lien sans groupe (adresse actuelle)",
-      "ouverts": ["J1", "J2", "J3"]
+      "ouverts": [
+        "J1",
+        "J2",
+        "J3"
+      ]
+    },
+    {
+      "code": "bnp",
+      "libelle": "BNP",
+      "ouverts": [
+        "J1"
+      ]
     }
   ]
 }
