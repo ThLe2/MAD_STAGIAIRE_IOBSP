@@ -120,7 +120,7 @@ footer{text-align:center;font-size:12px;color:#8A7A85;padding:20px}
 
   function marquer(){
     modifie = true;
-    $('etat-pub').textContent = 'Modifications non publiées.';
+    $('etat-pub').textContent = '⚠ Modifications non publiées — les stagiaires ne les voient pas encore. Cliquez sur « Publier ».';
     $('b-publier').disabled = false;
   }
 
@@ -279,7 +279,7 @@ footer{text-align:center;font-size:12px;color:#8A7A85;padding:20px}
     if(cfg.groupes.some(function(g){return g.code===code;})){ $('etat-groupe').innerHTML='<span class="ko">Ce code existe déjà.</span>'; return; }
     cfg.groupes.push({code:code, libelle: lib || code, ouverts:[]});
     $('ng-code').value=''; $('ng-lib').value='';
-    $('etat-groupe').innerHTML='<span class="ok">Groupe ajouté (aucun livret ouvert). Lien : '+esc(SITE+'?groupe='+code)+'</span>';
+    $('etat-groupe').innerHTML='<span class="ok">Groupe ajouté (aucun livret ouvert). Cochez ses livrets puis cliquez sur « Publier » : son lien ne fonctionnera qu\'après la publication.</span>';
     marquer(); rendreGrille();
   };
 
