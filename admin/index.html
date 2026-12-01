@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Espace stagiaire IOBSP — TMK Performances</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#FAF6F8;color:#3C3C3C}
+header{background:#5E1349;color:#fff;padding:24px}
+header .wm{font-weight:700;letter-spacing:.4px}header .wm span{color:#C77BAA;font-weight:400}
+header h1{margin:8px 0 4px;font-size:24px}header p{margin:0;color:#F1DDE9;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+section{background:#fff;border:1px solid #E8DCE5;border-radius:10px;padding:18px 20px;margin:0 0 18px}
+h2{margin:0 0 12px;font-size:17px;color:#5E1349}
+p.aide{font-size:13px;color:#8A7A85;margin:4px 0 10px;line-height:1.5}
+label{font-size:13px;font-weight:700;color:#5E1349;display:block;margin:8px 0 3px}
+input[type=text],input[type=password],textarea{width:100%;padding:8px 10px;border:1px solid #D9C7D3;border-radius:6px;font:inherit;font-size:14px}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;font-size:14px;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;background:#8C1E70;color:#fff}
+button.sec{background:#F4E6EE;color:#5E1349}
+button.danger{background:#fff;color:#A3263B;border:1px solid #E3B5BE}
+button.danger.arme{background:#A3263B;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.ligne{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.ligne > div{flex:1;min-width:180px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid #EFE4EB;padding:8px 6px;text-align:center;vertical-align:middle}
+th{color:#5E1349;font-size:13px}
+td.g,th.g{text-align:left}
+td.g .code{font-size:12px;color:#8A7A85}
+td.act{white-space:nowrap;text-align:right}
+td.act button{padding:5px 9px;font-size:12px;margin-left:4px}
+input[type=checkbox]{width:18px;height:18px;accent-color:#8C1E70;cursor:pointer}
+.barre{position:sticky;bottom:0;background:#5E1349;color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.barre .etat{font-size:14px}
+.barre button{background:#C9A13B;color:#2B1A00;font-weight:700}
+.ok{color:#2E7D4F}.ko{color:#A3263B}
+.cat{border:1px solid #EFE4EB;border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.cat .ligne > div{min-width:140px}
+.cat .id{font-weight:700;color:#8C1E70}
+.detect{background:#FFF6DF;border:1px solid #E6C770;border-radius:8px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+.cache{display:none}
+footer{text-align:center;font-size:12px;color:#8A7A85;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wm">TMK <span>Performances</span></div><h1>Administration — Espace stagiaire IOBSP</h1><p>Choisir, groupe par groupe, les livrets mis à disposition</p></header>
+<main>
+
+<section id="s-jeton">
+  <h2>1. Accès au dépôt</h2>
+  <p class="aide">Le menu enregistre vos choix dans le fichier <code>livrets.json</code> du dépôt <b>ThLe2/MAD_STAGIAIRE_IOBSP</b>. Il lui faut un jeton GitHub, conservé uniquement dans ce navigateur.<br>
+  Pour en créer un : GitHub → Settings → Developer settings → Personal access tokens → <i>Fine-grained tokens</i> → Generate new token. Repository access : <i>Only select repositories</i> → MAD_STAGIAIRE_IOBSP. Permissions : <i>Contents</i> → <i>Read and write</i>.</p>
+  <div class="ligne">
+    <div><label for="jeton">Jeton GitHub</label><input type="password" id="jeton" autocomplete="off" placeholder="github_pat_…"></div>
+    <button id="b-connexion">Se connecter</button>
+    <button class="sec" id="b-oubli">Oublier le jeton sur ce poste</button>
+  </div>
+  <p class="aide" id="etat-jeton"></p>
+</section>
+
+<div id="corps" class="cache">
+
+<section>
+  <h2>2. Livrets ouverts par groupe</h2>
+  <p class="aide">Cochez les journées à mettre à disposition de chaque groupe, puis cliquez sur « Publier » en bas de page. La page stagiaire est mise à jour une à deux minutes après la publication. Rappel : décocher une journée la retire du menu, mais l'adresse directe du livret reste accessible à qui la connaît.</p>
+  <div style="overflow-x:auto"><table id="grille"></table></div>
+  <h2 style="margin-top:20px;font-size:15px">Ajouter un groupe</h2>
+  <div class="ligne">
+    <div><label for="ng-code">Code (dans le lien)</label><input type="text" id="ng-code" placeholder="ex. bnp3-lille"></div>
+    <div><label for="ng-lib">Libellé affiché</label><input type="text" id="ng-lib" placeholder="ex. BNP 3 — Lille"></div>
+    <button id="b-ajout-groupe">Ajouter le groupe</button>
+  </div>
+  <p class="aide" id="etat-groupe"></p>
+</section>
+
+<section>
+  <h2>3. Catalogue des livrets</h2>
+  <p class="aide">Un livret doit figurer au catalogue pour pouvoir être ouvert à un groupe. Le dossier est celui du dépôt (ex. <code>J4_livret_revision/</code>).</p>
+  <div id="detect"></div>
+  <div id="catalogue"></div>
+  <button class="sec" id="b-ajout-livret">+ Ajouter un livret au catalogue</button>
+</section>
+
+<section>
+  <h2>4. Bandeau d'information</h2>
+  <p class="aide">Affiché en tête de la page stagiaire, pour tous les groupes. Laissez le texte vide pour ne pas afficher de bandeau.</p>
+  <label for="an-titre">Titre</label><input type="text" id="an-titre">
+  <label for="an-texte">Texte</label><textarea id="an-texte"></textarea>
+</section>
+
+</div>
+</main>
+
+<div class="barre cache" id="barre">
+  <span class="etat" id="etat-pub">Aucune modification.</span>
+  <button id="b-publier" disabled>Publier</button>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+
+<script>
+(function(){
+  var DEPOT = 'ThLe2/MAD_STAGIAIRE_IOBSP';
+  var FICHIER = 'livrets.json';
+  var SITE = 'https://thle2.github.io/MAD_STAGIAIRE_IOBSP/';
+  var CLE = 'tmk_mad_stagiaire_iobsp_jeton';
+  var API = 'https://api.github.com/repos/' + DEPOT + '/contents/';
+
+  var cfg = null, sha = null, modifie = false;
+  var $ = function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function jeton(){ try{return localStorage.getItem(CLE)||'';}catch(e){return '';} }
+  function entetes(){ return {'Authorization':'Bearer '+jeton(),'Accept':'application/vnd.github+json'}; }
+  function b64dec(b){ var bin=atob(b.replace(/\n/g,'')); var u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i); return new TextDecoder('utf-8').decode(u); }
+  function b64enc(s){ var u=new TextEncoder().encode(s), bin=''; for(var i=0;i<u.length;i++)bin+=String.fromCharCode(u[i]); return btoa(bin); }
+  function lien(g){ return g.code==='defaut' ? SITE : SITE + '?groupe=' + encodeURIComponent(g.code); }
+
+  function marquer(){
+    modifie = true;
+    $('etat-pub').textContent = 'Modifications non publiées.';
+    $('b-publier').disabled = false;
+  }
+
+  // ---------- Jeton ----------
+  $('jeton').value = jeton();
+  $('b-connexion').onclick = function(){
+    var v = $('jeton').value.trim();
+    if(!v){ $('etat-jeton').innerHTML='<span class="ko">Saisissez votre jeton.</span>'; return; }
+    try{ localStorage.setItem(CLE, v); }catch(e){}
+    charger();
+  };
+  $('b-oubli').onclick = function(){
+    try{ localStorage.removeItem(CLE); }catch(e){}
+    $('jeton').value=''; $('etat-jeton').textContent='Jeton effacé de ce poste.';
+    $('corps').classList.add('cache'); $('barre').classList.add('cache');
+  };
+
+  // ---------- Chargement ----------
+  function charger(){
+    $('etat-jeton').textContent = 'Connexion au dépôt…';
+    fetch(API + FICHIER + '?ref=main&t=' + Date.now(), {headers:entetes(), cache:'no-store'})
+      .then(function(r){
+        if(r.status===401||r.status===403) throw new Error('Jeton refusé par GitHub (vérifiez qu\'il donne accès en lecture et écriture au contenu de MAD_STAGIAIRE_IOBSP).');
+        if(r.status===404) throw new Error('Fichier livrets.json introuvable dans le dépôt, ou jeton sans accès à ce dépôt.');
+        if(!r.ok) throw new Error('Erreur GitHub ' + r.status + '.');
+        return r.json();
+      })
+      .then(function(d){
+        sha = d.sha;
+        cfg = JSON.parse(b64dec(d.content));
+        cfg.livrets = cfg.livrets || []; cfg.groupes = cfg.groupes || []; cfg.annonce = cfg.annonce || {titre:'',texte:''};
+        modifie = false;
+        $('etat-jeton').innerHTML = '<span class="ok">Connecté — version du ' + esc(cfg.maj || '?') + ' chargée.</span>';
+        $('corps').classList.remove('cache'); $('barre').classList.remove('cache');
+        $('etat-pub').textContent = 'Aucune modification.'; $('b-publier').disabled = true;
+        $('an-titre').value = cfg.annonce.titre || ''; $('an-texte').value = cfg.annonce.texte || '';
+        rendre(); detecter();
+      })
+      .catch(function(e){ $('etat-jeton').innerHTML = '<span class="ko">' + esc(e.message) + '</span>'; });
+  }
+
+  // Dossiers *_livret_revision présents dans le dépôt mais absents du catalogue
+  function detecter(){
+    fetch(API + '?ref=main&t=' + Date.now(), {headers:entetes(), cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(liste){
+        var connus = cfg.livrets.map(function(l){return l.dossier.replace(/\/$/,'');});
+        var nouveaux = (liste||[]).filter(function(x){ return x.type==='dir' && /_livret_revision$/i.test(x.name) && connus.indexOf(x.name)===-1; });
+        if(!nouveaux.length){ $('detect').innerHTML=''; return; }
+        $('detect').innerHTML = '<div class="detect">Dossiers présents dans le dépôt mais absents du catalogue : ' +
+          nouveaux.map(function(x){ return '<b>'+esc(x.name)+'</b> <button class="sec" data-dossier="'+esc(x.name)+'" style="padding:3px 8px;font-size:12px">Ajouter</button>'; }).join(' &nbsp; ') + '</div>';
+        Array.prototype.forEach.call($('detect').querySelectorAll('button'), function(b){
+          b.onclick = function(){
+            var dos = b.getAttribute('data-dossier');
+            var m = dos.match(/^J(\d+)/i);
+            cfg.livrets.push({id: m ? 'J'+m[1] : dos, journee: m ? 'Journée '+m[1] : '', titre:'', description:'', dossier: dos+'/'});
+            trier(); marquer(); rendre(); detecter();
+          };
+        });
+      }).catch(function(){});
+  }
+
+  function trier(){
+    cfg.livrets.sort(function(a,b){
+      var na=parseInt(String(a.id).replace(/\D/g,''),10), nb=parseInt(String(b.id).replace(/\D/g,''),10);
+      if(isNaN(na)||isNaN(nb)) return String(a.id).localeCompare(String(b.id));
+      return na-nb;
+    });
+  }
+
+  // ---------- Affichage ----------
+  function rendre(){ rendreGrille(); rendreCatalogue(); }
+
+  function rendreGrille(){
+    var h = '<tr><th class="g">Groupe</th>';
+    cfg.livrets.forEach(function(l){ h += '<th title="'+esc(l.titre)+'">'+esc(l.id)+'</th>'; });
+    h += '<th></th></tr>';
+    cfg.groupes.forEach(function(g, gi){
+      h += '<tr><td class="g">'+esc(g.libelle||g.code)+'<div class="code">'+(g.code==='defaut'?'sans paramètre':'?groupe='+esc(g.code))+'</div></td>';
+      cfg.livrets.forEach(function(l){
+        var on = (g.ouverts||[]).indexOf(l.id)!==-1;
+        h += '<td><input type="checkbox" data-g="'+gi+'" data-l="'+esc(l.id)+'"'+(on?' checked':'')+' aria-label="'+esc((g.libelle||g.code)+' — '+l.id)+'"></td>';
+      });
+      h += '<td class="act"><button class="sec" data-tout="'+gi+'">Tout</button><button class="sec" data-rien="'+gi+'">Aucun</button>' +
+           '<button class="sec" data-copie="'+gi+'">Copier le lien</button>' +
+           '<button class="sec" data-voir="'+gi+'">Voir</button>' +
+           (g.code==='defaut' ? '' : '<button class="danger" data-suppr="'+gi+'">Supprimer</button>') + '</td></tr>';
+    });
+    $('grille').innerHTML = h;
+
+    Array.prototype.forEach.call($('grille').querySelectorAll('input[type=checkbox]'), function(c){
+      c.onchange = function(){
+        var g = cfg.groupes[+c.getAttribute('data-g')], id = c.getAttribute('data-l');
+        g.ouverts = (g.ouverts||[]).filter(function(x){return x!==id;});
+        if(c.checked) g.ouverts.push(id);
+        marquer();
+      };
+    });
+    function chaque(sel, fn){ Array.prototype.forEach.call($('grille').querySelectorAll('button['+sel+']'), function(b){ b.onclick=function(){ fn(+b.getAttribute(sel), b); }; }); }
+    chaque('data-tout', function(i){ cfg.groupes[i].ouverts = cfg.livrets.map(function(l){return l.id;}); marquer(); rendreGrille(); });
+    chaque('data-rien', function(i){ cfg.groupes[i].ouverts = []; marquer(); rendreGrille(); });
+    chaque('data-copie', function(i, b){
+      var t = lien(cfg.groupes[i]);
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent='Copié ✓'; setTimeout(function(){b.textContent='Copier le lien';},1500); }, function(){ prompt('Lien à copier :', t); });
+    });
+    chaque('data-voir', function(i){ window.open(lien(cfg.groupes[i]), '_blank', 'noopener'); });
+    chaque('data-suppr', function(i, b){
+      if(!b.classList.contains('arme')){ b.classList.add('arme'); b.textContent='Confirmer ?'; setTimeout(function(){ if(b.isConnected){ b.classList.remove('arme'); b.textContent='Supprimer'; } },3000); return; }
+      cfg.groupes.splice(i,1); marquer(); rendreGrille();
+    });
+  }
+
+  function rendreCatalogue(){
+    var h = '';
+    cfg.livrets.forEach(function(l, i){
+      h += '<div class="cat"><div class="ligne">' +
+        '<div style="flex:0 0 90px;min-width:90px"><label>Code</label><input type="text" data-i="'+i+'" data-f="id" value="'+esc(l.id)+'"></div>' +
+        '<div style="flex:0 0 130px;min-width:130px"><label>Libellé journée</label><input type="text" data-i="'+i+'" data-f="journee" value="'+esc(l.journee)+'"></div>' +
+        '<div style="flex:2"><label>Titre</label><input type="text" data-i="'+i+'" data-f="titre" value="'+esc(l.titre)+'"></div>' +
+        '<div><label>Dossier</label><input type="text" data-i="'+i+'" data-f="dossier" value="'+esc(l.dossier)+'"></div>' +
+        '<button class="danger" data-retire="'+i+'">Retirer</button></div>' +
+        '<label>Description</label><input type="text" data-i="'+i+'" data-f="description" value="'+esc(l.description)+'"></div>';
+    });
+    $('catalogue').innerHTML = h || '<p class="aide">Catalogue vide.</p>';
+    Array.prototype.forEach.call($('catalogue').querySelectorAll('input'), function(inp){
+      inp.onchange = function(){
+        var l = cfg.livrets[+inp.getAttribute('data-i')], f = inp.getAttribute('data-f'), v = inp.value.trim();
+        if(f==='id'){
+          if(!v || cfg.livrets.some(function(x){return x!==l && x.id===v;})){ alert('Ce code est vide ou déjà utilisé.'); inp.value=l.id; return; }
+          cfg.groupes.forEach(function(g){ g.ouverts=(g.ouverts||[]).map(function(x){return x===l.id?v:x;}); });
+        }
+        if(f==='dossier' && v && !/\/$/.test(v)) v += '/';
+        l[f] = v; inp.value = v; marquer(); rendreGrille();
+      };
+    });
+    Array.prototype.forEach.call($('catalogue').querySelectorAll('button[data-retire]'), function(b){
+      b.onclick = function(){
+        if(!b.classList.contains('arme')){ b.classList.add('arme'); b.textContent='Confirmer ?'; setTimeout(function(){ if(b.isConnected){ b.classList.remove('arme'); b.textContent='Retirer'; } },3000); return; }
+        var l = cfg.livrets.splice(+b.getAttribute('data-retire'),1)[0];
+        cfg.groupes.forEach(function(g){ g.ouverts=(g.ouverts||[]).filter(function(x){return x!==l.id;}); });
+        marquer(); rendre(); detecter();
+      };
+    });
+  }
+
+  $('b-ajout-livret').onclick = function(){
+    var n = 1; while(cfg.livrets.some(function(l){return l.id==='J'+n;})) n++;
+    cfg.livrets.push({id:'J'+n, journee:'Journée '+n, titre:'', description:'', dossier:'J'+n+'_livret_revision/'});
+    trier(); marquer(); rendre();
+  };
+
+  $('b-ajout-groupe').onclick = function(){
+    var code = $('ng-code').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');
+    var lib = $('ng-lib').value.trim();
+    if(!code){ $('etat-groupe').innerHTML='<span class="ko">Indiquez un code.</span>'; return; }
+    if(cfg.groupes.some(function(g){return g.code===code;})){ $('etat-groupe').innerHTML='<span class="ko">Ce code existe déjà.</span>'; return; }
+    cfg.groupes.push({code:code, libelle: lib || code, ouverts:[]});
+    $('ng-code').value=''; $('ng-lib').value='';
+    $('etat-groupe').innerHTML='<span class="ok">Groupe ajouté (aucun livret ouvert). Lien : '+esc(SITE+'?groupe='+code)+'</span>';
+    marquer(); rendreGrille();
+  };
+
+  $('an-titre').oninput = function(){ cfg.annonce.titre = this.value; marquer(); };
+  $('an-texte').oninput = function(){ cfg.annonce.texte = this.value; marquer(); };
+
+  // ---------- Publication ----------
+  $('b-publier').onclick = function(){
+    var manque = cfg.livrets.filter(function(l){return !l.titre;});
+    if(manque.length){ $('etat-pub').textContent = 'Titre manquant pour : ' + manque.map(function(l){return l.id;}).join(', ') + '.'; return; }
+    var b = this; b.disabled = true; $('etat-pub').textContent = 'Publication…';
+    var d = new Date(); cfg.maj = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    var resume = cfg.groupes.map(function(g){ return g.code+' : '+((g.ouverts||[]).join(', ')||'aucun'); }).join(' | ');
+    fetch(API + FICHIER, {
+      method:'PUT',
+      headers: Object.assign({'Content-Type':'application/json'}, entetes()),
+      body: JSON.stringify({ message:'Mise à disposition des livrets — ' + resume, content: b64enc(JSON.stringify(cfg, null, 2) + '\n'), sha: sha, branch:'main' })
+    }).then(function(r){
+      if(r.status===409||r.status===422) throw new Error('Le fichier a été modifié entre-temps : rechargez (bouton « Se connecter ») puis refaites vos choix.');
+      if(r.status===401||r.status===403) throw new Error('Jeton refusé : il doit avoir le droit « Contents : Read and write » sur MAD_STAGIAIRE_IOBSP.');
+      if(!r.ok) throw new Error('Erreur GitHub ' + r.status + '.');
+      return r.json();
+    }).then(function(d){
+      sha = d.content.sha; modifie = false;
+      $('etat-pub').innerHTML = '✓ Publié. La page stagiaire sera à jour d\'ici une à deux minutes.';
+    }).catch(function(e){
+      $('etat-pub').textContent = e.message; b.disabled = false;
+    });
+  };
+
+  window.addEventListener('beforeunload', function(e){ if(modifie){ e.preventDefault(); e.returnValue=''; } });
+
+  if(jeton()) charger();
+})();
+</script>
+</body>
+</html>

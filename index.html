@@ -18,17 +18,47 @@ a.carte .t{font-size:18px;font-weight:700;color:#5E1349;margin:3px 0}
 a.carte .d{font-size:14px;color:#8A7A85}
 .alerte{background:#FFF6DF;border:1px solid #E6C770;border-left:6px solid #C9A13B;border-radius:10px;padding:14px 18px;margin:6px 0 18px;font-size:14px;line-height:1.5}
 .alerte b.tt{display:block;color:#7A5600;font-size:15px;margin-bottom:4px}
+.info{background:#fff;border:1px solid #E8DCE5;border-radius:10px;padding:18px 20px;margin:12px 0;font-size:15px;line-height:1.5;color:#5E1349}
+.groupe{font-size:13px;color:#8A7A85;margin:0 0 8px}
 footer{text-align:center;font-size:12px;color:#8A7A85;padding:20px}
 </style>
 </head>
 <body>
 <header><div class="wm">TMK <span>Performances</span></div><h1>Espace stagiaire — IOBSP Niveau 2 · Bloc 2</h1><p>Vos livrets de révision, journée par journée</p></header>
-<main>
-<div class="alerte"><b class="tt">⚠ Réforme du crédit à la consommation — livrets mis à jour le 24 novembre 2026</b>Depuis le 20 novembre 2026, le crédit à la consommation s'applique dès le premier euro et jusqu'à 100 000 € (contre 200 € à 75 000 € auparavant) ; le paiement fractionné et les mini-crédits entrent dans le régime, et la LOA y entre pleinement. Les livrets des journées 2 (séquence 7) et 3 ont été mis à jour : le détail figure en tête de chaque livret.</div>
-<a class="carte" href="J1_livret_revision/"><div class="k">Journée 1</div><div class="t">Les savoirs généraux</div><div class="d">Le cours à annoter, les six mises en situation corrigées, les fiches mémo et votre bilan.</div></a>
-<a class="carte" href="J2_livret_revision/"><div class="k">Journée 2</div><div class="t">Les services de paiement et l'introduction au crédit à la consommation</div><div class="d">Le cours des sept séquences à annoter, les exercices corrigés, les fiches mémo et votre bilan.</div></a>
-<a class="carte" href="J3_livret_revision/"><div class="k">Journée 3</div><div class="t">Le crédit à la consommation et les crédits de trésorerie</div><div class="d">Le cours à annoter, les six ateliers corrigés, la fiche mémo de synthèse et votre bilan.</div></a>
-</main>
+<main id="contenu"><div class="info">Chargement de vos livrets…</div></main>
 <footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+<script>
+(function(){
+  var zone = document.getElementById('contenu');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function message(txt){zone.innerHTML='<div class="info">'+txt+'</div>';}
+
+  var params = new URLSearchParams(location.search);
+  var code = (params.get('groupe') || 'defaut').trim().toLowerCase();
+
+  fetch('livrets.json?v=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(cfg){
+      var g = (cfg.groupes||[]).filter(function(x){return String(x.code).toLowerCase()===code;})[0];
+      if(!g){ message('Ce lien ne correspond à aucun groupe. Utilisez le lien transmis par votre formateur.'); return; }
+      var ouverts = g.ouverts || [];
+      var livrets = (cfg.livrets||[]).filter(function(l){return ouverts.indexOf(l.id)!==-1;});
+      var html = '';
+      if(code!=='defaut' && g.libelle){ html += '<p class="groupe">Groupe : '+esc(g.libelle)+'</p>'; }
+      if(cfg.annonce && cfg.annonce.texte){
+        html += '<div class="alerte">'+(cfg.annonce.titre?'<b class="tt">'+esc(cfg.annonce.titre)+'</b>':'')+esc(cfg.annonce.texte)+'</div>';
+      }
+      if(!livrets.length){
+        html += '<div class="info">Aucun livret n\'est encore disponible pour votre groupe. Ils seront mis à votre disposition au fil de la formation.</div>';
+      } else {
+        livrets.forEach(function(l){
+          html += '<a class="carte" href="'+esc(l.dossier)+'"><div class="k">'+esc(l.journee)+'</div><div class="t">'+esc(l.titre)+'</div><div class="d">'+esc(l.description)+'</div></a>';
+        });
+      }
+      zone.innerHTML = html;
+    })
+    .catch(function(){ message('La liste des livrets n\'a pas pu être chargée. Actualisez la page dans quelques instants.'); });
+})();
+</script>
 </body>
 </html>

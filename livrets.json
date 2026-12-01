@@ -1,0 +1,37 @@
+{
+  "maj": "2026-12-01",
+  "annonce": {
+    "titre": "⚠ Réforme du crédit à la consommation — livrets mis à jour le 24 novembre 2026",
+    "texte": "Depuis le 20 novembre 2026, le crédit à la consommation s'applique dès le premier euro et jusqu'à 100 000 € (contre 200 € à 75 000 € auparavant) ; le paiement fractionné et les mini-crédits entrent dans le régime, et la LOA y entre pleinement. Les livrets des journées 2 (séquence 7) et 3 ont été mis à jour : le détail figure en tête de chaque livret."
+  },
+  "livrets": [
+    {
+      "id": "J1",
+      "journee": "Journée 1",
+      "titre": "Les savoirs généraux",
+      "description": "Le cours à annoter, les six mises en situation corrigées, les fiches mémo et votre bilan.",
+      "dossier": "J1_livret_revision/"
+    },
+    {
+      "id": "J2",
+      "journee": "Journée 2",
+      "titre": "Les services de paiement et l'introduction au crédit à la consommation",
+      "description": "Le cours des sept séquences à annoter, les exercices corrigés, les fiches mémo et votre bilan.",
+      "dossier": "J2_livret_revision/"
+    },
+    {
+      "id": "J3",
+      "journee": "Journée 3",
+      "titre": "Le crédit à la consommation et les crédits de trésorerie",
+      "description": "Le cours à annoter, les six ateliers corrigés, la fiche mémo de synthèse et votre bilan.",
+      "dossier": "J3_livret_revision/"
+    }
+  ],
+  "groupes": [
+    {
+      "code": "defaut",
+      "libelle": "Lien sans groupe (adresse actuelle)",
+      "ouverts": ["J1", "J2", "J3"]
+    }
+  ]
+}
