@@ -27,6 +27,20 @@
       "dossier": "J3_livret_revision/"
     },
     {
+      "id": "J4",
+      "journee": "Journée 4",
+      "titre": "Les règles de bonne conduite et les contrôles",
+      "description": "Le cours des cinq séquences à annoter, les ateliers corrigés, le cas de synthèse Lancelin Crédit, les fiches mémo et votre bilan.",
+      "dossier": "J4_livret_revision/"
+    },
+    {
+      "id": "J5",
+      "journee": "Journée 5",
+      "titre": "Le crédit immobilier — le cadre, les acteurs, les chiffres",
+      "description": "Le cours des cinq séquences à annoter, les ateliers corrigés, la comparaison de deux offres, les fiches mémo et votre bilan.",
+      "dossier": "J5_livret_revision/"
+    },
+    {
       "id": "J6",
       "journee": "Journée 6",
       "titre": "Notions générales sur les garanties",
