@@ -55,14 +55,29 @@
       "ouverts": [
         "J1",
         "J2",
-        "J3"
+        "J3",
+        "J4",
+        "J5",
+        "J6"
       ]
     },
     {
       "code": "bnp",
       "libelle": "BNP",
       "ouverts": [
-        "J1"
+        "J1",
+        "J2"
+      ]
+    },
+    {
+      "code": "cc-atlas",
+      "libelle": "CC_Atlas",
+      "ouverts": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5"
       ]
     }
   ]
