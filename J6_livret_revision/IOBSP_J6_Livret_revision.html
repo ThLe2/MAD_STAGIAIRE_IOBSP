@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOBSP · Journée 6 · Livret de révision — TMK Performances</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --prune:#8C1E70; --prune-f:#5E1349; --prune-c:#F4E6EE; --rose:#C77BAA;
+  --vert:#283C28; --gris:#3C3C3C; --gris-m:#8A7A85; --trame:#E8DCE5; --fond:#FAF6F8; --blanc:#FFFFFF;
+  --ok:#2E7D4F; --alerte:#B3261E;
+  --side:280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;color:var(--gris);background:var(--fond);font-size:15.5px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* ---------- Barre latérale ---------- */
+#side{position:fixed;top:0;left:0;bottom:0;width:var(--side);background:var(--prune-f);color:#fff;display:flex;flex-direction:column;z-index:20}
+#side .brand{padding:22px 22px 14px;border-bottom:1px solid rgba(255,255,255,.15)}
+#side .brand .wm{font-weight:700;letter-spacing:.4px;font-size:15px}
+#side .brand .wm b{color:#fff}
+#side .brand .wm span{color:var(--rose);font-weight:400}
+#side .brand .t{margin-top:10px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#E6CFDD}
+#side .brand .h{font-size:19px;font-weight:700;margin-top:2px}
+#side nav{flex:1;overflow-y:auto;padding:10px 0}
+#side nav a{display:flex;align-items:center;gap:10px;padding:10px 22px;color:#F3E4ED;text-decoration:none;font-size:14px;border-left:4px solid transparent}
+#side nav a:hover{background:rgba(255,255,255,.07)}
+#side nav a.on{background:rgba(255,255,255,.12);border-left-color:var(--rose);color:#fff;font-weight:700}
+#side nav a .n{flex:0 0 26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+#side nav a .l{flex:1}
+#side nav a .p{font-size:11px;color:#E6CFDD;font-variant-numeric:tabular-nums}
+#side nav a .p.full{color:#fff}
+#side .foot{padding:14px 22px 18px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#E6CFDD}
+#side .foot .bar{height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+#side .foot .bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .4s}
+
+/* ---------- Barre haute ---------- */
+#top{position:sticky;top:0;z-index:10;margin-left:var(--side);background:var(--blanc);border-bottom:1px solid var(--trame);display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap}
+#top .status{flex:1;font-size:13px;color:var(--gris-m);min-width:180px}
+#top .status b{color:var(--ok);font-weight:600}
+.btn{border:1px solid var(--prune);background:var(--blanc);color:var(--prune);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--prune-c)}
+.btn.plein{background:var(--prune);color:#fff}
+.btn.plein:hover{background:var(--prune-f)}
+.btn.discret{border-color:var(--trame);color:var(--gris-m);font-weight:400}
+#menuBtn{display:none}
+
+/* ---------- Contenu ---------- */
+main{margin-left:var(--side);padding:28px 28px 60px}
+.page{display:none;max-width:900px;margin:0 auto}
+.page.on{display:block}
+.bandeau{background:var(--prune-f);color:#fff;border-radius:10px;padding:26px 30px;margin-bottom:22px}
+.bandeau .k{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#E6CFDD}
+.bandeau h1{margin:6px 0 4px;font-size:27px;line-height:1.2}
+.bandeau .s{color:#F1DDE9;font-size:14px}
+h2{color:var(--prune-f);font-size:20px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .pastille{background:var(--prune);color:#fff;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:10px;font-weight:700}
+h3{color:var(--prune);font-size:16.5px;margin:22px 0 8px}
+p{margin:8px 0}
+.carte{background:var(--blanc);border:1px solid var(--trame);border-radius:10px;padding:18px 22px;margin:12px 0}
+.encadre{background:var(--prune-c);border-left:5px solid var(--prune);border-radius:6px;padding:12px 16px;margin:12px 0;break-inside:avoid}
+.encadre .tt{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--prune-f);margin-bottom:4px}
+.encadre.art{background:#fff;border:1px solid var(--rose);border-left:5px solid var(--prune-f)}
+.encadre.art q{font-style:italic;quotes:"« " " »"}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px;break-inside:avoid}
+th{background:var(--prune-f);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:8px 10px;border-bottom:1px solid var(--trame);vertical-align:top}
+tr:nth-child(even) td{background:var(--fond)}
+td:first-child{font-weight:600;color:var(--gris)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.deux>div,.trois>div{background:var(--blanc);border:1px solid var(--trame);border-top:4px solid var(--prune);border-radius:6px;padding:12px 14px;font-size:14.5px;break-inside:avoid}
+.deux>div b.tt,.trois>div b.tt{display:block;color:var(--prune-f);font-size:12.5px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+ol.num{padding-left:22px}
+ol.num li{margin:4px 0}
+ul{padding-left:20px}
+ul li{margin:3px 0}
+
+/* ---------- Mode d'emploi ---------- */
+.etapes{counter-reset:e;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.etapes>div{background:#fff;border:1px solid var(--trame);border-radius:8px;padding:14px 16px 14px 56px;position:relative;font-size:14.5px}
+.etapes>div::before{counter-increment:e;content:counter(e);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--prune);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.etapes b{color:var(--prune-f)}
+.alerte-poste{background:#FFF7E6;border:1px solid #E8C77A;border-radius:8px;padding:12px 16px;font-size:14px;margin:16px 0}
+.champ{display:flex;flex-direction:column;gap:4px;margin:10px 0;max-width:420px}
+.champ label{font-size:13px;color:var(--gris-m)}
+.champ input{border:1px solid var(--trame);border-radius:6px;padding:9px 11px;background:#fff}
+
+/* ---------- Saisie ---------- */
+.zone{margin-top:10px}
+.zone label.lab{display:block;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--prune);font-weight:700;margin-bottom:4px}
+textarea{width:100%;min-height:96px;border:1px solid var(--trame);border-radius:6px;padding:10px 12px;background:#fff;resize:vertical;line-height:1.5}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:var(--rose)}
+textarea.rempli{border-color:#C9B3C2;background:#FFFDFE}
+.notes textarea{min-height:140px;background:#FFFEF7;border-color:#EADFB8}
+.print-copy{display:none}
+
+/* ---------- Mise en situation ---------- */
+.mes-tete{background:var(--prune);color:#fff;border-radius:10px 10px 0 0;padding:16px 22px}
+.mes-tete .k{font-size:11.5px;letter-spacing:1.8px;text-transform:uppercase;color:#F1DDE9}
+.mes-tete .h{font-size:19px;font-weight:700;margin-top:2px}
+.mes-meta{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--trame);border-top:0;font-size:13.5px}
+.mes-meta>div{padding:10px 14px;border-right:1px solid var(--trame)}
+.mes-meta>div:last-child{border-right:0}
+.mes-meta b{display:block;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--prune);margin-bottom:2px}
+.consigne{background:#fff;border:1px solid var(--trame);border-top:0;border-radius:0 0 10px 10px;padding:14px 22px;font-size:14.5px;break-inside:avoid}
+.consigne .tt{font-weight:700;color:var(--prune-f);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
+.cas{background:#fff;border:1px solid var(--trame);border-radius:10px;padding:16px 20px;margin:14px 0}
+.cas .ct{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--prune-f);font-size:15.5px}
+.cas .ct .lettre{flex:0 0 28px;height:28px;border-radius:6px;background:var(--prune-f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.cas .ct .ok{margin-left:auto;font-size:12px;color:var(--ok);font-weight:600;visibility:hidden}
+.cas.fait .ct .ok{visibility:visible}
+.cas .enonce{font-style:italic;margin:8px 0 0;font-size:14.5px;break-inside:avoid}
+.piece{background:var(--fond);border:1px solid var(--trame);border-radius:6px;padding:10px 14px;margin:8px 0;font-size:14px;break-inside:avoid}
+.piece b{color:var(--prune-f)}
+.grille select{width:100%;border:1px solid var(--trame);border-radius:6px;padding:6px 8px;background:#fff}
+.grille textarea{min-height:58px}
+.grille td:first-child{width:30%}
+.grille td:nth-child(2){width:24%}
+
+/* ---------- Photos ---------- */
+.photos{margin-top:16px;background:#fff;border:1px dashed var(--rose);border-radius:10px;padding:14px 18px}
+.photos .tt{font-weight:700;color:var(--prune-f);font-size:14px}
+.photos .aide{font-size:13px;color:var(--gris-m);margin:2px 0 8px}
+.photos .vignettes{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.photos figure{margin:0;position:relative;width:150px}
+.photos figure img{width:150px;height:110px;object-fit:cover;border-radius:6px;border:1px solid var(--trame);display:block}
+.photos figure button{position:absolute;top:4px;right:4px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:13px;line-height:1}
+
+/* ---------- Examen ---------- */
+.exam{background:#fff;border:1px solid var(--trame);border-radius:10px;padding:6px 18px;break-inside:avoid}
+.exam label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--trame);cursor:pointer;font-size:14.5px}
+.exam label:last-child{border-bottom:0}
+.exam input{margin-top:4px;accent-color:var(--prune);width:17px;height:17px;flex:0 0 17px}
+.exam .q{flex:1}
+.exam .etat{font-size:12px;color:var(--gris-m);white-space:nowrap}
+.exam input:checked~.etat{color:var(--ok);font-weight:600}
+
+/* ---------- Fiche mémo verrouillée ---------- */
+.verrou{background:#fff;border:1px solid var(--trame);border-radius:10px;padding:22px;text-align:center}
+.verrou .ic{font-size:26px}
+.verrou p{max-width:560px;margin:8px auto;font-size:14.5px}
+.verrou form{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.verrou input{border:1px solid var(--trame);border-radius:6px;padding:8px 12px;width:200px;text-transform:uppercase;letter-spacing:1px}
+.verrou .err{color:var(--alerte);font-size:13px;min-height:18px;margin-top:6px}
+.memo{display:none}
+body.deverrouille .memo{display:block}
+body.deverrouille .verrou{display:none}
+details.bloc{background:#fff;border:1px solid var(--trame);border-radius:10px;margin:10px 0;overflow:hidden}
+details.bloc>summary{cursor:pointer;padding:13px 18px;font-weight:700;color:var(--prune-f);list-style:none;display:flex;align-items:center;gap:10px}
+details.bloc>summary::-webkit-details-marker{display:none}
+details.bloc>summary::before{content:"+";flex:0 0 22px;height:22px;border-radius:50%;background:var(--prune-c);color:var(--prune);display:flex;align-items:center;justify-content:center;font-weight:700}
+details.bloc[open]>summary::before{content:"–"}
+details.bloc>.in{padding:0 18px 14px}
+
+/* ---------- Outils ---------- */
+.outil{background:#fff;border:2px solid var(--prune);border-radius:10px;padding:18px 22px;margin:16px 0}
+.outil .tt{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--prune);font-weight:700}
+.outil h4{margin:2px 0 10px;color:var(--prune-f);font-size:17px}
+.outil .form{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.outil .form label{font-size:13px;color:var(--gris-m);display:flex;flex-direction:column;gap:3px}
+.outil .form label.cb{flex-direction:row;align-items:center;gap:8px;color:var(--gris);font-size:14px}
+.outil .form select,.outil .form input[type=number]{border:1px solid var(--trame);border-radius:6px;padding:8px 10px;background:#fff}
+.outil .res{margin-top:14px;border-radius:8px;padding:12px 16px;font-size:14.5px;background:var(--fond);border-left:5px solid var(--gris-m)}
+.outil .res.oui{border-left-color:var(--ok);background:#EEF7F1}
+.outil .res.non{border-left-color:var(--alerte);background:#FCEFEE}
+.outil .choix{display:flex;flex-wrap:wrap;gap:8px}
+.outil .choix button{border:1px solid var(--prune);background:#fff;color:var(--prune);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:14px}
+.outil .choix button.on{background:var(--prune);color:#fff}
+
+/* ---------- Bilan ---------- */
+.bilan-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bilan-grille>div{background:#fff;border:1px solid var(--trame);border-radius:8px;padding:14px}
+.bilan-grille .n{font-size:12px;color:var(--gris-m);text-transform:uppercase;letter-spacing:1px}
+.bilan-grille .t{font-weight:700;color:var(--prune-f);margin:2px 0 8px;font-size:14.5px}
+.mini{height:7px;background:var(--trame);border-radius:4px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--prune)}
+.bilan-grille .c{font-size:12.5px;color:var(--gris-m);margin-top:6px}
+
+.suiv{display:flex;justify-content:space-between;margin-top:34px;gap:10px}
+footer.pied{text-align:center;font-size:12px;color:var(--gris-m);margin:40px auto 0;max-width:900px;border-top:1px solid var(--trame);padding-top:14px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gris);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#entete-impression{display:none}
+.bloc-print{display:none}
+
+/* ---------- Petits écrans ---------- */
+@media screen and (max-width:900px){
+  #side{transform:translateX(-100%);transition:transform .25s}
+  body.menu #side{transform:none;box-shadow:0 0 30px rgba(0,0,0,.3)}
+  #top,main{margin-left:0}
+  #menuBtn{display:inline-block}
+  .deux,.trois,.etapes,.bilan-grille,.outil .form,.mes-meta{grid-template-columns:1fr}
+  .mes-meta>div{border-right:0;border-bottom:1px solid var(--trame)}
+  main{padding:18px 14px 50px}
+  #top{position:static;padding:8px 12px;gap:6px}
+  #top .status{flex-basis:100%;order:5;font-size:12px}
+  #top .btn{padding:6px 10px;font-size:12.5px}
+}
+
+/* ---------- Impression / PDF ---------- */
+@page{size:A4;margin:16mm 14mm 18mm;
+  @bottom-center{content:"TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A";font-family:Helvetica,Arial,sans-serif;font-size:8pt;color:#8A7A85}
+  @bottom-right{content:counter(page) " / " counter(pages);font-family:Helvetica,Arial,sans-serif;font-size:8pt;color:#8A7A85}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  #side,#top,#toast,.suiv,.btn,.photos input,.photos figure button,.verrou,.outil,.no-print,footer.pied{display:none!important}
+  main{margin:0;padding:0}
+  .page{display:block!important;max-width:none;page-break-before:always}
+  .page#p-accueil{display:none!important}
+  #entete-impression{display:block;page-break-after:avoid}
+  textarea{display:none}
+  .print-copy{display:block;white-space:pre-wrap;border:1px solid #DCCAD6;border-radius:4px;padding:6px 9px;min-height:18mm;font-size:10pt;background:#fff}
+  .print-copy.vide{color:#B9A9B4;font-style:italic}
+  .grille select{border:0;-webkit-appearance:none;appearance:none;padding:0}
+  .cas,.carte,.encadre,.exam,.consigne,.deux>div,.trois>div,table,.piece,figure{break-inside:avoid}
+  .mes-tete,.consigne{break-after:avoid}
+  details.bloc{display:none!important}
+  .bloc-print{display:block!important;margin:8px 0 14px}
+  .bloc-print>h3{margin:14px 0 6px;break-after:avoid}
+  h2,h3{break-after:avoid}
+  body:not(.deverrouille) .memo{display:none!important}
+  .photos{border-style:solid;break-inside:avoid}
+  .photos.vide,.photos .aide{display:none!important}
+  .photos figure img{width:60mm;height:auto;max-height:70mm;object-fit:contain}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== Livret de révision : compléments ===== */
+.onglets{position:sticky;top:57px;z-index:8;display:flex;gap:4px;background:var(--fond);padding:8px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--trame);flex-wrap:wrap}
+.onglets button{border:1px solid var(--trame);background:#fff;color:var(--prune-f);border-radius:20px;padding:7px 16px;cursor:pointer;font-size:14px;font-weight:600}
+.onglets button.on{background:var(--prune);border-color:var(--prune);color:#fff}
+.onglets button .cpt{font-size:11px;font-weight:400;margin-left:4px;opacity:.85}
+.tab{display:none}
+.tab.on{display:block}
+h2.ptitre{margin-top:16px}
+.aide-annot{font-size:13.5px;color:var(--gris-m);background:#fff;border:1px dashed var(--rose);border-radius:8px;padding:8px 12px}
+.carte-cours{background:#fff;border:1px solid var(--trame);border-radius:10px;padding:18px 22px;margin:14px 0;scroll-margin-top:120px}
+.carte-cours .kick{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);font-weight:700}
+.carte-cours h3{margin:4px 0 10px;color:var(--prune-f);font-size:18px}
+.carte-cours h4{color:var(--prune);margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.annot q{quotes:"« " " »";font-style:italic}
+
+/* Surlignage */
+mark.hl{padding:0 1px;border-radius:2px;cursor:pointer;color:inherit}
+mark.hl.c1{background:#FFF0A6}
+mark.hl.c2{background:#C9F0D3}
+mark.hl.c3{background:#F6CFE3}
+mark.hl.c4{background:#CFE3FB}
+mark.hl[data-note]{border-bottom:2px dotted var(--prune)}
+mark.hl[data-note]::after{content:"✎";font-size:10px;vertical-align:super;color:var(--prune);margin-left:1px}
+mark.hl.flash{outline:3px solid var(--prune);outline-offset:2px}
+#hlBar{position:absolute;z-index:60;display:none;background:var(--gris);border-radius:8px;padding:5px;gap:4px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#hlBar.on{display:flex}
+#hlBar button{border:0;border-radius:5px;cursor:pointer;height:30px;min-width:30px;font-size:13px}
+#hlBar .sw{width:30px}
+#hlBar .sw.c1{background:#FFE45C}#hlBar .sw.c2{background:#7ED99A}#hlBar .sw.c3{background:#EE94C2}#hlBar .sw.c4{background:#8DBDF4}
+#hlBar .nt{background:#fff;color:var(--prune-f);font-weight:700;padding:0 10px}
+#hlPop{position:absolute;z-index:61;display:none;width:300px;background:#fff;border:1px solid var(--rose);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px}
+#hlPop.on{display:block}
+#hlPop .ex{font-size:12.5px;color:var(--gris-m);font-style:italic;max-height:60px;overflow:hidden;margin-bottom:6px}
+#hlPop textarea{min-height:80px;font-size:14px}
+#hlPop .row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+#hlPop .sw{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--trame);cursor:pointer}
+#hlPop .sw.c1{background:#FFE45C}#hlPop .sw.c2{background:#7ED99A}#hlPop .sw.c3{background:#EE94C2}#hlPop .sw.c4{background:#8DBDF4}
+#hlPop .sw.on{box-shadow:0 0 0 2px var(--prune)}
+#hlPop .sup{margin-left:auto;border:0;background:none;color:var(--alerte);cursor:pointer;font-size:13px}
+#hlPop .fermer{border:0;background:var(--prune);color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:13px}
+
+/* Exercices */
+.exo-barre{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 12px;font-size:14px;color:var(--gris-m)}
+.cas .ct .badge{margin-left:auto;font-size:12px;font-weight:600;white-space:nowrap}
+.cas .ct .badge.ok{color:var(--ok)}.cas .ct .badge.partiel{color:#9A6B00}.cas .ct .badge.ko{color:var(--alerte)}.cas .ct .badge.val{color:var(--prune)}
+.cas .actions{margin-top:10px}
+.cas.valide .actions{display:none}
+.cas textarea:disabled,.cas select:disabled{background:#F7F2F5;color:var(--gris);opacity:1;cursor:not-allowed}
+.corrige{display:none;margin-top:14px;border-top:2px solid var(--prune-c);padding-top:12px}
+.cas.valide .corrige{display:block}
+.corrige .ra{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--prune);font-weight:700}
+.corrige .rh{display:inline-block;background:var(--prune-f);color:#fff;border-radius:6px;padding:7px 12px;font-weight:700;margin:6px 0 8px;font-size:14.5px}
+.retenir{background:var(--prune-c);border-left:5px solid var(--prune);border-radius:6px;padding:10px 14px;margin-top:12px;break-inside:avoid}
+.retenir .tt{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--prune-f);margin-bottom:2px}
+.auto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--gris-m)}
+.auto button{border:1px solid var(--trame);background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px}
+.auto button.on[data-v=ok]{background:#EEF7F1;border-color:var(--ok);color:var(--ok);font-weight:700}
+.auto button.on[data-v=partiel]{background:#FFF6DF;border-color:#C9A13B;color:#7A5600;font-weight:700}
+.auto button.on[data-v=ko]{background:#FCEFEE;border-color:var(--alerte);color:var(--alerte);font-weight:700}
+.grille-corr td:nth-child(2){white-space:nowrap}
+.verdict{display:block;font-size:12px;margin-top:3px}
+.verdict.bon{color:var(--ok)}.verdict.faux{color:var(--alerte)}
+.memo-outils{text-align:right;margin-bottom:-4px}
+
+/* Annotations et bilan */
+.liste-annot .item{background:#fff;border:1px solid var(--trame);border-left:6px solid #FFE45C;border-radius:8px;padding:10px 14px;margin:8px 0}
+.liste-annot .item.c2{border-left-color:#7ED99A}.liste-annot .item.c3{border-left-color:#EE94C2}.liste-annot .item.c4{border-left-color:#8DBDF4}
+.liste-annot .ex{font-style:italic}
+.liste-annot .nt{margin-top:4px;color:var(--prune-f)}
+.liste-annot .lien{font-size:12.5px;color:var(--prune);cursor:pointer;text-decoration:underline;margin-top:4px;display:inline-block}
+.liste-annot h3{margin-top:22px}
+.vide-msg{color:var(--gris-m);font-style:italic}
+.synthese ol{padding-left:22px}
+.synthese li{margin:6px 0}
+@media screen and (max-width:900px){.onglets{top:0}}
+@media print{
+  .onglets,.aide-annot,.exo-barre,.memo-outils,.auto button:not(.on){display:none!important}
+  .tab{display:block!important}
+  .cas:not(.valide) .corrige{display:none!important}
+  .cas.valide .corrige{display:block!important}
+  mark.hl[data-note]::after{content:" [Note : " attr(data-note) "]";font-size:9pt;vertical-align:baseline;font-style:italic}
+  .carte-cours{break-inside:auto;border:0;padding:4px 0;margin:10px 0}
+  .carte-cours .ch{break-inside:avoid;break-after:avoid;page-break-after:avoid;border-top:2px solid #E8DCE5;padding-top:8px}
+  .corrige .ra,.corrige .rh{break-after:avoid}
+  .page#p-annotations{display:none!important}
+}
+
+.corrige .score{font-weight:700;color:var(--prune-f);margin:2px 0 8px}
+.grille.classement td:first-child{width:62%}
+
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.opt{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--trame);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.opt input{margin-top:3px;accent-color:var(--prune);width:16px;height:16px;flex:0 0 16px}
+.opt span:nth-child(2){flex:1}
+.opt .marque{font-size:12px;font-weight:600;white-space:nowrap}
+.opt.bonne{border-color:var(--ok);background:#EEF7F1}.opt.bonne .marque{color:var(--ok)}
+.opt.faux{border-color:var(--alerte);background:#FCEFEE}.opt.faux .marque{color:var(--alerte)}
+.cas.valide .opt{cursor:default}
+.points{background:#fff;border:1px dashed var(--rose);border-radius:8px;padding:10px 14px;margin-top:10px}
+.points .tt{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--prune)}
+.ref{font-size:12.5px;color:var(--gris-m);margin-top:8px}
+.encadre.verif{background:#FFF6DF;border-left-color:#C9A13B}
+.encadre.verif .tt{color:#7A5600}
+.memo-img img{width:100%;height:auto;border:1px solid var(--trame);border-radius:6px;display:block}
+@media print{.memo-img img{max-height:228mm;width:auto;max-width:100%;margin:0 auto;object-fit:contain}}
+
+a.retour{text-decoration:none;display:inline-flex;align-items:center}
+#side .retour-side{display:block;padding:10px 22px;color:#F1DDE9;text-decoration:none;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15)}
+#side .retour-side:hover{background:rgba(255,255,255,.08);color:#fff}
+.alerte{background:#FFF6DF;border:1px solid #E6C770;border-left:6px solid #C9A13B;border-radius:10px;padding:14px 18px;margin:16px 0}
+.alerte .tt{font-weight:700;color:#7A5600;margin-bottom:6px;font-size:15px}
+.alerte p{margin:6px 0}.alerte ul{margin:6px 0 6px 18px;padding:0}
+@media print{a.retour,#side .retour-side{display:none!important}.alerte{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<aside id="side">
+  <div class="brand">
+    <div class="wm"><b>TMK</b> <span>Performances</span></div>
+    <div class="t">IOBSP · Niveau 2 · Bloc 2</div>
+    <div class="h">Journée 6 — Notions générales sur les garanties</div>
+  </div>
+  <a class="retour-side" href="../index.html">← Menu principal</a>
+  <nav id="nav">
+    <a href="#accueil" data-p="accueil"><span class="n">★</span><span class="l">Accueil</span></a>
+<a href="#s1" data-p="s1"><span class="n">1</span><span class="l">Les trois familles</span><span class="p"></span></a>
+<a href="#s2" data-p="s2"><span class="n">2</span><span class="l">Le prêteur de deniers</span><span class="p"></span></a>
+<a href="#s3" data-p="s3"><span class="n">3</span><span class="l">L'hypothèque conventionnelle</span><span class="p"></span></a>
+<a href="#s4" data-p="s4"><span class="n">4</span><span class="l">La caution d'un particulier</span><span class="p"></span></a>
+<a href="#s5" data-p="s5"><span class="n">5</span><span class="l">La caution d'un organisme</span><span class="p"></span></a>
+<a href="#s6" data-p="s6"><span class="n">6</span><span class="l">Le nantissement et le gage</span><span class="p"></span></a>
+<a href="#s7" data-p="s7"><span class="n">7</span><span class="l">Choisir la garantie</span><span class="p"></span></a>
+    <a href="#annotations" data-p="annotations"><span class="n">✎</span><span class="l">Mes annotations</span><span class="p" id="nbAnnot"></span></a>
+    <a href="#bilan" data-p="bilan"><span class="n">✓</span><span class="l">Mon bilan</span></a>
+  </nav>
+  <div class="foot">
+    Ma progression : <b id="pctTotal">0 %</b>
+    <div class="bar"><i id="barTotal"></i></div>
+    <span id="detailTotal"></span>
+  </div>
+</aside>
+
+<div id="top">
+  <button class="btn discret" id="menuBtn" type="button">☰ Menu</button>
+  <a class="btn retour" href="../index.html" title="Revenir à la liste des livrets">⌂ Menu principal</a>
+  <div class="status" id="status">Votre travail s'enregistre automatiquement dans ce navigateur.</div>
+  <button class="btn" type="button" id="btnExport" title="Télécharge un fichier de sauvegarde à conserver">⬇ Télécharger ma sauvegarde</button>
+  <button class="btn" type="button" id="btnImport" title="Recharge un fichier de sauvegarde">⬆ Reprendre une sauvegarde</button>
+  <button class="btn plein" type="button" id="btnPrint">Enregistrer en PDF</button>
+  <input type="file" id="fileImport" accept=".json,application/json" hidden>
+</div>
+
+<main>
+<div id="entete-impression">
+  <div class="bandeau"><div class="k">IOBSP · Niveau 2 · Bloc 2 · Journée 6</div><h1>Livret de révision — Notions générales sur les garanties</h1><div class="s" id="printNom"></div></div>
+</div>
+
+<section class="page" id="p-accueil">
+  <div class="bandeau">
+    <div class="k">IOBSP · Niveau 2 · Bloc 2 · Journée 6</div>
+    <h1>Votre livret de révision — Notions générales sur les garanties</h1>
+    <div class="s">Ordonnance n° 2021-1192 du 15 septembre 2021, en vigueur le 1er janvier 2022 · barèmes et taxes vérifiés au 4 décembre 2026</div>
+  </div>
+<div class="carte">
+    <p>Ce livret reprend la journée 6 pour que vous puissiez la retravailler à votre rythme : <b>relire le cours, l'annoter, refaire les mises en situation et garder une trace de votre travail</b>.</p>
+    <p>Le menu de gauche vous mène directement à la séquence que vous voulez reprendre. Chaque séquence comporte quatre onglets : le cours, la mise en situation, la fiche mémo et vos notes.</p>
+  </div>
+
+  <h2>Comment l'utiliser</h2>
+  <div class="etapes">
+    <div><b>Relisez le cours</b> et sélectionnez un passage pour le surligner (quatre couleurs) ou y attacher une note.</div>
+    <div><b>Refaites la mise en situation</b> : rédigez votre réponse, validez-la, puis comparez-la au corrigé. Une réponse validée ne se modifie plus.</div>
+    <div><b>Évaluez-vous</b> après chaque corrigé : « j'avais trouvé », « en partie » ou « à retravailler ». Votre bilan en tient compte.</div>
+    <div><b>Recommencez</b> quand vous voulez : « Refaire l'exercice » efface vos réponses et vous repartez de zéro.</div>
+    <div><b>Retrouvez vos annotations</b> réunies sur une seule page, et cochez les points d'examen que vous savez expliquer.</div>
+    <div><b>Conservez votre travail</b> : téléchargez votre sauvegarde ou enregistrez le livret en PDF, avec vos notes et vos surlignages.</div>
+  </div>
+
+  <div class="alerte-poste">
+    <b>Votre travail reste dans ce navigateur, sur cet ordinateur.</b> Pour le retrouver ailleurs ou ne pas le perdre, cliquez régulièrement sur <b>« Télécharger ma sauvegarde »</b> : vous rechargez ce fichier avec « Reprendre une sauvegarde ». Sur un poste partagé, effacez vos données avant de partir.
+  </div>
+
+  <h2>Les objectifs de la journée</h2>
+  <div class="trois"><div><b class='tt'>Classer</b>Ranger une garantie dans sa famille — sûreté personnelle, réelle immobilière ou réelle mobilière — et dire ce que cela change pour le client.</div><div><b class='tt'>Le prêteur de deniers</b>Dire quand l'hypothèque légale spéciale du prêteur de deniers est possible, et quel rang elle prend depuis 2022.</div><div><b class='tt'>Chiffrer</b>Calculer le coût complet d'une garantie hypothécaire, poste par poste, avec le barème des prêts.</div><div><b class='tt'>Expliquer la caution</b>Expliquer à un proche ce qu'implique un cautionnement solidaire, et les protections dont il bénéficie.</div><div><b class='tt'>Comparer</b>Présenter la caution d'un organisme et la comparer à une hypothèque sur la durée réelle du projet.</div><div><b class='tt'>Mobiliser une épargne</b>Proposer un nantissement lorsqu'une épargne peut garantir le prêt, et le distinguer du gage.</div></div>
+
+  <div class="champ">
+    <label for="nom">Votre prénom et votre nom — facultatif, ils figureront sur votre PDF et sur le nom de votre sauvegarde</label>
+    <input id="nom" data-k="identite_nom" autocomplete="off" placeholder="Prénom Nom">
+  </div>
+  <div class="suiv">
+    <button class="btn discret" type="button" id="btnReset">Effacer mes données de ce navigateur</button>
+    <a class="btn plein" href="#s1">Commencer par la séquence 1 →</a>
+  </div>
+</section>
+
+
+<section class="page" id="p-s1" data-seq="s1">
+  <div class="bandeau"><div class="k">Séquence 1</div><h1>Les trois familles de sûretés et la réforme de 2021</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s1c1"><header class="ch"><div class="kick">Ce qu'est une sûreté</div><h3>Une chance supplémentaire d'être payé</h3></header><div class="annot" data-z="s1c1"><p>Un prêteur ne se demande pas seulement si l'emprunteur pourra rembourser, mais ce qui se passera s'il ne le peut pas. Sans sûreté, il n'a qu'un droit de gage général sur le patrimoine de l'emprunteur, en concours avec tous les autres créanciers.</p><p>La sûreté lui ajoute soit <b>un second débiteur</b> (sûreté personnelle), soit <b>un droit sur un bien déterminé</b> (sûreté réelle). Pour l'intermédiaire, c'est un sujet de conseil autant que de technique : la garantie a un coût que le client paie, elle peut engager un proche, et elle pèse sur la revente du bien.</p></div></article><article class="carte-cours" id="s1c2"><header class="ch"><div class="kick">Les trois familles</div><h3>Sur une personne, ou sur un bien ?</h3></header><div class="annot" data-z="s1c2"><div class="trois"><div><b class="tt">Sûretés personnelles</b>Une <b>personne</b> s'engage : le cautionnement (art. 2288 du code civil), la garantie autonome (art. 2321), la lettre d'intention (art. 2322). Le créancier gagne un second patrimoine à poursuivre.</div><div><b class="tt">Sûretés réelles immobilières</b>Un <b>immeuble</b> est affecté : l'hypothèque conventionnelle, les hypothèques légales — dont l'hypothèque légale spéciale du prêteur de deniers. Le créancier gagne un droit de préférence et un droit de suite.</div><div><b class="tt">Sûretés réelles mobilières</b>Un <b>meuble</b> est affecté : le gage (meuble corporel, art. 2333 et s.) et le nantissement (meuble incorporel, art. 2355 et s.).</div></div><div class="encadre "><div class="tt">Le piège du classement</div>La caution d'un organisme, fréquente en crédit immobilier, est une sûreté <b>personnelle</b> : c'est un cautionnement, consenti par un professionnel. Elle remplace souvent une hypothèque, mais aucun bien n'est affecté.</div></div></article><article class="carte-cours" id="s1c3"><header class="ch"><div class="kick">La réforme du droit des sûretés</div><h3>L'ordonnance du 15 septembre 2021</h3></header><div class="annot" data-z="s1c3"><p>L'ordonnance n° 2021-1192 du 15 septembre 2021 a réécrit le livre IV du code civil. Elle est entrée en vigueur le <b>1er janvier 2022</b>. Trois changements vous concernent directement :</p><ul><li>les privilèges immobiliers spéciaux deviennent des hypothèques légales spéciales — le « PPD » disparaît des textes ;</li><li>ces hypothèques prennent rang à la date de leur inscription ;</li><li>le cautionnement est entièrement réécrit (art. 2288 à 2320).</li></ul><div class="encadre "><div class="tt">Repère</div>Les numéros d'articles ont changé. Un support qui cite l'ancien article 2374 pour le privilège du prêteur de deniers est antérieur à 2022.</div></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 1</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s1">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 1</div><div class="h">Trier huit garanties</div></div><div class="consigne"><div class="tt">Consigne</div><p>Classez chaque garantie dans sa famille, et dites sur quoi elle porte.</p></div><div class="cas" data-case="s1_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Un parent se porte caution du prêt de son enfant.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Sûreté personnelle.</div>
+<div class="annot" data-z="s1x1"><p>Cautionnement d'une personne physique : un second patrimoine répond de la dette.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Une hypothèque sur un appartement ancien acheté avec le prêt.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Sûreté réelle immobilière.</div>
+<div class="annot" data-z="s1x2"><p>Hypothèque légale spéciale du prêteur de deniers : le bien existe et le prêt en paie le prix.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Un contrat d'assurance-vie affecté en garantie.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Sûreté réelle mobilière.</div>
+<div class="annot" data-z="s1x3"><p>Nantissement : le bien affecté est incorporel — une créance contre l'assureur.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Un véhicule professionnel remis en garantie.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Sûreté réelle mobilière.</div>
+<div class="annot" data-z="s1x4"><p>Gage : le bien affecté est corporel.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_5"><div class="ct"><span class="lettre">5</span><span class="tx">Question 5</span><span class="badge"></span></div><p class="enonce">La caution d'un organisme de cautionnement mutuel.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_5"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Sûreté personnelle.</div>
+<div class="annot" data-z="s1x5"><p>Cautionnement consenti par un professionnel. Aucun bien n'est affecté.</p><div class="retenir"><div class="tt">Pour bien retenir</div><p>C'est l'erreur la plus fréquente : on la classe en sûreté réelle parce qu'elle remplace une hypothèque.</p></div></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_6"><div class="ct"><span class="lettre">6</span><span class="tx">Question 6</span><span class="badge"></span></div><p class="enonce">Une hypothèque sur une maison à construire.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_6"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Sûreté réelle immobilière.</div>
+<div class="annot" data-z="s1x6"><p>Hypothèque <b>conventionnelle</b> : le prêteur de deniers est impossible sur un bien à construire.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_7"><div class="ct"><span class="lettre">7</span><span class="tx">Question 7</span><span class="badge"></span></div><p class="enonce">Une société mère qui s'engage à soutenir sa filiale.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_7"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Sûreté personnelle.</div>
+<div class="annot" data-z="s1x7"><p>Lettre d'intention (art. 2322). Elle relève du crédit aux entreprises.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_8"><div class="ct"><span class="lettre">8</span><span class="tx">Question 8</span><span class="badge"></span></div><p class="enonce">Des parts sociales affectées en garantie.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_8"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Sûreté réelle mobilière.</div>
+<div class="annot" data-z="s1x8"><p>Nantissement : des parts sociales sont un bien incorporel.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="retenir"><div class="tt">À retenir de cet exercice</div><p>Le critère du tri : sur QUOI porte la garantie ? Sur une personne — son patrimoine entier — ou sur un bien déterminé ?</p></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Les trois familles de sûretés</summary><div class="in annot" data-z="s1m1"><table><tr><th>Famille</th><th>Ce qui est affecté</th></tr><tr><td>Sûretés personnelles</td><td>Une PERSONNE s'engage : cautionnement d'un proche (art. 2288), caution d'un organisme, garantie autonome, lettre d'intention</td></tr><tr><td>Sûretés réelles immobilières</td><td>Un IMMEUBLE est affecté : hypothèque conventionnelle, hypothèque légale spéciale du prêteur de deniers</td></tr><tr><td>Sûretés réelles mobilières</td><td>Un MEUBLE est affecté : gage (corporel, art. 2333) · nantissement (incorporel, art. 2355)</td></tr><tr><td>Réforme</td><td>Ord. n° 2021-1192 du 15/09/2021, en vigueur le 01/01/2022 — le « privilège » disparaît des textes</td></tr></table></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2>
+    <div class="zone notes"><textarea data-k="s1_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div>
+    <div class="photos" data-k="s1_photos"></div>
+    <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s1_ex1"><span class="q">Le critère du tri : une personne ou un bien déterminé.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s1_ex2"><span class="q">La caution d'un organisme est une sûreté personnelle.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s1_ex3"><span class="q">Gage : meuble corporel · nantissement : meuble incorporel.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s1_ex4"><span class="q">La réforme des sûretés s'applique depuis le 1er janvier 2022.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#accueil">← Accueil</a><a class="btn plein" href="#s2">Séquence 2 →</a></div>
+</section>
+<section class="page" id="p-s2" data-seq="s2">
+  <div class="bandeau"><div class="k">Séquence 2</div><h1>L'hypothèque légale spéciale du prêteur de deniers</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s2c1"><header class="ch"><div class="kick">Ce qu'elle est</div><h3>Une hypothèque née de la loi</h3></header><div class="annot" data-z="s2c1"><p>L'hypothèque légale spéciale du prêteur de deniers garantit le prêteur qui a fourni les fonds servant à payer le prix d'un immeuble (<b>art. 2402, 2° du code civil</b>). Elle est « légale » parce qu'elle naît de la loi, et non d'une convention d'hypothèque.</p><p>Elle confère les mêmes droits qu'une hypothèque : un <b>droit de préférence</b> — être payé sur le prix de vente du bien selon le rang de son inscription — et un <b>droit de suite</b> — saisir le bien entre les mains d'un acquéreur.</p><div class="encadre "><div class="tt">Le vocabulaire</div>Le jargon commercial dit encore « PPD » ou « IPPD ». Ce n'est pas une faute à l'oral, mais à l'écrit d'examen la dénomination juridique est attendue.</div></div></article><article class="carte-cours" id="s2c2"><header class="ch"><div class="kick">Quand elle est possible</div><h3>L'existant seulement</h3></header><div class="annot" data-z="s2c2"><table><tr><th></th><th>Situation</th></tr><tr><td><b>Possible</b></td><td>L'achat d'un bien EXISTANT — logement ancien, logement neuf déjà achevé, terrain.</td></tr><tr><td><b>Impossible</b></td><td>La VEFA, la construction (CCMI), les travaux : ce qui n'existe pas encore au jour de la vente ne peut pas avoir été payé par les deniers prêtés.</td></tr><tr><td><b>La preuve</b></td><td>L'acte de prêt authentique mentionne la destination des fonds, et la quittance du vendeur constate le paiement.</td></tr></table><div class="encadre "><div class="tt">Le montage mixte</div>Quand un même projet combine achat et travaux, la part du prêt qui paie le prix peut être garantie par le prêteur de deniers ; la part qui finance les travaux relève d'une hypothèque conventionnelle ou d'une caution.</div></div></article><article class="carte-cours" id="s2c3"><header class="ch"><div class="kick">Ce qu'a changé la réforme</div><h3>Le rang, pris à l'inscription</h3></header><div class="annot" data-z="s2c3"><p>Avant 2022, le privilège du prêteur de deniers prenait rang à la date de la vente, à condition d'être inscrit dans les deux mois : il était rétroactif.</p><p>Depuis le 1er janvier 2022, toutes les hypothèques — y compris celle du prêteur de deniers — prennent rang <b>au jour de leur inscription</b> (art. 2418 du code civil). La rétroactivité a disparu, et avec elle le délai de deux mois qui la conditionnait : il faut faire inscrire la garantie sans attendre.</p><div class="encadre "><div class="tt">Conséquence pratique</div>Un retard ou un rejet de la formalité peut faire perdre l'antériorité. C'est le lien direct avec la publicité foncière de la journée 5.</div></div></article><article class="carte-cours" id="s2c4"><header class="ch"><div class="kick">Pourquoi elle coûte moins cher</div><h3>L'économie, c'est la taxe</h3></header><div class="annot" data-z="s2c4"><p>Elle est <b>exonérée de taxe de publicité foncière</b>. Elle reste soumise aux émoluments du notaire, à la contribution de sécurité immobilière et aux débours.</p><p>L'économie est donc le montant de la taxe de publicité foncière : 0,70 % (environ 0,715 % frais d'assiette compris) du capital et des accessoires retenus dans l'inscription — dans nos cas, par hypothèse, le capital majoré de 20 %.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 2</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s2">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 2</div><div class="h">Inès et Mathieu Caron — expliquer et chiffrer</div></div><div class="consigne"><div class="tt">Consigne</div><p>Inès et Mathieu achètent un appartement ancien, sans travaux, avec un prêt de 165 000 €. Ils s'inquiètent des frais de garantie. Répondez-leur avec des mots simples. Débours : 250 €.</p></div><div class="cas" data-case="s2_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Pourquoi proposez-vous cette garantie plutôt qu'une hypothèque conventionnelle ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Le bien est ancien, acheté sans travaux.</div>
+<div class="annot" data-z="s2x1"><p>La garantie du prêteur de deniers est donc mobilisable. Elle protège la banque comme une hypothèque, mais elle est exonérée de taxe de publicité foncière : elle coûte moins cher.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s2_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Chiffrez l'économie de taxe de publicité foncière, puis le coût complet de la garantie.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Économie de 1 415,70 € ; coût complet de 1 034,99 €.</div>
+<div class="annot" data-z="s2x2"><p>Assiette (par hypothèse, capital majoré de 20 %) : 165 000 € × 1,20 = 198 000 €. Économie de taxe : 0,715 % × 198 000 = 1 415,70 €.<br>Émoluments : 6 500 × 1,290 % + 10 500 × 0,532 % + 43 000 × 0,355 % + 105 000 × 0,266 % = 571,66 € HT, soit 685,99 € TTC. Contribution de sécurité immobilière : 99,00 €. Débours : 250,00 €. <b>Coût complet : 1 034,99 €</b>, contre 2 450,69 € en hypothèque conventionnelle.</p><div class="retenir"><div class="tt">Pour bien retenir</div><p>Calculez les émoluments tranche par tranche, sur le barème des PRÊTS.</p></div></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s2_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Quelle est la condition essentielle, et quel est le rang de la garantie depuis 2022 ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Un bien existant dont le prêt paie le prix ; rang à l'inscription.</div>
+<div class="annot" data-z="s2x3"><p>Le bien doit exister (ancien ou neuf achevé) et le prêt doit servir à en payer le prix. La garantie prend rang à la date de son inscription : il faut la faire inscrire sans attendre. Le délai de deux mois de l'ancien privilège a disparu avec la rétroactivité.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s2_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Le couple envisage finalement 20 000 € de travaux, financés par le même prêt. Qu'est-ce que cela change ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">La part travaux se garantit autrement.</div>
+<div class="annot" data-z="s2x4"><p>La part qui paie le prix reste garantie par le prêteur de deniers. La part travaux ne peut pas l'être : elle sera couverte par une hypothèque conventionnelle (soumise à la taxe) ou par une caution. Le coût de la garantie augmente.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="retenir"><div class="tt">À retenir de cet exercice</div><p>Depuis 2022, le rang est pris à l'INSCRIPTION. La documentation ancienne parle encore de rétroactivité au jour de la vente : elle est périmée.</p></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>2 · L'hypothèque légale spéciale du prêteur de deniers (ex-PPD)</summary><div class="in annot" data-z="s2m1"><table><tr><th>Repère</th><th>Contenu</th></tr><tr><td>Base</td><td>Art. 2402, 2° du code civil — naît de la loi</td></tr><tr><td>Possible</td><td>Prêt servant à payer le prix d'un bien EXISTANT (ancien, neuf achevé, terrain) : l'acte de prêt constate la destination des fonds, la quittance du vendeur leur emploi</td></tr><tr><td>Impossible</td><td>VEFA, construction, travaux — la part travaux d'un prêt mixte se garantit autrement</td></tr><tr><td>Rang</td><td>Au jour de l'INSCRIPTION (art. 2418) — fin de la rétroactivité et du délai de deux mois qui la conditionnait : inscrire sans attendre</td></tr><tr><td>Coût</td><td>Exonérée de taxe de publicité foncière : l'économie = la taxe</td></tr></table></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2>
+    <div class="zone notes"><textarea data-k="s2_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div>
+    <div class="photos" data-k="s2_photos"></div>
+    <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s2_ex1"><span class="q">Art. 2402, 2° : une hypothèque née de la loi.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s2_ex2"><span class="q">L'existant seulement : ni VEFA, ni construction, ni travaux.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s2_ex3"><span class="q">Rang au jour de l'inscription depuis le 1er janvier 2022 (art. 2418).</span><span class="etat"></span></label><label><input type="checkbox" data-k="s2_ex4"><span class="q">Exonérée de taxe de publicité foncière ; les autres postes restent dus.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s2_ex5"><span class="q">Montage mixte : la part travaux se garantit autrement.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#accueil">← Accueil</a><a class="btn plein" href="#s3">Séquence 3 →</a></div>
+</section>
+<section class="page" id="p-s3" data-seq="s3">
+  <div class="bandeau"><div class="k">Séquence 3</div><h1>L'hypothèque conventionnelle et le coût complet d'une garantie</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s3c1"><header class="ch"><div class="kick">Ce qu'elle est</div><h3>Une hypothèque consentie par acte notarié</h3></header><div class="annot" data-z="s3c1"><p>L'hypothèque conventionnelle affecte un immeuble en garantie sans déposséder le propriétaire. Elle est consentie par acte notarié et n'est opposable aux tiers que par son <b>inscription</b> au service de la publicité foncière.</p><p>Depuis 2022, elle peut être consentie sur des immeubles présents ou <b>futurs</b> (art. 2414 du code civil). C'est la garantie de la VEFA, de la construction et des travaux — tout ce que le prêteur de deniers ne couvre pas. Si le prêteur l'accepte, une caution peut aussi garantir ces opérations.</p></div></article><article class="carte-cours" id="s3c2"><header class="ch"><div class="kick">Le coût complet</div><h3>Quatre postes</h3></header><div class="annot" data-z="s3c2"><table><tr><th>Poste</th><th>Règle</th></tr><tr><td>Émoluments du notaire</td><td>Barème proportionnel des <b>PRÊTS</b> (art. A. 444-143 du code de commerce) : 1,290 % jusqu'à 6 500 € ; 0,532 % de 6 500 à 17 000 € ; 0,355 % de 17 000 à 60 000 € ; 0,266 % au-delà. Assiette : le capital prêté. TVA 20 % en sus.</td></tr><tr><td>Taxe de publicité foncière</td><td>0,70 %, soit environ 0,715 % frais d'assiette compris (taux de nos calculs), sur le capital et les accessoires retenus dans l'inscription — par hypothèse, capital majoré de 20 %. Exonérée pour le prêteur de deniers.</td></tr><tr><td>Contribution de sécurité immobilière</td><td>0,05 % de la même assiette, minimum 8 € (CGI, art. 881 H et 881 M). Due dans les deux cas.</td></tr><tr><td>Débours et formalités</td><td>État hypothécaire, cadastre… Forfait de démonstration : 250 €.</td></tr></table><div class="encadre "><div class="tt">La confusion la plus fréquente</div>Le barème de la VENTE (3,870 % / 1,596 % / 1,064 % / 0,799 %) n'a rien à faire dans ce calcul : il rémunère l'acte d'acquisition, pas la garantie.</div><div class="encadre "><div class="tt">Les deux « 20 % » n'ont aucun rapport</div>La TVA de 20 % porte sur les émoluments du notaire. La majoration de 20 % de l'assiette est une hypothèse de nos cas pour les intérêts et accessoires. Ni la taxe ni la contribution ne sont soumises à TVA.</div></div></article><article class="carte-cours" id="s3c3"><header class="ch"><div class="kick">Durée et mainlevée</div><h3>Date extrême, renouvellement, mainlevée</h3></header><div class="annot" data-z="s3c3"><p>L'inscription produit effet jusqu'à une <b>date extrême</b> : au plus un an après la dernière échéance du prêt, dans la limite de cinquante ans. Elle peut être renouvelée avant cette date ; à défaut, elle cesse de produire effet. À la date extrême, aucune mainlevée n'est à payer.</p><p>Pour libérer le bien <b>avant</b> — en cas de revente notamment —, il faut une mainlevée par acte notarié, puis la radiation : émolument fixe de 78 € jusqu'à 77 090 € de capital, 150 € au-delà, plus la TVA, les formalités et la contribution de sécurité immobilière. Un remboursement anticipé sans vente n'impose pas, à lui seul, de radiation.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 3</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s3">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 3</div><div class="h">Sandrine et Éric Caron — la construction</div></div><div class="consigne"><div class="tt">Consigne</div><p>Sandrine et Éric font construire leur maison (CCMI). Prêt de 240 000 € sur 240 mois, taux débiteur annuel de 2,70 %, assurance 0,20 % du capital initial par an. Débours : 250 €. Calculez, puis expliquez au client.</p></div><div class="cas" data-case="s3_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Pourquoi l'hypothèque conventionnelle s'impose-t-elle ici ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s3_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Le bien est à construire.</div>
+<div class="annot" data-z="s3x1"><p>Le prêteur de deniers ne garantit que l'existant. L'hypothèque conventionnelle, qui peut porter sur des biens futurs, couvre la construction.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s3_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Calculez la mensualité, assurance comprise.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s3_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">1 335,28 € par mois.</div>
+<div class="annot" data-z="s3x2"><p>Mensualité de crédit : 1 295,28 €. Assurance : 240 000 × 0,20 % ÷ 12 = 40,00 €. Mensualité totale : 1 335,28 €.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s3_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Calculez le coût complet de la garantie, poste par poste.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s3_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">3 378,59 €.</div>
+<div class="annot" data-z="s3x3"><p>Émoluments : 6 500 × 1,290 % = 83,85 € ; 10 500 × 0,532 % = 55,86 € ; 43 000 × 0,355 % = 152,65 € ; 180 000 × 0,266 % = 478,80 € → 771,16 € HT, soit 925,39 € TTC. Assiette garantie (par hypothèse, capital majoré de 20 %) : 288 000 €. Taxe de publicité foncière : 2 059,20 € ; contribution de sécurité immobilière : 144,00 € ; débours : 250,00 €. <b>Total : 3 378,59 €.</b></p><div class="retenir"><div class="tt">Pour bien retenir</div><p>Deux erreurs à éviter : oublier les émoluments du notaire, et utiliser le barème de la vente au lieu de celui des prêts.</p></div></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s3_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Expliquez au client la différence entre l'émolument du notaire et le coût complet.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s3_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">L'émolument n'est qu'un des quatre postes.</div>
+<div class="annot" data-z="s3x4"><p>L'émolument (925,39 € TTC) rémunère l'acte. Le coût complet y ajoute la taxe de publicité foncière, la contribution de sécurité immobilière et les débours : l'émolument n'en représente qu'un peu plus du quart.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="retenir"><div class="tt">À retenir de cet exercice</div><p>Le coût complet d'une hypothèque se calcule poste par poste. Un repère de 1,4 à 1,6 % du capital sert à vérifier la vraisemblance, jamais à calculer.</p></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>3 · L'hypothèque conventionnelle et le coût complet</summary><div class="in annot" data-z="s3m1"><table><tr><th>Repère</th><th>Contenu</th></tr><tr><td>Champ</td><td>Biens présents ou FUTURS (art. 2414) : VEFA, construction, travaux</td></tr><tr><td>Émoluments</td><td>Barème PRÊTS (A. 444-143) : 1,290 % ≤ 6 500 € · 0,532 % → 17 000 € · 0,355 % → 60 000 € · 0,266 % au-delà, sur le capital, + TVA 20 %</td></tr><tr><td>Taxe de publicité foncière</td><td>0,70 % (≈ 0,715 % frais d'assiette compris) du capital et des accessoires inscrits — par hypothèse, capital majoré de 20 % — non due pour le prêteur de deniers</td></tr><tr><td>Contribution de sécurité immobilière</td><td>0,05 % de la même assiette, minimum 8 € — due dans les deux cas</td></tr><tr><td>Débours</td><td>Forfait de démonstration : 250 €</td></tr><tr><td>Mainlevée</td><td>Inutile à la date extrême (dernière échéance + 1 an). Pour libérer le bien avant : émolument 78 € (≤ 77 090 €) ou 150 € HT + TVA, formalités, contribution</td></tr></table></div></details><details class="bloc"><summary>Exemple chiffré — prêt de 200 000 €, assiette 240 000 €</summary><div class="in annot" data-z="s3m2"><table><tr><th>Poste</th><th>Hypothèque conventionnelle</th><th>Prêteur de deniers</th></tr><tr><td>Taxe de publicité foncière (0,715 %)</td><td>1 716,00 €</td><td>0 € (exonérée)</td></tr><tr><td>Contribution de sécurité immobilière</td><td>120,00 €</td><td>120,00 €</td></tr><tr><td>Émoluments (664,76 € HT + TVA)</td><td>797,71 €</td><td>797,71 €</td></tr><tr><td>Débours (forfait)</td><td>250,00 €</td><td>250,00 €</td></tr><tr><td><b>Total</b></td><td><b>2 883,71 €</b></td><td><b>1 167,71 €</b></td></tr></table></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2>
+    <div class="zone notes"><textarea data-k="s3_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div>
+    <div class="photos" data-k="s3_photos"></div>
+    <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s3_ex1"><span class="q">Hypothèque conventionnelle : acte notarié, inscription, biens présents ou futurs.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s3_ex2"><span class="q">Quatre postes : émoluments + TVA, taxe, contribution, débours.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s3_ex3"><span class="q">Les émoluments se calculent sur le barème des PRÊTS.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s3_ex4"><span class="q">La TVA ne porte que sur les émoluments.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s3_ex5"><span class="q">Mainlevée : seulement pour libérer le bien avant la date extrême.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#accueil">← Accueil</a><a class="btn plein" href="#s4">Séquence 4 →</a></div>
+</section>
+<section class="page" id="p-s4" data-seq="s4">
+  <div class="bandeau"><div class="k">Séquence 4</div><h1>La caution d'un particulier</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s4c1"><header class="ch"><div class="kick">Simple ou solidaire</div><h3>Deux bénéfices, deux questions</h3></header><div class="annot" data-z="s4c1"><p>Par le cautionnement, la caution s'oblige envers le créancier à payer la dette du débiteur en cas de défaillance de celui-ci (art. 2288 du code civil).</p><table><tr><th></th><th>Bénéfice de discussion (art. 2305)</th><th>Bénéfice de division (art. 2306)</th></tr><tr><td>Ce qu'il permet</td><td>Obliger le créancier à poursuivre d'abord le débiteur</td><td>Entre plusieurs cautions, ne payer que sa part</td></tr><tr><td>Qui en est privé</td><td>La caution solidaire avec le débiteur, celle qui y a renoncé</td><td>Les cautions solidaires entre elles, celles qui y ont renoncé</td></tr><tr><td>Mise en œuvre</td><td>À invoquer dès les premières poursuites</td><td>À invoquer ; partage entre cautions solvables</td></tr></table><p>La caution solidaire peut donc être poursuivie directement, sans attendre, <b>dans la limite de son engagement</b>. C'est la forme exigée en pratique par les prêteurs. Si l'acte ne prévoit pas la solidarité, le cautionnement reste valable, mais il est simple.</p></div></article><article class="carte-cours" id="s4c2"><header class="ch"><div class="kick">La mention</div><h3>À peine de nullité</h3></header><div class="annot" data-z="s4c2"><p>La caution personne physique <b>appose elle-même</b> une mention exprimant qu'elle s'engage à payer ce que doit le débiteur en cas de défaillance, dans la limite d'un montant en principal et accessoires, en chiffres et en lettres — à peine de nullité (art. 2297). En cas de différence, la somme en lettres prévaut.</p><p>Depuis 2022, la formule n'est plus sacramentelle et la mention peut être apposée par voie électronique. Une simple signature ne la remplace pas. Si la caution est privée des bénéfices de discussion ou de division, elle le reconnaît dans la mention ; à défaut, elle les conserve.</p></div></article><article class="carte-cours" id="s4c3"><header class="ch"><div class="kick">Les protections</div><h3>Face à un créancier professionnel</h3></header><div class="annot" data-z="s4c3"><table><tr><th>Protection</th><th>Objet</th><th>Sanction</th></tr><tr><td>Mise en garde (art. 2299)</td><td>Engagement du DÉBITEUR inadapté à ses capacités financières</td><td>Déchéance à hauteur du préjudice subi</td></tr><tr><td>Proportionnalité (art. 2300)</td><td>Engagement de la CAUTION manifestement disproportionné à ses revenus et à son patrimoine, lors de la conclusion</td><td>Engagement RÉDUIT au montant qu'elle pouvait garantir</td></tr><tr><td>Information annuelle (art. 2302)</td><td>Avant le 31 mars : la dette restant due au 31 décembre</td><td>Perte des intérêts et pénalités de la période</td></tr><tr><td>Premier incident (art. 2303)</td><td>Dès le premier impayé non régularisé dans le mois</td><td>Perte des intérêts et pénalités jusqu'à l'information</td></tr></table><div class="encadre "><div class="tt">Avant 2022</div>Pour un cautionnement conclu avant le 1er janvier 2022, le créancier ne pouvait pas se prévaloir d'un engagement manifestement disproportionné, sauf si le patrimoine de la caution lui permettait de faire face au moment où elle était appelée.</div></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 4</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s4">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 4</div><div class="h">Léa Caron et son père</div></div><div class="consigne"><div class="tt">Consigne</div><p>Éric Caron, 58 ans, se demande ce qu'implique réellement de se porter caution solidaire du prêt de sa fille Léa (26 ans, CDI depuis 8 mois, studio à 120 000 €, apport faible). Répondez-lui.</p></div><div class="cas" data-case="s4_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Qu'est-ce qu'une caution solidaire ? Expliquez-le à Éric.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s4_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Il paie la dette de Léa si elle ne le fait pas — et la banque peut s'adresser directement à lui.</div>
+<div class="annot" data-z="s4x1"><p>Il s'engage à payer la dette de Léa si elle ne le fait pas. « Solidaire » : la banque peut se tourner directement vers lui, sans poursuivre d'abord Léa, dans la limite de son engagement.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s4_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Distinguez le bénéfice de discussion et le bénéfice de division.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s4_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Discussion : poursuivre d'abord le débiteur. Division : ne payer que sa part entre plusieurs cautions.</div>
+<div class="annot" data-z="s4x2"><p>Solidaire avec Léa, Éric ne peut pas opposer le bénéfice de discussion. Le bénéfice de division ne jouerait qu'entre plusieurs cautions, et seulement si elles ne sont pas solidaires entre elles ni n'y ont renoncé. Il n'est tenu que dans la limite de son engagement.</p><div class="retenir"><div class="tt">Pour bien retenir</div><p>Ne dites jamais que la caution solidaire « renonce aux deux bénéfices » : ce sont deux questions distinctes.</p></div></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s4_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Quelles protections la loi lui accorde-t-elle ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s4_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Mention, mise en garde, proportionnalité, information.</div>
+<div class="annot" data-z="s4x3"><p>La mention à apposer lui-même, la mise en garde du prêteur, l'exigence de proportionnalité, l'information annuelle sur la dette restant due et l'information dès le premier incident de paiement.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s4_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Éric gagne 2 400 € par mois et possède une épargne de 15 000 €. Le prêt de Léa est de 115 000 €. Que doit-il comprendre ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s4_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">L'engagement pourrait être jugé disproportionné : il serait réduit, pas effacé.</div>
+<div class="annot" data-z="s4x4"><p>La sanction serait la réduction du cautionnement, non sa disparition : il resterait tenu à hauteur de ce qu'il pouvait engager. L'objectif n'est pas de le rassurer mais de l'éclairer — et, le cas échéant, d'étudier une caution d'organisme.</p><div class="retenir"><div class="tt">Pour bien retenir</div><p>Il n'existe aucun seuil chiffré de disproportion dans le texte : c'est une appréciation au cas par cas.</p></div></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="retenir"><div class="tt">À retenir de cet exercice</div><p>Formule proscrite : « c'est une simple formalité ». Le proche doit s'engager en sachant sur quoi, jusqu'à combien, et avec quelles protections.</p></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>4 · La caution d'un particulier</summary><div class="in annot" data-z="s4m1"><table><tr><th>Repère</th><th>Contenu</th></tr><tr><td>Solidaire</td><td>Tenue solidairement avec le débiteur : pas de bénéfice de discussion (art. 2305) — poursuivie directement, dans la limite de son engagement</td></tr><tr><td>Plusieurs cautions</td><td>Bénéfice de division (art. 2306), sauf cautions solidaires entre elles ou renonciation</td></tr><tr><td>Mention</td><td>Apposée par la caution, montant en chiffres et en lettres, à peine de nullité (art. 2297)</td></tr><tr><td>Mise en garde</td><td>Art. 2299 — sur les capacités du DÉBITEUR</td></tr><tr><td>Proportionnalité</td><td>Art. 2300 — disproportion manifeste : engagement RÉDUIT (avant 2022 : cautionnement inopposable, sauf retour à meilleure fortune)</td></tr><tr><td>Information</td><td>Annuelle, sur la dette restant due (art. 2302) · dès le premier incident de paiement non régularisé dans le mois (art. 2303)</td></tr></table></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2>
+    <div class="zone notes"><textarea data-k="s4_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div>
+    <div class="photos" data-k="s4_photos"></div>
+    <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s4_ex1"><span class="q">Solidaire avec le débiteur : pas de bénéfice de discussion.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s4_ex2"><span class="q">Le bénéfice de division ne joue qu'entre cautions non solidaires entre elles.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s4_ex3"><span class="q">La mention est apposée par la caution elle-même, à peine de nullité.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s4_ex4"><span class="q">Mise en garde : le débiteur · proportionnalité : la caution.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s4_ex5"><span class="q">Information annuelle et dès le premier incident.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#accueil">← Accueil</a><a class="btn plein" href="#s5">Séquence 5 →</a></div>
+</section>
+<section class="page" id="p-s5" data-seq="s5">
+  <div class="bandeau"><div class="k">Séquence 5</div><h1>La caution d'un organisme</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s5c1"><header class="ch"><div class="kick">Le mécanisme</div><h3>Un professionnel se porte caution</h3></header><div class="annot" data-z="s5c1"><p>Un organisme spécialisé se porte caution du prêt : c'est un cautionnement consenti par un professionnel, donc une sûreté personnelle. L'emprunteur paie une <b>commission</b> et verse une <b>participation à un fonds mutuel</b> de garantie.</p><p>Il n'y a ni acte notarié de garantie, ni inscription au service de la publicité foncière, ni mainlevée à la revente. Si l'emprunteur ne paie plus, l'organisme désintéresse le prêteur, puis se retourne contre l'emprunteur : la dette ne disparaît pas, elle change de créancier.</p></div></article><article class="carte-cours" id="s5c2"><header class="ch"><div class="kick">Le coût</div><h3>Une restitution éventuelle</h3></header><div class="annot" data-z="s5c2"><p>Une partie de la participation peut être restituée à la fin du prêt, y compris en cas de remboursement anticipé, <b>selon les conditions de l'organisme et du produit</b>. Son existence, son montant et son calendrier se lisent dans les conditions : ils ne se supposent pas.</p><p>Le coût de la garantie entre dans le coût total du crédit, donc dans le TAEG.</p></div></article><article class="carte-cours" id="s5c3"><header class="ch"><div class="kick">Ses atouts et ses limites</div><h3>Comparer, sans palmarès</h3></header><div class="annot" data-z="s5c3"><ul><li>Pas de formalité hypothécaire, et donc pas de frais de mainlevée en cas de revente ou de remboursement anticipé.</li><li>Un coût à comparer, sur devis, à celui d'une hypothèque.</li><li>Le dossier doit être accepté par l'organisme, selon ses propres critères ; un refus renvoie vers une garantie hypothécaire.</li></ul><div class="encadre "><div class="tt">La méthode</div>Pour chaque garantie possible, sur la durée réelle de détention : coût initial + coût de sortie − restitution réellement prévue. La bonne garantie dépend du projet, de la durée de détention et de l'acceptation du dossier.</div></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 5</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s5">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 5</div><div class="h">Karim et Nadia Belkacem — comparer</div></div><div class="consigne"><div class="tt">Consigne</div><p>Achat à 230 000 € dans l'ancien, prêt de 200 000 €. Le couple envisage de revendre dans six ans. Comparez les trois garanties possibles, puis présentez votre recommandation. Valeurs de démonstration pour la caution : commission 600 €, participation 1 800 €, dont, par hypothèse, 60 % restituables selon les conditions de l'organisme.</p></div><div class="cas" data-case="s5_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Calculez le coût de l'hypothèque conventionnelle et celui de l'hypothèque légale spéciale du prêteur de deniers.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s5_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">2 883,71 € et 1 167,71 €.</div>
+<div class="annot" data-z="s5x1"><p>Assiette garantie (par hypothèse, capital majoré de 20 %) : 240 000 €. Émoluments sur 200 000 € : 664,76 € HT, soit 797,71 € TTC. Hypothèque conventionnelle : taxe 1 716,00 € + contribution 120,00 € + émoluments 797,71 € + débours 250,00 € = 2 883,71 €. Prêteur de deniers : 1 167,71 € (sans taxe).</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s5_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Comparez-les à la caution d'un organisme.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s5_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">2 400 € versés ; 1 320 € nets si la restitution est prévue.</div>
+<div class="annot" data-z="s5x2"><p>Caution : 2 400 € versés. En cas de revente à six ans, le prêt est remboursé par anticipation ; si les conditions prévoient alors une restitution (hypothèse : 60 % de 1 800 €, soit 1 080 €), le coût net est de 1 320 €. Sans restitution, il reste de 2 400 €.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s5_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Quel élément du projet pèse dans la recommandation ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s5_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">La revente à six ans.</div>
+<div class="annot" data-z="s5x3"><p>Avec une hypothèque, il faudra une mainlevée anticipée (émolument de 150 € HT, formalités, contribution : quelques centaines d'euros). Avec la caution, aucune mainlevée. Le prêteur de deniers reste le moins cher à la signature ; sur la durée réelle du projet, la comparaison doit intégrer le coût de sortie de chaque garantie.</p><div class="retenir"><div class="tt">Pour bien retenir</div><p>Les conditions de restitution relèvent des conditions de l'organisme : elles se lisent, elles ne se supposent pas.</p></div></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="retenir"><div class="tt">À retenir de cet exercice</div><p>Pas de palmarès : ne présentez jamais une garantie comme « la meilleure » ou « la plus répandue » sans source datée.</p></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>5 · La caution d'un organisme</summary><div class="in annot" data-z="s5m1"><table><tr><th>Repère</th><th>Contenu</th></tr><tr><td>Nature</td><td>Cautionnement consenti par un professionnel — sûreté personnelle</td></tr><tr><td>Coût</td><td>Commission + participation à un fonds mutuel, restituable en partie selon les conditions de l'organisme</td></tr><tr><td>Formalités</td><td>Ni inscription, ni mainlevée hypothécaire ; accord de l'organisme selon ses critères</td></tr><tr><td>Impayés</td><td>L'organisme paie, puis se retourne contre l'emprunteur</td></tr></table></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2>
+    <div class="zone notes"><textarea data-k="s5_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div>
+    <div class="photos" data-k="s5_photos"></div>
+    <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s5_ex1"><span class="q">La caution d'un organisme est un cautionnement : une sûreté personnelle.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s5_ex2"><span class="q">Ni inscription ni mainlevée ; accord selon les critères de l'organisme.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s5_ex3"><span class="q">La restitution est éventuelle, selon les conditions de l'organisme.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s5_ex4"><span class="q">On compare des coûts nets, sur la durée réelle du projet.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#accueil">← Accueil</a><a class="btn plein" href="#s6">Séquence 6 →</a></div>
+</section>
+<section class="page" id="p-s6" data-seq="s6">
+  <div class="bandeau"><div class="k">Séquence 6</div><h1>Le nantissement et le gage</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s6c1"><header class="ch"><div class="kick">Gage et nantissement</div><h3>Corporel ou incorporel</h3></header><div class="annot" data-z="s6c1"><div class="trois"><div><b class="tt">Le gage</b>Un bien meuble <b>corporel</b> — un véhicule, du matériel, un stock. Il peut être constitué avec ou sans dépossession (art. 2333 et s.). Il devient opposable par une publicité ou par la remise du bien.</div><div><b class="tt">Le nantissement</b>Un bien meuble <b>incorporel</b> — une créance, un contrat d'assurance-vie, un compte-titres, des parts sociales, un fonds de commerce (art. 2355 et s.). Le nantissement d'une créance se fait par écrit, à peine de nullité, et se notifie au débiteur de la créance.</div><div><b class="tt">La même logique</b>Ce sont deux sûretés réelles <b>mobilières</b> : seule la nature du bien affecté change. Si le bien est un immeuble, on revient à l'hypothèque.</div></div></div></article><article class="carte-cours" id="s6c2"><header class="ch"><div class="kick">Le nantissement d'une épargne</div><h3>Garantir sans hypothéquer</h3></header><div class="annot" data-z="s6c2"><p>Le client conserve son épargne, qui continue de produire. Elle garantit le prêt sans hypothèque et sans inscription au service de la publicité foncière. Des formalités et des frais peuvent toutefois exister selon le contrat et le prêteur : le nantissement n'est pas gratuit par principe.</p><p>Pour un contrat d'assurance-vie, le nantissement se fait par avenant ou par acte, l'assureur en est informé et, si un bénéficiaire a déjà accepté le contrat, son accord est nécessaire.</p><div class="encadre "><div class="tt">Les contreparties à annoncer</div>L'épargne est <b>affectée en garantie</b> : les rachats sont soumis à l'accord du prêteur, selon la convention. Le nantissement ne garantit qu'à hauteur de la valeur nantie : un complément peut être exigé. Sur des unités de compte, la valeur peut baisser. La garantie est libérée selon les conditions de la convention.</div></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 6</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s6">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 6</div><div class="h">Brigitte Caron — investir sans hypothéquer</div></div><div class="consigne"><div class="tt">Consigne</div><p>Brigitte, 55 ans, cadre, détient une assurance-vie de 90 000 € et souhaite financer un investissement de 150 000 € sans hypothéquer son bien.</p></div><div class="cas" data-case="s6_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Qu'est-ce qu'un nantissement, et quel est son intérêt pour Brigitte ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s6_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Une garantie sur un bien meuble incorporel : son contrat d'assurance-vie.</div>
+<div class="annot" data-z="s6x1"><p>Elle conserve son épargne, qui garantit le prêt sans hypothèque ni inscription au service de la publicité foncière.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s6_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Distinguez-le du gage.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s6_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Gage : bien corporel · nantissement : bien incorporel.</div>
+<div class="annot" data-z="s6x2"><p>Le gage porte sur un bien corporel (véhicule, matériel) ; le nantissement sur un bien incorporel. Même logique de sûreté réelle mobilière.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s6_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Quelle contrepartie devez-vous lui annoncer ?</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s6_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Elle ne dispose plus librement de son contrat ; un complément peut être exigé.</div>
+<div class="annot" data-z="s6x3"><p>Tant que le prêt court, les rachats sont soumis à l'accord du prêteur. L'épargne garantit 90 000 € pour un prêt de 150 000 € : le prêteur peut exiger une garantie complémentaire.</p><div class="retenir"><div class="tt">Pour bien retenir</div><p>Un nantissement ne couvre pas forcément tout le prêt : il garantit au plus la valeur nantie.</p></div></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="retenir"><div class="tt">À retenir de cet exercice</div><p>Le critère en un mot : CORPOREL (gage) ou INCORPOREL (nantissement).</p></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>6 · Nantissement et gage</summary><div class="in annot" data-z="s6m1"><table><tr><th>Repère</th><th>Contenu</th></tr><tr><td>Nantissement</td><td>Bien meuble INCORPOREL : assurance-vie, compte-titres, parts sociales — l'épargne garantit le prêt sans hypothèque ; assurance-vie : rachats sous accord du prêteur, accord du bénéficiaire acceptant le cas échéant</td></tr><tr><td>Gage</td><td>Bien meuble CORPOREL : véhicule, matériel</td></tr><tr><td>Coût</td><td>Ni taxe de publicité foncière ni mainlevée hypothécaire — mais des formalités et des frais peuvent exister</td></tr></table></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2>
+    <div class="zone notes"><textarea data-k="s6_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div>
+    <div class="photos" data-k="s6_photos"></div>
+    <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s6_ex1"><span class="q">Corporel → gage · incorporel → nantissement · immeuble → hypothèque.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s6_ex2"><span class="q">Nantissement de créance : écrit à peine de nullité, notification au débiteur.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s6_ex3"><span class="q">Assurance-vie nantie : accord du bénéficiaire acceptant ; rachats sous accord du prêteur.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s6_ex4"><span class="q">Un nantissement garantit au plus la valeur nantie.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#accueil">← Accueil</a><a class="btn plein" href="#s7">Séquence 7 →</a></div>
+</section>
+<section class="page" id="p-s7" data-seq="s7">
+  <div class="bandeau"><div class="k">Séquence 7</div><h1>Cas de synthèse — choisir la garantie</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s7c1"><header class="ch"><div class="kick">La grille de choix</div><h3>Quatre questions, dans l'ordre</h3></header><div class="annot" data-z="s7c1"><ol><li><b>Le bien existe-t-il au jour de l'achat ?</b> Si non, le prêteur de deniers est impossible.</li><li><b>Le client envisage-t-il de revendre avant le terme ?</b> Si oui, la mainlevée pèse en défaveur de l'hypothèque.</li><li><b>Un proche s'engage-t-il ?</b> Si oui, les protections de la caution personne physique s'appliquent et doivent être expliquées.</li><li><b>Le client détient-il une épargne mobilisable ?</b> Si oui, le nantissement est une option.</li></ol><div class="encadre "><div class="tt">Toujours</div>Pour chaque dossier : les garanties possibles, la garantie impossible et pourquoi, et l'argument AU CLIENT — pas seulement la qualification juridique.</div></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 7</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s7">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 7</div><div class="h">Quatre dossiers, une garantie chacun</div></div><div class="consigne"><div class="tt">Consigne</div><p>Pour chaque dossier : garanties possibles, garantie impossible et pourquoi, argument au client.</p></div><div class="cas" data-case="s7_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Dossier 1 — Achat d'un appartement en VEFA à 260 000 €, prêt de 230 000 €.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s7_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Hypothèque conventionnelle ou caution d'un organisme.</div>
+<div class="annot" data-z="s7x1"><p>Le prêteur de deniers est impossible : le bien est à construire.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s7_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Dossier 2 — Achat d'une maison ancienne à 310 000 €, prêt de 250 000 €, revente prévue dans quatre ans pour mutation.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s7_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Prêteur de deniers possible — mais chiffrer la caution.</div>
+<div class="annot" data-z="s7x2"><p>Le prêteur de deniers est possible et le moins cher à la signature. Mais la revente à quatre ans imposera une mainlevée : la caution d'un organisme mérite d'être chiffrée.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s7_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Dossier 3 — Jeune emprunteur, CDI récent, apport faible ; sa mère propose de se porter caution.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s7_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Cautionnement solidaire possible, à expliquer — ou caution d'un organisme.</div>
+<div class="annot" data-z="s7x3"><p>Expliquer la solidarité, la mention, la mise en garde, la proportionnalité aux revenus et au patrimoine de la mère, l'information annuelle et dès le premier incident. Envisager aussi la caution d'un organisme.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s7_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Dossier 4 — Achat d'un appartement ancien à 245 000 € et 18 000 € de travaux, financés par un même prêt de 200 000 €.</p>
+<div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s7_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div>
+<div class="corrige"><div class="ra">Réponse attendue</div><div class="rh">Montage mixte.</div>
+<div class="annot" data-z="s7x4"><p>Le prêteur de deniers garantit la part du prêt qui finance le prix ; les 18 000 € de travaux relèvent d'une hypothèque conventionnelle ou d'une caution.</p><div class="retenir"><div class="tt">Pour bien retenir</div><p>C'est le cas le plus formateur : achat dans l'ancien et travaux dans un même prêt.</p></div></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="retenir"><div class="tt">À retenir de cet exercice</div><p>La bonne garantie dépend du bien, de la durée réelle de détention, des personnes engagées et de l'épargne disponible.</p></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>À retenir de la journée</summary><div class="in annot" data-z="s7m1"><ul><li>Une garantie conditionne l'octroi du crédit : son coût entre dans le TAEG.</li><li>Depuis le 1er janvier 2022, le « privilège de prêteur de deniers » n'existe plus : c'est l'hypothèque légale spéciale du prêteur de deniers (art. 2402, 2°).</li><li>Elle prend rang à la date de son INSCRIPTION (art. 2418).</li><li>Elle ne garantit que l'achat d'un bien EXISTANT : ni VEFA, ni construction, ni travaux.</li><li>Coût complet d'une hypothèque = émoluments (+ TVA) + taxe de publicité foncière + contribution + débours ; barème des PRÊTS.</li><li>La caution solidaire ne peut pas opposer le bénéfice de discussion ; le bénéfice de division ne joue qu'entre cautions non solidaires entre elles.</li><li>Nantissement = bien meuble INCORPOREL ; gage = bien meuble CORPOREL.</li></ul></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2>
+    <div class="zone notes"><textarea data-k="s7_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div>
+    <div class="photos" data-k="s7_photos"></div>
+    <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s7_ex1"><span class="q">Je sais appliquer la grille de choix en quatre questions.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s7_ex2"><span class="q">Je sais expliquer un montage mixte achat + travaux.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s7_ex3"><span class="q">Je sais intégrer le coût de sortie dans une comparaison.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s7_ex4"><span class="q">Je formule toujours l'argument au client.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#accueil">← Accueil</a><a class="btn plein" href="#bilan">Mon bilan →</a></div>
+</section>
+
+<section class="page" id="p-annotations">
+  <div class="bandeau"><div class="k">Toute la journée</div><h1>Mes annotations</h1><div class="s">Vos passages surlignés et vos notes, séquence par séquence</div></div>
+  <div class="liste-annot" id="listeAnnot"></div>
+</section>
+
+<section class="page" id="p-bilan">
+  <div class="bandeau"><div class="k">Toute la journée</div><h1>Mon bilan de révision</h1><div class="s">Où vous en êtes, et ce qu'il vous reste à retravailler</div></div>
+  <div class="bilan-grille" id="bilanGrille"></div>
+  <h2><span class="pastille">À reprendre</span> Ce qu'il vous reste à retravailler</h2>
+  <div class="carte" id="aRevoir"></div>
+  <h2><span class="pastille">Synthèse</span> Les sept phrases à retenir</h2>
+  <div class="carte synthese annot" data-z="bilanSynth"><ol><li>Une garantie conditionne l'octroi du crédit : son coût entre dans le TAEG.</li><li>Sur une personne ou sur un bien ? C'est le premier tri.</li><li>Le prêteur de deniers : l'existant seulement, le rang à l'inscription.</li><li>Le coût complet d'une hypothèque : quatre postes, le barème des prêts.</li><li>La caution solidaire est poursuivie directement, dans la limite de son engagement — et elle est protégée.</li><li>Une restitution se lit dans les conditions ; elle ne se suppose pas.</li><li>Nantissement incorporel, gage corporel.</li></ol></div>
+  <h2><span class="pastille">Moi</span> Ce que je retiens de la journée</h2>
+  <div class="zone notes"><textarea data-k="bilan_retiens" placeholder="Les trois idées que vous retenez, et la question que vous voulez poser à votre formateur…"></textarea></div>
+  <h2><span class="pastille">Conserver</span> Garder mon travail</h2>
+  <div class="carte">
+    <p><b>Télécharger ma sauvegarde</b> : un petit fichier que vous rechargez plus tard, ici ou sur un autre ordinateur, avec « Reprendre une sauvegarde ». Il contient tout : réponses, corrigés validés, auto-évaluations, surlignages, notes et photos.</p>
+    <p><b>Enregistrer en PDF</b> : la fenêtre d'impression s'ouvre ; choisissez « Enregistrer au format PDF » comme imprimante. Le PDF reprend le cours avec vos surlignages et vos notes, vos réponses et les corrigés des exercices validés.</p>
+    <div class="suiv" style="margin-top:12px;justify-content:flex-start"><button class="btn" type="button" data-act="export">⬇ Télécharger ma sauvegarde</button><button class="btn plein" type="button" data-act="print">Enregistrer en PDF</button></div>
+  </div>
+</section>
+
+<footer class="pied">TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</main>
+
+<div id="hlBar" role="toolbar" aria-label="Surligner">
+  <button type="button" class="sw c1" data-c="1" title="Surligner en jaune"></button>
+  <button type="button" class="sw c2" data-c="2" title="Surligner en vert"></button>
+  <button type="button" class="sw c3" data-c="3" title="Surligner en rose"></button>
+  <button type="button" class="sw c4" data-c="4" title="Surligner en bleu"></button>
+  <button type="button" class="nt" data-c="note" title="Surligner et ajouter une note">✎ Note</button>
+</div>
+<div id="hlPop">
+  <div class="ex"></div>
+  <textarea placeholder="Votre note sur ce passage…"></textarea>
+  <div class="row">
+    <span class="sw c1" data-c="1"></span><span class="sw c2" data-c="2"></span><span class="sw c3" data-c="3"></span><span class="sw c4" data-c="4"></span>
+    <button type="button" class="sup">Retirer</button>
+    <button type="button" class="fermer">OK</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var CLE="tmk_iobsp_b2_j6_revision_v1", LIVRET="IOBSP-B2-J6-REVISION";
+var SEQS=["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
+var TITRES={"s1": "Les trois familles", "s2": "Le prêteur de deniers", "s3": "L'hypothèque conventionnelle", "s4": "La caution d'un particulier", "s5": "La caution d'un organisme", "s6": "Le nantissement et le gage", "s7": "Choisir la garantie"};
+var ONGLETS={cours:"Le cours",exo:"Mise en situation",memo:"Fiche mémo",moi:"Mes notes"};
+function neuf(){return {v:1,champs:{},valide:{},auto:{},essais:{},hl:[],photos:{},maj:null};}
+var etat=neuf(), stockageOK=true;
+
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on");},2600);}
+function seqDe(z){var m=/^(s\d)/.exec(z);return m?m[1]:"bilan";}
+
+/* ================= Construction ================= */
+$$(".photos").forEach(function(p){
+  p.innerHTML='<div class="tt">📷 Joindre une photo de mon travail</div><div class="aide">Photo d\'une feuille, d\'un schéma, d\'une page de cahier. Elle reste dans votre livret et votre sauvegarde ; elle n\'est envoyée à personne. 4 photos au plus.</div><label class="btn no-print" style="display:inline-block">Choisir une photo<input type="file" accept="image/*" hidden></label><div class="vignettes"></div>';
+  p.querySelector("input").addEventListener("change",function(e){ajouterPhotos(p.dataset.k,e.target.files);e.target.value="";});
+});
+$$("textarea").forEach(function(t){if(t.closest("#hlPop"))return;var c=document.createElement("div");c.className="print-copy";t.parentNode.insertBefore(c,t.nextSibling);});
+
+/* ================= Sauvegarde ================= */
+function lire(){
+  try{var s=localStorage.getItem(CLE);if(s){var o=JSON.parse(s);if(o&&o.champs)etat=Object.assign(neuf(),o);}}
+  catch(e){stockageOK=false;}
+}
+function sauver(){
+  etat.maj=new Date().toISOString();
+  try{localStorage.setItem(CLE,JSON.stringify(etat));stockageOK=true;majStatut();}
+  catch(e){stockageOK=false;majStatut(true);}
+}
+function majStatut(quota){
+  var s=$("#status");
+  if(quota){s.innerHTML='<span style="color:#B3261E">Espace du navigateur plein : retirez une photo ou téléchargez votre sauvegarde.</span>';return;}
+  if(!stockageOK){s.innerHTML='<span style="color:#B3261E">Ce navigateur n\'enregistre pas automatiquement : pensez à télécharger votre sauvegarde.</span>';return;}
+  if(etat.maj){var d=new Date(etat.maj);s.innerHTML='<b>✓ Enregistré</b> dans ce navigateur à '+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'.';}
+}
+var timer;function planifier(){clearTimeout(timer);timer=setTimeout(sauver,400);}
+
+function remplir(){
+  $$("[data-k]").forEach(function(el){
+    if(el.classList.contains("photos"))return;
+    var v=etat.champs[el.dataset.k];
+    if(el.type==="checkbox"||el.type==="radio")el.checked=!!v; else el.value=(v==null?"":v);
+  });
+  $$(".photos").forEach(function(p){rendrePhotos(p.dataset.k);});
+  $$(".cas").forEach(majCas);
+  rendreTousHL();
+  majTout();
+}
+function surSaisie(e){
+  var el=e.target;if(!el.dataset||!el.dataset.k||el.type==="file")return;
+  if(el.type==="radio"){$$('input[type=radio][name="'+el.name+'"]').forEach(function(r){etat.champs[r.dataset.k]=r.checked;});}
+  else etat.champs[el.dataset.k]=(el.type==="checkbox")?el.checked:el.value;
+  majTout();planifier();
+}
+document.addEventListener("input",surSaisie);
+document.addEventListener("change",surSaisie);
+
+/* ================= Photos ================= */
+function ajouterPhotos(k,files){
+  var liste=etat.photos[k]=etat.photos[k]||[];
+  Array.prototype.slice.call(files).forEach(function(f){
+    if(liste.length>=4){toast("4 photos au plus.");return;}
+    if(!/^image\//.test(f.type)){toast("Seules les images sont acceptées.");return;}
+    var r=new FileReader();
+    r.onload=function(){var img=new Image();img.onload=function(){
+      var max=1400,sc=Math.min(1,max/Math.max(img.width,img.height));
+      var cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      liste.push({nom:f.name,data:cv.toDataURL("image/jpeg",0.72)});rendrePhotos(k);sauver();
+    };img.src=r.result;};
+    r.readAsDataURL(f);
+  });
+}
+function rendrePhotos(k){
+  var p=$('.photos[data-k="'+k+'"]');if(!p)return;
+  var box=p.querySelector(".vignettes");box.innerHTML="";
+  (etat.photos[k]||[]).forEach(function(ph,i){
+    var fig=document.createElement("figure"),im=document.createElement("img"),b=document.createElement("button");
+    im.src=ph.data;im.alt=ph.nom||"photo";b.type="button";b.textContent="✕";b.title="Retirer cette photo";
+    b.onclick=function(){etat.photos[k].splice(i,1);rendrePhotos(k);sauver();};
+    fig.appendChild(im);fig.appendChild(b);box.appendChild(fig);
+  });
+  p.classList.toggle("vide",!(etat.photos[k]||[]).length);
+}
+
+/* ================= Exercices ================= */
+function qcmJuste(c){
+  var bon=c.dataset.correct.split(",").map(Number);
+  return $$(".opt input",c).every(function(i){return i.checked===(bon.indexOf(+i.dataset.i)>-1);});
+}
+function majCas(c){
+  var k=c.dataset.case,v=!!etat.valide[k],a=etat.auto[k];
+  if(c.classList.contains("qcm")){
+    var bon=c.dataset.correct.split(",").map(Number);
+    $$(".opt",c).forEach(function(l){var i=l.querySelector("input"),ok=bon.indexOf(+i.dataset.i)>-1,m=l.querySelector(".marque");
+      l.classList.toggle("bonne",v&&ok);l.classList.toggle("faux",v&&i.checked&&!ok);
+      m.textContent=!v?"":ok?(i.checked?"✓ bonne réponse":"✓ bonne réponse, non cochée"):(i.checked?"✗ ne fallait pas cocher":"");});
+  }
+  c.classList.toggle("valide",v);
+  $$(".rep",c).forEach(function(f){f.disabled=v;});
+  $$(".auto button",c).forEach(function(b){b.classList.toggle("on",b.dataset.v===a);});
+  var bd=c.querySelector(".badge");
+  bd.className="badge"+(a?" "+a:(v?" val":""));
+  var q=c.classList.contains("qcm");
+  bd.textContent=q?(a==="ok"?"✓ Juste":a==="ko"?"✗ À retravailler":""):(a==="ok"?"✓ J'avais trouvé":a==="partiel"?"◐ En partie":a==="ko"?"✗ À retravailler":v?"Corrigé affiché":"");
+  $$("tr[data-attendu]",c).forEach(function(tr){
+    var att=tr.dataset.attendu,sel=etat.champs[tr.dataset.sel]||"",vd=tr.querySelector(".verdict");
+    if(!v){vd.textContent="";return;}
+    if(att==="En cours"){vd.className="verdict";vd.textContent=sel?"Vous aviez : "+sel:"";return;}
+    var ok=sel===att;vd.className="verdict "+(ok?"bon":"faux");vd.textContent=sel?(ok?"✓ comme vous":"✗ vous aviez : "+sel):"✗ non renseigné";
+  });
+  var sc=c.querySelector(".score");
+  if(sc){var rows=$$("tr[data-attendu]",c).filter(function(tr){return tr.dataset.attendu!=="En cours";});
+    var bons=rows.filter(function(tr){return (etat.champs[tr.dataset.sel]||"")===tr.dataset.attendu;}).length;
+    sc.textContent=v?("Vos classements : "+bons+" bon"+(bons>1?"s":"")+" sur "+rows.length+"."):"";}
+}
+function majExoBarre(seq){
+  var page=$("#p-"+seq),cas=$$(".cas",page),v=cas.filter(function(c){return etat.valide[c.dataset.case];}).length;
+  var n=etat.essais[seq]||0;
+  page.querySelector(".exo-etat").textContent="Questions corrigées : "+v+" sur "+cas.length+(n?" · exercice recommencé "+n+" fois":"");
+}
+$$(".cas").forEach(function(c){
+  c.querySelector(".valider").addEventListener("click",function(){
+    if(c.classList.contains("qcm")){
+      if(!$$(".rep",c).some(rempli)){toast("Cochez d'abord votre réponse.");return;}
+      etat.valide[c.dataset.case]=true;etat.auto[c.dataset.case]=qcmJuste(c)?"ok":"ko";majCas(c);majTout();sauver();return;
+    }
+    var vides=$$(".rep",c).filter(function(f){return !String(f.value||"").trim();});
+    if(vides.length===$$(".rep",c).length){toast("Rédigez d'abord votre réponse.");return;}
+    if(vides.length&&!confirm("Une partie de votre réponse est vide. Valider quand même ? Vos réponses seront figées."))return;
+    etat.valide[c.dataset.case]=true;majCas(c);majTout();sauver();
+    c.querySelector(".corrige").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $$(".auto button",c).forEach(function(b){b.addEventListener("click",function(){
+    etat.auto[c.dataset.case]=b.dataset.v;majCas(c);majTout();sauver();
+  });});
+});
+$$(".refaire").forEach(function(b){b.addEventListener("click",function(){
+  var seq=b.dataset.seq;
+  if(!confirm("Refaire l'exercice ? Vos réponses et vos auto-évaluations de cette mise en situation seront effacées. Vos surlignages dans les corrigés sont conservés."))return;
+  $$("#p-"+seq+" .cas").forEach(function(c){
+    var k=c.dataset.case;delete etat.valide[k];delete etat.auto[k];
+    $$(".rep",c).forEach(function(f){delete etat.champs[f.dataset.k];if(f.type==="checkbox"||f.type==="radio")f.checked=false;else f.value="";});
+    majCas(c);
+  });
+  etat.essais[seq]=(etat.essais[seq]||0)+1;majTout();sauver();window.scrollTo(0,0);toast("Exercice remis à zéro.");
+});});
+
+/* ================= Surlignage et notes ================= */
+function textNodes(zone){
+  var w=document.createTreeWalker(zone,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode;
+    if(p.closest(".outil,textarea,select,button,input,.no-annot"))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var out=[],n;while((n=w.nextNode()))out.push(n);return out;
+}
+function offsetDe(zone,cont,off){
+  var nodes=textNodes(zone),acc=0,r=document.createRange();
+  for(var i=0;i<nodes.length;i++){
+    var t=nodes[i];
+    if(t===cont)return acc+off;
+    if(cont.nodeType!==3){r.setStart(cont,off);r.collapse(true);try{if(r.comparePoint(t,0)>=0)return acc;}catch(e){}}
+    acc+=t.data.length;
+  }
+  return acc;
+}
+function appliquer(zone,h){
+  var nodes=textNodes(zone),acc=0;
+  nodes.forEach(function(t){
+    var len=t.data.length,a=Math.max(h.s,acc),b=Math.min(h.e,acc+len);
+    if(b>a&&t.data.slice(a-acc,b-acc).trim().length){
+      var mid=t;if(a-acc>0)mid=t.splitText(a-acc);
+      if(b-a<mid.data.length)mid.splitText(b-a);
+      var m=document.createElement("mark");m.className="hl c"+h.c;m.dataset.h=h.id;
+      if(h.note)m.setAttribute("data-note",h.note);
+      mid.parentNode.insertBefore(m,mid);m.appendChild(mid);
+    }
+    acc+=len;
+  });
+}
+function rendreZone(zone){
+  $$("mark.hl",zone).forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);});
+  zone.normalize();
+  etat.hl.filter(function(h){return h.z===zone.dataset.z;}).sort(function(a,b){return a.s-b.s;}).forEach(function(h){appliquer(zone,h);});
+}
+function rendreTousHL(){$$(".annot").forEach(rendreZone);majAnnotations();}
+
+var bar=$("#hlBar"),pop=$("#hlPop"),selCourante=null,hlOuvert=null;
+function cacherBar(){bar.classList.remove("on");selCourante=null;}
+function analyserSelection(){
+  var sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount){cacherBar();return;}
+  var r=sel.getRangeAt(0);
+  var za=(r.startContainer.nodeType===3?r.startContainer.parentNode:r.startContainer).closest(".annot");
+  var zb=(r.endContainer.nodeType===3?r.endContainer.parentNode:r.endContainer).closest(".annot");
+  if(!za||za!==zb||!za.offsetParent){cacherBar();return;}
+  var s=offsetDe(za,r.startContainer,r.startOffset),e=offsetDe(za,r.endContainer,r.endOffset);
+  var txt=(function(){var nodes=textNodes(za),acc=0,out="",last=null;nodes.forEach(function(t){var a=Math.max(s,acc),b=Math.min(e,acc+t.data.length);
+    if(b>a){var bl=t.parentNode.closest("td,th,li,p,div");if(last&&bl!==last&&!/\s$/.test(out))out+=" ";out+=t.data.slice(a-acc,b-acc);last=bl;}acc+=t.data.length;});return out.replace(/\s+/g," ").trim();})();
+  if(e<=s||!txt){cacherBar();return;}
+  selCourante={z:za.dataset.z,s:s,e:e,txt:txt.slice(0,400)};
+  var rc=r.getBoundingClientRect();
+  bar.classList.add("on");
+  var x=rc.left+window.scrollX+rc.width/2-bar.offsetWidth/2;
+  bar.style.left=Math.max(8,Math.min(x,document.documentElement.clientWidth-bar.offsetWidth-8))+"px";
+  bar.style.top=(rc.top+window.scrollY-bar.offsetHeight-8)+"px";
+}
+var selTimer;
+document.addEventListener("selectionchange",function(){clearTimeout(selTimer);selTimer=setTimeout(analyserSelection,250);});
+bar.addEventListener("mousedown",function(e){e.preventDefault();});
+$$("#hlBar button").forEach(function(b){b.addEventListener("click",function(ev){
+  ev.stopPropagation();
+  if(!selCourante)return;
+  var note=b.dataset.c==="note";
+  var h={id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),z:selCourante.z,s:selCourante.s,e:selCourante.e,c:note?1:+b.dataset.c,txt:selCourante.txt,note:"",d:new Date().toISOString()};
+  etat.hl.push(h);
+  var zone=$('.annot[data-z="'+h.z+'"]');rendreZone(zone);
+  window.getSelection().removeAllRanges();cacherBar();sauver();majAnnotations();majTout();
+  if(note){var m=$('mark.hl[data-h="'+h.id+'"]');if(m)ouvrirPop(h,m);}
+});});
+function ouvrirPop(h,m){
+  hlOuvert=h;
+  pop.querySelector(".ex").textContent="« "+h.txt+" »";
+  pop.querySelector("textarea").value=h.note||"";
+  $$("#hlPop .sw").forEach(function(s){s.classList.toggle("on",+s.dataset.c===h.c);});
+  pop.classList.add("on");
+  var rc=m.getBoundingClientRect();
+  var x=rc.left+window.scrollX;pop.style.left=Math.max(8,Math.min(x,document.documentElement.clientWidth-pop.offsetWidth-8))+"px";
+  pop.style.top=(rc.bottom+window.scrollY+6)+"px";
+  setTimeout(function(){pop.querySelector("textarea").focus();},30);
+}
+function fermerPop(){
+  if(!hlOuvert)return;
+  pop.classList.remove("on");
+  var zone=$('.annot[data-z="'+hlOuvert.z+'"]');if(zone)rendreZone(zone);
+  hlOuvert=null;sauver();majAnnotations();
+}
+document.addEventListener("click",function(e){
+  var m=e.target.closest&&e.target.closest("mark.hl");
+  if(m&&!window.getSelection().toString()){
+    var h=etat.hl.filter(function(x){return x.id===m.dataset.h;})[0];
+    if(h){if(hlOuvert&&hlOuvert!==h)fermerPop();ouvrirPop(h,m);e.stopPropagation();return;}
+  }
+  if(hlOuvert&&!pop.contains(e.target))fermerPop();
+});
+pop.querySelector("textarea").addEventListener("input",function(e){e.stopPropagation();if(hlOuvert){hlOuvert.note=this.value;planifier();}});
+$$("#hlPop .sw").forEach(function(s){s.addEventListener("click",function(ev){ev.stopPropagation();
+  if(!hlOuvert)return;hlOuvert.c=+s.dataset.c;$$("#hlPop .sw").forEach(function(x){x.classList.toggle("on",x===s);});
+  var zone=$('.annot[data-z="'+hlOuvert.z+'"]');rendreZone(zone);sauver();majAnnotations();
+});});
+pop.querySelector(".sup").addEventListener("click",function(){
+  if(!hlOuvert)return;var z=hlOuvert.z;
+  etat.hl=etat.hl.filter(function(x){return x!==hlOuvert;});hlOuvert=null;pop.classList.remove("on");
+  rendreZone($('.annot[data-z="'+z+'"]'));sauver();majAnnotations();majTout();
+});
+pop.querySelector(".fermer").addEventListener("click",fermerPop);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){fermerPop();cacherBar();}});
+
+function ongletDeZone(z){if(/c\d+$/.test(z))return "cours";if(/m\d+$/.test(z))return "memo";if(/x\w+$/.test(z))return "exo";return null;}
+function majAnnotations(){
+  var box=$("#listeAnnot"),html="",n=etat.hl.length;
+  $("#nbAnnot").textContent=n?n:"";
+  if(!n){box.innerHTML='<p class="vide-msg">Vous n\'avez encore rien surligné. Dans le cours, la fiche mémo ou un corrigé, sélectionnez un passage : une barre apparaît pour le surligner ou y ajouter une note.</p>';return;}
+  var ordre=SEQS.concat(["bilan"]);
+  ordre.forEach(function(seq){
+    var l=etat.hl.filter(function(h){return seqDe(h.z)===seq;});
+    if(!l.length)return;
+    html+="<h3>"+(seq==="bilan"?"Synthèse de la journée":"Séquence "+seq.slice(1)+" — "+TITRES[seq])+"</h3>";
+    l.sort(function(a,b){return a.z<b.z?-1:a.z>b.z?1:a.s-b.s;}).forEach(function(h){
+      var o=ongletDeZone(h.z);
+      html+='<div class="item c'+h.c+'"><div class="ex">« '+esc(h.txt)+' »</div>'+(h.note?'<div class="nt">✎ '+esc(h.note)+'</div>':'')+
+        '<span class="lien" data-go="'+h.id+'">Voir dans '+(o?("« "+ONGLETS[o]+" »"):"la synthèse")+'</span></div>';
+    });
+  });
+  box.innerHTML=html;
+  $$(".lien",box).forEach(function(a){a.onclick=function(){allerVers(a.dataset.go);};});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function allerVers(id){
+  var h=etat.hl.filter(function(x){return x.id===id;})[0];if(!h)return;
+  var seq=seqDe(h.z),o=ongletDeZone(h.z);
+  location.hash=seq==="bilan"?"#bilan":"#"+seq+"/"+o;
+  setTimeout(function(){
+    var m=$('mark.hl[data-h="'+id+'"]');if(!m)return;
+    var d=m.closest("details");if(d)d.open=true;
+    m.scrollIntoView({behavior:"smooth",block:"center"});m.classList.add("flash");setTimeout(function(){m.classList.remove("flash");},1800);
+  },120);
+}
+
+/* ================= Progression et bilan ================= */
+function rempli(el){return (el.type==="checkbox"||el.type==="radio")?el.checked:String(el.value||"").trim().length>0;}
+function compte(seq){
+  var page=$("#p-"+seq),cas=$$(".cas",page),exs=$$(".exam input",page);
+  var v=cas.filter(function(c){return etat.valide[c.dataset.case];}).length;
+  var au={ok:0,partiel:0,ko:0};cas.forEach(function(c){var a=etat.auto[c.dataset.case];if(a)au[a]++;});
+  var x=exs.filter(rempli).length;
+  var hl=etat.hl.filter(function(h){return seqDe(h.z)===seq;}).length;
+  return {v:v,vt:cas.length,x:x,xt:exs.length,au:au,hl:hl,f:v+x,t:cas.length+exs.length};
+}
+function majTout(){
+  var F=0,T=0,V=0,VT=0,X=0,XT=0;
+  SEQS.forEach(function(s){
+    var c=compte(s);F+=c.f;T+=c.t;V+=c.v;VT+=c.vt;X+=c.x;XT+=c.xt;
+    var pc=c.t?Math.round(100*c.f/c.t):0,el=$('#nav a[data-p="'+s+'"] .p');
+    el.textContent=pc+" %";el.classList.toggle("full",pc===100);
+    majExoBarre(s);
+    var p=$("#p-"+s);
+    p.querySelector('.onglets [data-t="exo"]').innerHTML="Mise en situation<span class='cpt'>"+c.v+"/"+c.vt+"</span>";
+    p.querySelector('.onglets [data-t="moi"]').innerHTML="Mes notes<span class='cpt'>"+c.x+"/"+c.xt+"</span>";
+  });
+  var pct=T?Math.round(100*F/T):0;
+  $("#pctTotal").textContent=pct+" %";$("#barTotal").style.width=pct+"%";
+  $("#detailTotal").textContent=V+"/"+VT+" questions corrigées · "+X+"/"+XT+" points d'examen";
+  $$("textarea").forEach(function(t){t.classList.toggle("rempli",rempli(t));});
+  $$(".exam label").forEach(function(l){l.querySelector(".etat").textContent=l.querySelector("input").checked?"Je sais l'expliquer":"À revoir";});
+  majBilan();
+}
+function majBilan(){
+  var g=$("#bilanGrille");g.innerHTML="";
+  SEQS.forEach(function(s,i){
+    var c=compte(s),pc=c.t?Math.round(100*c.f/c.t):0,d=document.createElement("div");
+    d.innerHTML='<div class="n">Séquence '+(i+1)+'</div><div class="t"></div><div class="mini"><i style="width:'+pc+'%"></i></div><div class="c">'+c.v+'/'+c.vt+' questions corrigées · '+c.x+'/'+c.xt+' points d\'examen<br>Auto-évaluation : '+c.au.ok+' ✓ · '+c.au.partiel+' ◐ · '+c.au.ko+' ✗ · '+c.hl+' annotation'+(c.hl>1?'s':'')+'</div>';
+    d.querySelector(".t").textContent=TITRES[s];g.appendChild(d);
+  });
+  var html="",n=0;
+  SEQS.forEach(function(s,i){
+    var page=$("#p-"+s),items=[];
+    $$(".cas",page).forEach(function(c){
+      var a=etat.auto[c.dataset.case],t=c.querySelector(".ct .tx").textContent;
+      if(a==="ko"||a==="partiel")items.push('<li><b>'+(a==="ko"?"À retravailler":"En partie")+'</b> — '+ONGLETS.exo.toLowerCase()+' : '+esc(t)+'</li>');
+      else if(!etat.valide[c.dataset.case])items.push('<li>Pas encore fait — '+ONGLETS.exo.toLowerCase()+' : '+esc(t)+'</li>');
+    });
+    $$(".exam label",page).forEach(function(l){if(!l.querySelector("input").checked)items.push("<li>Point d'examen : "+l.querySelector(".q").innerHTML+"</li>");});
+    if(items.length){n+=items.length;html+='<p style="margin:10px 0 4px"><a href="#'+s+'" style="color:#5E1349;font-weight:700">Séquence '+(i+1)+' — '+TITRES[s]+'</a></p><ul>'+items.join("")+'</ul>';}
+  });
+  $("#aRevoir").innerHTML=n?html:"<p><b>Tout est fait, et rien n'est à retravailler.</b> Relisez les fiches mémo la veille de l'épreuve.</p>";
+}
+
+/* ================= Navigation ================= */
+function aller(){
+  var h=(location.hash||"#accueil").slice(1).split("/"),p=h[0],o=h[1];
+  if(!$("#p-"+p))p="accueil";
+  $$(".page").forEach(function(x){x.classList.toggle("on",x.id==="p-"+p);});
+  $$("#nav a").forEach(function(a){a.classList.toggle("on",a.dataset.p===p);});
+  var page=$("#p-"+p);
+  if(page.querySelector(".onglets")){
+    o=ONGLETS[o]?o:(etat.champs["_onglet_"+p]||"cours");
+    $$(".onglets button",page).forEach(function(b){b.classList.toggle("on",b.dataset.t===o);});
+    $$(".tab",page).forEach(function(t){t.classList.toggle("on",t.dataset.t===o);});
+  }
+  document.body.classList.remove("menu");cacherBar();if(hlOuvert)fermerPop();
+  window.scrollTo(0,0);
+}
+$$(".onglets button").forEach(function(b){b.addEventListener("click",function(){
+  var p=b.closest(".page").dataset.seq;etat.champs["_onglet_"+p]=b.dataset.t;planifier();
+  location.hash="#"+p+"/"+b.dataset.t;
+});});
+$$(".tout-ouvrir").forEach(function(b){b.addEventListener("click",function(){
+  var ds=$$("details",b.closest(".tab")),tous=ds.every(function(d){return d.open;});
+  ds.forEach(function(d){d.open=!tous;});b.textContent=tous?"Tout déplier":"Tout replier";
+});});
+window.addEventListener("hashchange",aller);
+$("#menuBtn").onclick=function(){document.body.classList.toggle("menu");};
+
+/* ================= Export, import, effacement ================= */
+function nomFichier(){
+  var n=(etat.champs.identite_nom||"").trim().replace(/[^A-Za-zÀ-ÿ0-9]+/g,"_").replace(/^_|_$/g,"");
+  return "Revision_IOBSP_J6"+(n?"_"+n:"")+"_"+new Date().toISOString().slice(0,10)+".json";
+}
+function exporter(){
+  etat.maj=new Date().toISOString();
+  var blob=new Blob([JSON.stringify(Object.assign({livret:LIVRET},etat))],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nomFichier();
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  toast("Sauvegarde téléchargée : "+a.download);
+}
+$("#btnExport").onclick=exporter;
+$("#btnImport").onclick=function(){$("#fileImport").click();};
+$("#fileImport").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){
+    try{var o=JSON.parse(r.result);if(o.livret!==LIVRET||!o.champs)throw 0;
+      if(!confirm("Remplacer le contenu actuel du livret par cette sauvegarde ?"))return;
+      delete o.livret;etat=Object.assign(neuf(),o);sauver();remplir();aller();toast("Sauvegarde rechargée.");
+    }catch(err){toast("Ce fichier n'est pas une sauvegarde de ce livret.");}
+  };
+  r.readAsText(f);e.target.value="";
+});
+$("#btnReset").onclick=function(){
+  if(!confirm("Effacer tout votre travail de ce navigateur (réponses, notes, surlignages, photos) ? Téléchargez votre sauvegarde avant si vous voulez le conserver."))return;
+  try{localStorage.removeItem(CLE);}catch(e){}
+  etat=neuf();remplir();$("#status").textContent="Données effacées de ce navigateur.";
+};
+
+/* ================= Impression ================= */
+function preparerImpression(){
+  fermerPop();cacherBar();
+  $$("textarea").forEach(function(t){
+    var c=t.nextElementSibling;if(!c||!c.classList.contains("print-copy"))return;
+    var v=String(t.value||"").trim();c.textContent=v||"(pas de réponse)";c.classList.toggle("vide",!v);
+  });
+  $$(".bloc-print").forEach(function(x){x.remove();});
+  $$("details.bloc").forEach(function(d){
+    var c=document.createElement("div");c.className="bloc-print";
+    var h=document.createElement("h3");h.textContent=d.querySelector("summary").textContent;c.appendChild(h);
+    var corps=d.querySelector(".in").cloneNode(true);
+    $$(".outil",corps).forEach(function(o){o.remove();});
+    $$("[id]",corps).forEach(function(o){o.removeAttribute("id");});
+    c.appendChild(corps);d.parentNode.insertBefore(c,d.nextSibling);
+  });
+  var nom=(etat.champs.identite_nom||"").trim();
+  $("#printNom").textContent=(nom?nom+" · ":"")+"édité le "+new Date().toLocaleDateString("fr-FR");
+}
+window.addEventListener("beforeprint",preparerImpression);
+function imprimer(){preparerImpression();setTimeout(function(){window.print();},50);}
+$("#btnPrint").onclick=imprimer;
+$$("[data-act]").forEach(function(b){b.onclick=function(){b.dataset.act==="print"?imprimer():exporter();};});
+
+/* ================= Outils de la fiche mémo ================= */
+function testerSeuils(){
+  var type=$("#ts_type").value,nb=+$("#ts_nb").value||0,mt=+$("#ts_mt").value||0;
+  var compl=$("#ts_compl").checked,dem=$("#ts_dem").checked,ge=$("#ts_ge").checked,res=$("#ts_res"),ok,msg;
+  var fmt=function(n){return n.toLocaleString("fr-FR");};
+  if(dem){ok=false;msg="<b>Pas de dispense.</b> Le recours au démarchage pour l'intermédiation rend IOBSP, sans considération de seuil ni de caractère complémentaire.";}
+  else if(type==="immo"){ok=false;msg="<b>Pas de dispense.</b> En crédit immobilier, regroupement de crédits et prêt viager hypothécaire, aucun seuil ne joue : une activité habituelle suffit.";}
+  else if(!compl){ok=false;msg="<b>La dispense de l'article R. 519-2, 1° ne s'applique pas.</b> Elle vise seulement l'intermédiation complémentaire aux biens ou services que l'on fournit.";}
+  else if(ge){ok=false;msg="<b>Pas de dispense.</b> À compter du 20 novembre 2026, la dispense ne bénéficie pas aux grandes entreprises pour le crédit à la consommation.";}
+  else if(type==="paiement"){ok=nb<=20;msg=ok?"<b>Dispensé d'immatriculation.</b> "+fmt(nb)+" opération(s) : le seuil de 20 opérations par an n'est pas dépassé.":"<b>Dispense perdue.</b> "+fmt(nb)+" opérations : le seuil de 20 opérations par an est dépassé.";}
+  else{var sN=type==="fract"?1000:20,sM=type==="fract"?500000:200000,dN=nb>sN,dM=mt>sM;ok=!(dN&&dM);
+    msg=(ok?"<b>Dispensé d'immatriculation.</b> ":"<b>Dispense perdue.</b> ")+"Nombre : "+fmt(nb)+(dN?" — dépasse ":" — ne dépasse pas ")+fmt(sN)+". Montant : "+fmt(mt)+" €"+(dM?" — dépasse ":" — ne dépasse pas ")+fmt(sM)+" €. "+(ok?(dN||dM?"Un seul seuil est dépassé : cela ne suffit pas, il faut dépasser les deux.":"Aucun seuil n'est dépassé."):"Les deux seuils sont dépassés.");}
+  msg+='<br><span style="font-size:13px;color:#8A7A85">Appréciation au 1er janvier, sur l\'année civile écoulée ; en cas de franchissement, six mois pour se mettre en conformité. Les seuils ne dispensent que de l\'immatriculation : les quatre critères de l\'article L. 519-1 restent la porte d\'entrée.</span>';
+  res.className="res "+(ok?"oui":"non");res.innerHTML=msg;
+}
+if($("#ts_type")){["ts_type","ts_nb","ts_mt","ts_compl","ts_dem","ts_ge"].forEach(function(id){$("#"+id).addEventListener("input",testerSeuils);$("#"+id).addEventListener("change",testerSeuils);});testerSeuils();}
+var CAT={
+  client:{t:"Courtier — COBSP",l:["Exclusivité : non","Capacité : niveau I (hors activité complémentaire)","RC professionnelle : obligatoire, à son nom","Association agréée : obligatoire","Clientèle propre : oui"]},
+  excl:{t:"Mandataire exclusif — MEOBSP",l:["Exclusivité : oui, par catégorie d'opérations — il doit l'annoncer au client","Capacité : niveau II (hors activité complémentaire)","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : dispensé","Clientèle propre : non"]},
+  nonexcl:{t:"Mandataire non exclusif — MOBSP",l:["Exclusivité : non — il compare les offres de ses mandants, pas le marché","Capacité : niveau I, comme le courtier (point d'examen)","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : dispensé","Clientèle propre : non"]},
+  c:{t:"Mandataire d'intermédiaire — MIOBSP, mandaté par un courtier",l:["Capacité : niveau I","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : obligatoire — le mandataire d'un courtier doit adhérer","Clientèle propre : non"]},
+  mn:{t:"Mandataire d'intermédiaire — MIOBSP, mandaté par un mandataire non exclusif",l:["Capacité : niveau I","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : dispensé","Clientèle propre : non"]},
+  me:{t:"Mandataire d'intermédiaire — MIOBSP, mandaté par un mandataire exclusif",l:["Capacité : niveau II","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : dispensé","Clientèle propre : non"]}
+};
+function afficherCat(k){var c=CAT[k],r=$("#md_res");r.className="res oui";
+  r.innerHTML="<b>"+c.t+"</b><ul style='margin:6px 0 0'>"+c.l.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul><span style='font-size:13px;color:#8A7A85'>Garantie financière, pour toutes les catégories : dès que des fonds sont confiés, même à titre occasionnel.</span>";}
+$$("#md_q1 button").forEach(function(b){b.onclick=function(){
+  $$("#md_q1 button").forEach(function(x){x.classList.toggle("on",x===b);});$$("#md_q2 button").forEach(function(x){x.classList.remove("on");});
+  if(b.dataset.v==="interm"){$("#md_q2").style.display="flex";var r=$("#md_res");r.className="res";r.textContent="Qui est cet intermédiaire ? C'est lui qui fixe le niveau de capacité et l'obligation d'adhésion.";}
+  else{$("#md_q2").style.display="none";afficherCat(b.dataset.v);}
+};});
+$$("#md_q2 button").forEach(function(b){b.onclick=function(){$$("#md_q2 button").forEach(function(x){x.classList.toggle("on",x===b);});afficherCat(b.dataset.v);};});
+
+/* ================= Démarrage ================= */
+lire();remplir();aller();majStatut();
+})();
+</script>
+</body>
+</html>
