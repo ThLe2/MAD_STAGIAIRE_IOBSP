@@ -134,15 +134,31 @@
     if (ec) t += ec > 0 ? ' Vous gagnez ' + pl(ec, 'point') + ' par rapport à votre série précédente.' : ' Vous perdez ' + pl(-ec, 'point') + ' par rapport à votre série précédente.';
     var rate = rep.filter(function (q) { return !q.juste; });
     var copie = function (q) { return '<div class="copie"><b>' + esc(q.enonce) + '</b><p>' + (q.juste ? '<span class="etat ok">Juste</span> ' + esc(q.propositions[q.bonne]) : '<span class="etat ko">Votre réponse</span> ' + esc(q.propositions[q.choix]) + '</p><p><span class="etat ok">Bonne réponse</span> ' + esc(q.propositions[q.bonne])) + '</p>' + (q.explication ? '<p class="doux">' + esc(q.explication) + '</p>' : '') + (q.cours && !q.juste ? '<p class="doux">À retrouver dans le cours : ' + (/^Journée/.test(q.cours) ? '' : 'journée ' + q.journee + ', ') + esc(q.cours) + '</p>' : '') + '</div>'; };
-    zone.innerHTML = '<div class="quiz"><h1>Bilan de la série</h1><p class="doux">' + (S.mode === 'erreurs' ? 'Révision de mes erreurs' : 'Journée ' + S.journee + ' : ' + esc(S.titre)) + ', ' + Q.date(S.creee_le) + '</p>' +
+    zone.innerHTML = '<div class="quiz bilan"><p class="imp">' + esc([A.prenom, A.nom].filter(Boolean).join(' ')) + '</p><h1>Bilan de la série</h1><p class="doux">' + (S.mode === 'erreurs' ? 'Révision de mes erreurs' : 'Journée ' + S.journee + ' : ' + esc(S.titre)) + ', le ' + new Date(S.creee_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '</p><button class="lien noimp" data-imp>Imprimer mon bilan</button>' +
       '<section class="carte"><div class="rang" style="gap:1.4rem"><div class="score">' + p + ' %</div><div style="flex:1;min-width:220px"><b>' + pl(ok, 'bonne') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' + rep.length + '</b><p>' + esc(t) + '</p></div></div></section>' +
       (revoir.length ? '<section class="carte"><h2>À revoir en priorité</h2>' + revoir.slice(0, 5).map(function (n) { return '<div class="notion"><div class="t"><h3>' + esc(n.libelle) + '</h3><span class="etat ' + (n.ok / n.n < .5 ? 'ko' : 'att') + '">' + n.ok + ' sur ' + n.n + '</span></div><p>' + esc(n.conseil || 'Relisez cette partie du cours.') + lienLivret(n.journee) + '</p></div>'; }).join('') + (revoir.length > 5 ? '<p class="doux">À regarder ensuite : ' + esc(revoir.slice(5).map(function (n) { return n.libelle; }).join(' ; ')) + '.</p>' : '') + '</section>' : '') +
       (bien.length ? '<section class="carte"><h2>Réussi dans cette série</h2><p>' + esc(bien.map(function (n) { return n.libelle; }).join(' ; ')) + '.</p></section>' : '') +
-      '<section class="carte"><h2>Le corrigé</h2>' + (rate.length ? '<details open><summary>Mes erreurs (' + rate.length + ')</summary>' + rate.map(copie).join('') + '</details>' : '<p>Aucune erreur sur cette série.</p>') + (ok ? '<details><summary>Mes bonnes réponses (' + ok + ')</summary>' + rep.filter(function (q) { return q.juste; }).map(copie).join('') + '</details>' : '') + '</section>' +
+      '<section class="carte"><h2>Le corrigé</h2>' + (rate.length ? '<details open data-err><summary>Mes erreurs (' + rate.length + ')</summary>' + rate.map(copie).join('') + '</details>' : '<p>Aucune erreur sur cette série.</p>') + (ok ? '<details><summary>Mes bonnes réponses (' + ok + ')</summary>' + rep.filter(function (q) { return q.juste; }).map(copie).join('') + '</details>' : '') + '</section>' +
+      '<section class="carte noimp"><h2>Garder une trace</h2><p>Imprimez votre bilan ou enregistrez-le en PDF : il reprend votre résultat, les points à revoir et le corrigé de vos erreurs.</p>' + (ok && rate.length ? '<p><label><input type="checkbox" id="tout"> Ajouter aussi mes bonnes réponses</label></p>' : '') + '<button class="btn sec" data-imp>Imprimer mon bilan</button></section>' +
       '<div class="msg" role="alert" hidden></div><div class="actions"><button class="btn sec" id="ret0">Retour à l\'accueil</button>' + (S.mode === 'erreurs' ? '' : '<button class="btn" id="enc">Générer une autre série J' + S.journee + '</button>') + '</div></div>';
     $('#ret0').onclick = accueil;
+    zone.querySelectorAll('[data-imp]').forEach(function (b) { b.onclick = function () { window.print(); }; });
     if ($('#enc')) $('#enc').onclick = function () { var b = this; b.disabled = true; Q.rpc('accueil').then(function (a) { A = a; generer(S.journee, choix.nombre, S.mode, b); }).catch(function (e) { souci(e, b); }); };
   }
+
+  /* Impression du bilan, par le bouton ou par Ctrl+P : erreurs toujours, bonnes réponses si la case est cochée */
+  var avant = null;
+  window.addEventListener('beforeprint', function () {
+    if (avant || !$('.bilan')) return;
+    var d = [].slice.call(zone.querySelectorAll('.bilan details')), tout = !$('#tout') || $('#tout').checked;
+    avant = { titre: document.title, d: d.map(function (x) { return [x, x.open]; }) };
+    d.forEach(function (x) { x.open = tout || x.hasAttribute('data-err'); });
+    document.title = 'Bilan IOBSP ' + (S.mode === 'erreurs' ? 'erreurs' : 'J' + S.journee) + ' ' + new Date(S.creee_le).toLocaleDateString('fr-FR').replace(/\//g, '-');
+  });
+  window.addEventListener('afterprint', function () {
+    if (!avant) return;
+    avant.d.forEach(function (x) { x[0].open = x[1]; }); document.title = avant.titre; avant = null;
+  });
 
   Q.db.auth.getSession().then(function (r) { if (r.data && r.data.session) accueil(); else Q.connexion(zone, accueil); });
 })();
