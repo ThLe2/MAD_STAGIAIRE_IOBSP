@@ -46,6 +46,13 @@
       "titre": "Notions générales sur les garanties",
       "description": "Le cours des sept séquences à annoter, les ateliers corrigés, les fiches mémo et votre bilan.",
       "dossier": "J6_livret_revision/"
+    },
+    {
+      "id": "J9",
+      "journee": "Journée 9",
+      "titre": "Les assurances emprunteurs",
+      "description": "Le cours des six séquences à annoter, les ateliers corrigés (dont le courrier Vasseur), les fiches mémo avec les avis du CCSF de 2026 et votre bilan.",
+      "dossier": "J9_livret_revision/"
     }
   ],
   "groupes": [
