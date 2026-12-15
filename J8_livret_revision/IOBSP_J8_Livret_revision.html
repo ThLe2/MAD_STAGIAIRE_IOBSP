@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOBSP · Journée 8 · Livret de révision — Crédit et regroupement de crédits</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --prune:#8C1E70; --prune-f:#5E1349; --prune-c:#F4E6EE; --rose:#C77BAA;
+  --vert:#283C28; --gris:#3C3C3C; --gris-m:#8A7A85; --trame:#E8DCE5; --fond:#FAF6F8; --blanc:#FFFFFF;
+  --ok:#2E7D4F; --alerte:#B3261E;
+  --side:280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;color:var(--gris);background:var(--fond);font-size:15.5px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* ---------- Barre latérale ---------- */
+#side{position:fixed;top:0;left:0;bottom:0;width:var(--side);background:var(--prune-f);color:#fff;display:flex;flex-direction:column;z-index:20}
+#side .brand{padding:22px 22px 14px;border-bottom:1px solid rgba(255,255,255,.15)}
+#side .brand .wm{font-weight:700;letter-spacing:.4px;font-size:15px}
+#side .brand .wm b{color:#fff}
+#side .brand .wm span{color:var(--rose);font-weight:400}
+#side .brand .t{margin-top:10px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#E6CFDD}
+#side .brand .h{font-size:19px;font-weight:700;margin-top:2px}
+#side nav{flex:1;overflow-y:auto;padding:10px 0}
+#side nav a{display:flex;align-items:center;gap:10px;padding:10px 22px;color:#F3E4ED;text-decoration:none;font-size:14px;border-left:4px solid transparent}
+#side nav a:hover{background:rgba(255,255,255,.07)}
+#side nav a.on{background:rgba(255,255,255,.12);border-left-color:var(--rose);color:#fff;font-weight:700}
+#side nav a .n{flex:0 0 26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+#side nav a .l{flex:1}
+#side nav a .p{font-size:11px;color:#E6CFDD;font-variant-numeric:tabular-nums}
+#side nav a .p.full{color:#fff}
+#side .foot{padding:14px 22px 18px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#E6CFDD}
+#side .foot .bar{height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+#side .foot .bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .4s}
+
+/* ---------- Barre haute ---------- */
+#top{position:sticky;top:0;z-index:10;margin-left:var(--side);background:var(--blanc);border-bottom:1px solid var(--trame);display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap}
+#top .status{flex:1;font-size:13px;color:var(--gris-m);min-width:180px}
+#top .status b{color:var(--ok);font-weight:600}
+.btn{border:1px solid var(--prune);background:var(--blanc);color:var(--prune);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--prune-c)}
+.btn.plein{background:var(--prune);color:#fff}
+.btn.plein:hover{background:var(--prune-f)}
+.btn.discret{border-color:var(--trame);color:var(--gris-m);font-weight:400}
+#menuBtn{display:none}
+
+/* ---------- Contenu ---------- */
+main{margin-left:var(--side);padding:28px 28px 60px}
+.page{display:none;max-width:900px;margin:0 auto}
+.page.on{display:block}
+.bandeau{background:var(--prune-f);color:#fff;border-radius:10px;padding:26px 30px;margin-bottom:22px}
+.bandeau .k{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#E6CFDD}
+.bandeau h1{margin:6px 0 4px;font-size:27px;line-height:1.2}
+.bandeau .s{color:#F1DDE9;font-size:14px}
+h2{color:var(--prune-f);font-size:20px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .pastille{background:var(--prune);color:#fff;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:10px;font-weight:700}
+h3{color:var(--prune);font-size:16.5px;margin:22px 0 8px}
+p{margin:8px 0}
+.carte{background:var(--blanc);border:1px solid var(--trame);border-radius:10px;padding:18px 22px;margin:12px 0}
+.encadre{background:var(--prune-c);border-left:5px solid var(--prune);border-radius:6px;padding:12px 16px;margin:12px 0;break-inside:avoid}
+.encadre .tt{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--prune-f);margin-bottom:4px}
+.encadre.art{background:#fff;border:1px solid var(--rose);border-left:5px solid var(--prune-f)}
+.encadre.art q{font-style:italic;quotes:"« " " »"}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px;break-inside:avoid}
+th{background:var(--prune-f);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:8px 10px;border-bottom:1px solid var(--trame);vertical-align:top}
+tr:nth-child(even) td{background:var(--fond)}
+td:first-child{font-weight:600;color:var(--gris)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.deux>div,.trois>div{background:var(--blanc);border:1px solid var(--trame);border-top:4px solid var(--prune);border-radius:6px;padding:12px 14px;font-size:14.5px;break-inside:avoid}
+.deux>div b.tt,.trois>div b.tt{display:block;color:var(--prune-f);font-size:12.5px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+ol.num{padding-left:22px}
+ol.num li{margin:4px 0}
+ul{padding-left:20px}
+ul li{margin:3px 0}
+
+/* ---------- Mode d'emploi ---------- */
+.etapes{counter-reset:e;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.etapes>div{background:#fff;border:1px solid var(--trame);border-radius:8px;padding:14px 16px 14px 56px;position:relative;font-size:14.5px}
+.etapes>div::before{counter-increment:e;content:counter(e);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--prune);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.etapes b{color:var(--prune-f)}
+.alerte-poste{background:#FFF7E6;border:1px solid #E8C77A;border-radius:8px;padding:12px 16px;font-size:14px;margin:16px 0}
+.champ{display:flex;flex-direction:column;gap:4px;margin:10px 0;max-width:420px}
+.champ label{font-size:13px;color:var(--gris-m)}
+.champ input{border:1px solid var(--trame);border-radius:6px;padding:9px 11px;background:#fff}
+
+/* ---------- Saisie ---------- */
+.zone{margin-top:10px}
+.zone label.lab{display:block;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--prune);font-weight:700;margin-bottom:4px}
+textarea{width:100%;min-height:96px;border:1px solid var(--trame);border-radius:6px;padding:10px 12px;background:#fff;resize:vertical;line-height:1.5}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:var(--rose)}
+textarea.rempli{border-color:#C9B3C2;background:#FFFDFE}
+.notes textarea{min-height:140px;background:#FFFEF7;border-color:#EADFB8}
+.print-copy{display:none}
+
+/* ---------- Mise en situation ---------- */
+.mes-tete{background:var(--prune);color:#fff;border-radius:10px 10px 0 0;padding:16px 22px}
+.mes-tete .k{font-size:11.5px;letter-spacing:1.8px;text-transform:uppercase;color:#F1DDE9}
+.mes-tete .h{font-size:19px;font-weight:700;margin-top:2px}
+.mes-meta{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--trame);border-top:0;font-size:13.5px}
+.mes-meta>div{padding:10px 14px;border-right:1px solid var(--trame)}
+.mes-meta>div:last-child{border-right:0}
+.mes-meta b{display:block;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--prune);margin-bottom:2px}
+.consigne{background:#fff;border:1px solid var(--trame);border-top:0;border-radius:0 0 10px 10px;padding:14px 22px;font-size:14.5px;break-inside:avoid}
+.consigne .tt{font-weight:700;color:var(--prune-f);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
+.cas{background:#fff;border:1px solid var(--trame);border-radius:10px;padding:16px 20px;margin:14px 0}
+.cas .ct{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--prune-f);font-size:15.5px}
+.cas .ct .lettre{flex:0 0 28px;height:28px;border-radius:6px;background:var(--prune-f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.cas .ct .ok{margin-left:auto;font-size:12px;color:var(--ok);font-weight:600;visibility:hidden}
+.cas.fait .ct .ok{visibility:visible}
+.cas .enonce{font-style:italic;margin:8px 0 0;font-size:14.5px;break-inside:avoid}
+.piece{background:var(--fond);border:1px solid var(--trame);border-radius:6px;padding:10px 14px;margin:8px 0;font-size:14px;break-inside:avoid}
+.piece b{color:var(--prune-f)}
+.grille select{width:100%;border:1px solid var(--trame);border-radius:6px;padding:6px 8px;background:#fff}
+.grille textarea{min-height:58px}
+.grille td:first-child{width:30%}
+.grille td:nth-child(2){width:24%}
+
+/* ---------- Photos ---------- */
+.photos{margin-top:16px;background:#fff;border:1px dashed var(--rose);border-radius:10px;padding:14px 18px}
+.photos .tt{font-weight:700;color:var(--prune-f);font-size:14px}
+.photos .aide{font-size:13px;color:var(--gris-m);margin:2px 0 8px}
+.photos .vignettes{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.photos figure{margin:0;position:relative;width:150px}
+.photos figure img{width:150px;height:110px;object-fit:cover;border-radius:6px;border:1px solid var(--trame);display:block}
+.photos figure button{position:absolute;top:4px;right:4px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:13px;line-height:1}
+
+/* ---------- Examen ---------- */
+.exam{background:#fff;border:1px solid var(--trame);border-radius:10px;padding:6px 18px;break-inside:avoid}
+.exam label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--trame);cursor:pointer;font-size:14.5px}
+.exam label:last-child{border-bottom:0}
+.exam input{margin-top:4px;accent-color:var(--prune);width:17px;height:17px;flex:0 0 17px}
+.exam .q{flex:1}
+.exam .etat{font-size:12px;color:var(--gris-m);white-space:nowrap}
+.exam input:checked~.etat{color:var(--ok);font-weight:600}
+
+/* ---------- Fiche mémo verrouillée ---------- */
+.verrou{background:#fff;border:1px solid var(--trame);border-radius:10px;padding:22px;text-align:center}
+.verrou .ic{font-size:26px}
+.verrou p{max-width:560px;margin:8px auto;font-size:14.5px}
+.verrou form{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.verrou input{border:1px solid var(--trame);border-radius:6px;padding:8px 12px;width:200px;text-transform:uppercase;letter-spacing:1px}
+.verrou .err{color:var(--alerte);font-size:13px;min-height:18px;margin-top:6px}
+.memo{display:none}
+body.deverrouille .memo{display:block}
+body.deverrouille .verrou{display:none}
+details.bloc{background:#fff;border:1px solid var(--trame);border-radius:10px;margin:10px 0;overflow:hidden}
+details.bloc>summary{cursor:pointer;padding:13px 18px;font-weight:700;color:var(--prune-f);list-style:none;display:flex;align-items:center;gap:10px}
+details.bloc>summary::-webkit-details-marker{display:none}
+details.bloc>summary::before{content:"+";flex:0 0 22px;height:22px;border-radius:50%;background:var(--prune-c);color:var(--prune);display:flex;align-items:center;justify-content:center;font-weight:700}
+details.bloc[open]>summary::before{content:"–"}
+details.bloc>.in{padding:0 18px 14px}
+
+/* ---------- Outils ---------- */
+.outil{background:#fff;border:2px solid var(--prune);border-radius:10px;padding:18px 22px;margin:16px 0}
+.outil .tt{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--prune);font-weight:700}
+.outil h4{margin:2px 0 10px;color:var(--prune-f);font-size:17px}
+.outil .form{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.outil .form label{font-size:13px;color:var(--gris-m);display:flex;flex-direction:column;gap:3px}
+.outil .form label.cb{flex-direction:row;align-items:center;gap:8px;color:var(--gris);font-size:14px}
+.outil .form select,.outil .form input[type=number]{border:1px solid var(--trame);border-radius:6px;padding:8px 10px;background:#fff}
+.outil .res{margin-top:14px;border-radius:8px;padding:12px 16px;font-size:14.5px;background:var(--fond);border-left:5px solid var(--gris-m)}
+.outil .res.oui{border-left-color:var(--ok);background:#EEF7F1}
+.outil .res.non{border-left-color:var(--alerte);background:#FCEFEE}
+.outil .choix{display:flex;flex-wrap:wrap;gap:8px}
+.outil .choix button{border:1px solid var(--prune);background:#fff;color:var(--prune);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:14px}
+.outil .choix button.on{background:var(--prune);color:#fff}
+
+/* ---------- Bilan ---------- */
+.bilan-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bilan-grille>div{background:#fff;border:1px solid var(--trame);border-radius:8px;padding:14px}
+.bilan-grille .n{font-size:12px;color:var(--gris-m);text-transform:uppercase;letter-spacing:1px}
+.bilan-grille .t{font-weight:700;color:var(--prune-f);margin:2px 0 8px;font-size:14.5px}
+.mini{height:7px;background:var(--trame);border-radius:4px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--prune)}
+.bilan-grille .c{font-size:12.5px;color:var(--gris-m);margin-top:6px}
+
+.suiv{display:flex;justify-content:space-between;margin-top:34px;gap:10px}
+footer.pied{text-align:center;font-size:12px;color:var(--gris-m);margin:40px auto 0;max-width:900px;border-top:1px solid var(--trame);padding-top:14px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gris);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#entete-impression{display:none}
+.bloc-print{display:none}
+
+/* ---------- Petits écrans ---------- */
+@media screen and (max-width:900px){
+  #side{transform:translateX(-100%);transition:transform .25s}
+  body.menu #side{transform:none;box-shadow:0 0 30px rgba(0,0,0,.3)}
+  #top,main{margin-left:0}
+  #menuBtn{display:inline-block}
+  .deux,.trois,.etapes,.bilan-grille,.outil .form,.mes-meta{grid-template-columns:1fr}
+  .mes-meta>div{border-right:0;border-bottom:1px solid var(--trame)}
+  main{padding:18px 14px 50px}
+  #top{position:static;padding:8px 12px;gap:6px}
+  #top .status{flex-basis:100%;order:5;font-size:12px}
+  #top .btn{padding:6px 10px;font-size:12.5px}
+}
+
+/* ---------- Impression / PDF ---------- */
+@page{size:A4;margin:16mm 14mm 18mm;
+  @bottom-center{content:"TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A";font-family:Helvetica,Arial,sans-serif;font-size:8pt;color:#8A7A85}
+  @bottom-right{content:counter(page) " / " counter(pages);font-family:Helvetica,Arial,sans-serif;font-size:8pt;color:#8A7A85}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  #side,#top,#toast,.suiv,.btn,.photos input,.photos figure button,.verrou,.outil,.no-print,footer.pied{display:none!important}
+  main{margin:0;padding:0}
+  .page{display:block!important;max-width:none;page-break-before:always}
+  .page#p-accueil{display:none!important}
+  #entete-impression{display:block;page-break-after:avoid}
+  textarea{display:none}
+  .print-copy{display:block;white-space:pre-wrap;border:1px solid #DCCAD6;border-radius:4px;padding:6px 9px;min-height:18mm;font-size:10pt;background:#fff}
+  .print-copy.vide{color:#B9A9B4;font-style:italic}
+  .grille select{border:0;-webkit-appearance:none;appearance:none;padding:0}
+  .cas,.carte,.encadre,.exam,.consigne,.deux>div,.trois>div,table,.piece,figure{break-inside:avoid}
+  .mes-tete,.consigne{break-after:avoid}
+  details.bloc{display:none!important}
+  .bloc-print{display:block!important;margin:8px 0 14px}
+  .bloc-print>h3{margin:14px 0 6px;break-after:avoid}
+  h2,h3{break-after:avoid}
+  body:not(.deverrouille) .memo{display:none!important}
+  .photos{border-style:solid;break-inside:avoid}
+  .photos.vide,.photos .aide{display:none!important}
+  .photos figure img{width:60mm;height:auto;max-height:70mm;object-fit:contain}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== Livret de révision : compléments ===== */
+.onglets{position:sticky;top:57px;z-index:8;display:flex;gap:4px;background:var(--fond);padding:8px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--trame);flex-wrap:wrap}
+.onglets button{border:1px solid var(--trame);background:#fff;color:var(--prune-f);border-radius:20px;padding:7px 16px;cursor:pointer;font-size:14px;font-weight:600}
+.onglets button.on{background:var(--prune);border-color:var(--prune);color:#fff}
+.onglets button .cpt{font-size:11px;font-weight:400;margin-left:4px;opacity:.85}
+.tab{display:none}
+.tab.on{display:block}
+h2.ptitre{margin-top:16px}
+.aide-annot{font-size:13.5px;color:var(--gris-m);background:#fff;border:1px dashed var(--rose);border-radius:8px;padding:8px 12px}
+.carte-cours{background:#fff;border:1px solid var(--trame);border-radius:10px;padding:18px 22px;margin:14px 0;scroll-margin-top:120px}
+.carte-cours .kick{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);font-weight:700}
+.carte-cours h3{margin:4px 0 10px;color:var(--prune-f);font-size:18px}
+.carte-cours h4{color:var(--prune);margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.annot q{quotes:"« " " »";font-style:italic}
+
+/* Surlignage */
+mark.hl{padding:0 1px;border-radius:2px;cursor:pointer;color:inherit}
+mark.hl.c1{background:#FFF0A6}
+mark.hl.c2{background:#C9F0D3}
+mark.hl.c3{background:#F6CFE3}
+mark.hl.c4{background:#CFE3FB}
+mark.hl[data-note]{border-bottom:2px dotted var(--prune)}
+mark.hl[data-note]::after{content:"✎";font-size:10px;vertical-align:super;color:var(--prune);margin-left:1px}
+mark.hl.flash{outline:3px solid var(--prune);outline-offset:2px}
+#hlBar{position:absolute;z-index:60;display:none;background:var(--gris);border-radius:8px;padding:5px;gap:4px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#hlBar.on{display:flex}
+#hlBar button{border:0;border-radius:5px;cursor:pointer;height:30px;min-width:30px;font-size:13px}
+#hlBar .sw{width:30px}
+#hlBar .sw.c1{background:#FFE45C}#hlBar .sw.c2{background:#7ED99A}#hlBar .sw.c3{background:#EE94C2}#hlBar .sw.c4{background:#8DBDF4}
+#hlBar .nt{background:#fff;color:var(--prune-f);font-weight:700;padding:0 10px}
+#hlPop{position:absolute;z-index:61;display:none;width:300px;background:#fff;border:1px solid var(--rose);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:12px}
+#hlPop.on{display:block}
+#hlPop .ex{font-size:12.5px;color:var(--gris-m);font-style:italic;max-height:60px;overflow:hidden;margin-bottom:6px}
+#hlPop textarea{min-height:80px;font-size:14px}
+#hlPop .row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+#hlPop .sw{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--trame);cursor:pointer}
+#hlPop .sw.c1{background:#FFE45C}#hlPop .sw.c2{background:#7ED99A}#hlPop .sw.c3{background:#EE94C2}#hlPop .sw.c4{background:#8DBDF4}
+#hlPop .sw.on{box-shadow:0 0 0 2px var(--prune)}
+#hlPop .sup{margin-left:auto;border:0;background:none;color:var(--alerte);cursor:pointer;font-size:13px}
+#hlPop .fermer{border:0;background:var(--prune);color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:13px}
+
+/* Exercices */
+.exo-barre{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 12px;font-size:14px;color:var(--gris-m)}
+.cas .ct .badge{margin-left:auto;font-size:12px;font-weight:600;white-space:nowrap}
+.cas .ct .badge.ok{color:var(--ok)}.cas .ct .badge.partiel{color:#9A6B00}.cas .ct .badge.ko{color:var(--alerte)}.cas .ct .badge.val{color:var(--prune)}
+.cas .actions{margin-top:10px}
+.cas.valide .actions{display:none}
+.cas textarea:disabled,.cas select:disabled{background:#F7F2F5;color:var(--gris);opacity:1;cursor:not-allowed}
+.corrige{display:none;margin-top:14px;border-top:2px solid var(--prune-c);padding-top:12px}
+.cas.valide .corrige{display:block}
+.corrige .ra{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--prune);font-weight:700}
+.corrige .rh{display:inline-block;background:var(--prune-f);color:#fff;border-radius:6px;padding:7px 12px;font-weight:700;margin:6px 0 8px;font-size:14.5px}
+.retenir{background:var(--prune-c);border-left:5px solid var(--prune);border-radius:6px;padding:10px 14px;margin-top:12px;break-inside:avoid}
+.retenir .tt{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--prune-f);margin-bottom:2px}
+.auto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--gris-m)}
+.auto button{border:1px solid var(--trame);background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px}
+.auto button.on[data-v=ok]{background:#EEF7F1;border-color:var(--ok);color:var(--ok);font-weight:700}
+.auto button.on[data-v=partiel]{background:#FFF6DF;border-color:#C9A13B;color:#7A5600;font-weight:700}
+.auto button.on[data-v=ko]{background:#FCEFEE;border-color:var(--alerte);color:var(--alerte);font-weight:700}
+.grille-corr td:nth-child(2){white-space:nowrap}
+.verdict{display:block;font-size:12px;margin-top:3px}
+.verdict.bon{color:var(--ok)}.verdict.faux{color:var(--alerte)}
+.memo-outils{text-align:right;margin-bottom:-4px}
+
+/* Annotations et bilan */
+.liste-annot .item{background:#fff;border:1px solid var(--trame);border-left:6px solid #FFE45C;border-radius:8px;padding:10px 14px;margin:8px 0}
+.liste-annot .item.c2{border-left-color:#7ED99A}.liste-annot .item.c3{border-left-color:#EE94C2}.liste-annot .item.c4{border-left-color:#8DBDF4}
+.liste-annot .ex{font-style:italic}
+.liste-annot .nt{margin-top:4px;color:var(--prune-f)}
+.liste-annot .lien{font-size:12.5px;color:var(--prune);cursor:pointer;text-decoration:underline;margin-top:4px;display:inline-block}
+.liste-annot h3{margin-top:22px}
+.vide-msg{color:var(--gris-m);font-style:italic}
+.synthese ol{padding-left:22px}
+.synthese li{margin:6px 0}
+@media screen and (max-width:900px){.onglets{top:0}}
+@media print{
+  .onglets,.aide-annot,.exo-barre,.memo-outils,.auto button:not(.on){display:none!important}
+  .tab{display:block!important}
+  .cas:not(.valide) .corrige{display:none!important}
+  .cas.valide .corrige{display:block!important}
+  mark.hl[data-note]::after{content:" [Note : " attr(data-note) "]";font-size:9pt;vertical-align:baseline;font-style:italic}
+  .carte-cours{break-inside:auto;border:0;padding:4px 0;margin:10px 0}
+  .carte-cours .ch{break-inside:avoid;break-after:avoid;page-break-after:avoid;border-top:2px solid #E8DCE5;padding-top:8px}
+  .corrige .ra,.corrige .rh{break-after:avoid}
+  .page#p-annotations{display:none!important}
+}
+
+.corrige .score{font-weight:700;color:var(--prune-f);margin:2px 0 8px}
+.grille.classement td:first-child{width:62%}
+
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.opt{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--trame);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.opt input{margin-top:3px;accent-color:var(--prune);width:16px;height:16px;flex:0 0 16px}
+.opt span:nth-child(2){flex:1}
+.opt .marque{font-size:12px;font-weight:600;white-space:nowrap}
+.opt.bonne{border-color:var(--ok);background:#EEF7F1}.opt.bonne .marque{color:var(--ok)}
+.opt.faux{border-color:var(--alerte);background:#FCEFEE}.opt.faux .marque{color:var(--alerte)}
+.cas.valide .opt{cursor:default}
+.points{background:#fff;border:1px dashed var(--rose);border-radius:8px;padding:10px 14px;margin-top:10px}
+.points .tt{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--prune)}
+.ref{font-size:12.5px;color:var(--gris-m);margin-top:8px}
+.encadre.verif{background:#FFF6DF;border-left-color:#C9A13B}
+.encadre.verif .tt{color:#7A5600}
+.memo-img img{width:100%;height:auto;border:1px solid var(--trame);border-radius:6px;display:block}
+@media print{.memo-img img{max-height:228mm;width:auto;max-width:100%;margin:0 auto;object-fit:contain}}
+
+a.retour{text-decoration:none;display:inline-flex;align-items:center}
+#side .retour-side{display:block;padding:10px 22px;color:#F1DDE9;text-decoration:none;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15)}
+#side .retour-side:hover{background:rgba(255,255,255,.08);color:#fff}
+.alerte{background:#FFF6DF;border:1px solid #E6C770;border-left:6px solid #C9A13B;border-radius:10px;padding:14px 18px;margin:16px 0}
+.alerte .tt{font-weight:700;color:#7A5600;margin-bottom:6px;font-size:15px}
+.alerte p{margin:6px 0}.alerte ul{margin:6px 0 6px 18px;padding:0}
+@media print{a.retour,#side .retour-side{display:none!important}.alerte{break-inside:avoid}}
+
+.enc{background:#FAF6F8;border-left:4px solid #8C1E70;border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0}
+.enc .t{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#5E1349;margin-bottom:4px}
+.enc p{margin:5px 0}.enc.al{background:#FBF4F4;border-left-color:#B3261E}.enc.al .t{color:#B3261E}
+.enc.ci{background:#FCF8F0;border-left-color:#C08A2B}.enc.ci .t{color:#8A6418}.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.duo,.tri{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.tri{grid-template-columns:1fr 1fr 1fr}
+.duo>div,.tri>div{background:#fff;border:1px solid #E8DCE5;border-radius:9px;padding:12px 14px}.duo .h,.tri .h{font-weight:800;color:#5E1349;margin-bottom:6px}
+@media (max-width:700px){.duo,.tri{grid-template-columns:1fr}}
+td.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:800;background:#F4E6EE}
+</style>
+</head>
+<body>
+
+<aside id="side">
+  <div class="brand">
+    <div class="wm"><b>TMK</b> <span>Performances</span></div>
+    <div class="t">IOBSP · Niveau 2 · Bloc 2</div>
+    <div class="h">Journée 8 — Crédit et regroupement de crédits</div>
+  </div>
+  <a class="retour-side" href="../index.html">← Menu principal</a>
+  <nav id="nav">
+<a href="#accueil" data-p="accueil"><span class="n">★</span><span class="l">Accueil</span></a>
+<a href="#s1" data-p="s1"><span class="n">1</span><span class="l">Les crédits aux particuliers</span><span class="p"></span></a>
+<a href="#s2" data-p="s2"><span class="n">2</span><span class="l">Les crédits aux professionnels</span><span class="p"></span></a>
+<a href="#s3" data-p="s3"><span class="n">3</span><span class="l">Composantes et TAEG</span><span class="p"></span></a>
+<a href="#s4" data-p="s4"><span class="n">4</span><span class="l">Endettement et reste à vivre</span><span class="p"></span></a>
+<a href="#s5" data-p="s5"><span class="n">5</span><span class="l">Ce qu'est un regroupement</span><span class="p"></span></a>
+<a href="#s6" data-p="s6"><span class="n">6</span><span class="l">Le régime applicable</span><span class="p"></span></a>
+<a href="#s7" data-p="s7"><span class="n">7</span><span class="l">Le rachat hypothécaire</span><span class="p"></span></a>
+<a href="#s8" data-p="s8"><span class="n">8</span><span class="l">Le coût réel</span><span class="p"></span></a>
+<a href="#s9" data-p="s9"><span class="n">9</span><span class="l">Le dossier complet</span><span class="p"></span></a>
+<a href="#annotations" data-p="annotations"><span class="n">✎</span><span class="l">Mes annotations</span><span class="p" id="nbAnnot"></span></a>
+<a href="#bilan" data-p="bilan"><span class="n">✓</span><span class="l">Mon bilan</span></a>
+</nav>
+  <div class="foot">
+    Ma progression : <b id="pctTotal">0 %</b>
+    <div class="bar"><i id="barTotal"></i></div>
+    <span id="detailTotal"></span>
+  </div>
+</aside>
+
+<div id="top">
+  <button class="btn discret" id="menuBtn" type="button">☰ Menu</button>
+  <a class="btn retour" href="../index.html" title="Revenir à la liste des livrets">⌂ Menu principal</a>
+  <div class="status" id="status">Votre travail s'enregistre automatiquement dans ce navigateur.</div>
+  <button class="btn" type="button" id="btnExport" title="Télécharge un fichier de sauvegarde à conserver">⬇ Télécharger ma sauvegarde</button>
+  <button class="btn" type="button" id="btnImport" title="Recharge un fichier de sauvegarde">⬆ Reprendre une sauvegarde</button>
+  <button class="btn plein" type="button" id="btnPrint">Enregistrer en PDF</button>
+  <input type="file" id="fileImport" accept=".json,application/json" hidden>
+</div>
+
+<main>
+<div id="entete-impression">
+  <div class="bandeau"><div class="k">IOBSP · Niveau 2 · Bloc 2 · Journée 8</div><h1>Livret de révision — Crédit et regroupement de crédits</h1><div class="s" id="printNom"></div></div>
+</div>
+
+<section class="page" id="p-accueil">
+  <div class="bandeau">
+    <div class="k">IOBSP · Niveau 2 · Bloc 2 · Journée 8</div>
+    <h1>Votre livret de révision — Crédit et regroupement de crédits</h1>
+    <div class="s">Réforme du 20 novembre 2026 intégrée · sources vérifiées au 15 décembre 2026</div>
+  </div>
+<div class="carte">
+    <p>Ce livret reprend la journée 8 pour que vous puissiez la retravailler à votre rythme : <b>relire le cours, l'annoter, refaire les mises en situation et garder une trace de votre travail</b>.</p>
+    <p>Le menu de gauche vous mène directement à la séquence que vous voulez reprendre. Chaque séquence comporte quatre onglets : le cours, la mise en situation, la fiche mémo et vos notes.</p>
+  </div>
+
+  <h2>Comment l'utiliser</h2>
+  <div class="etapes">
+    <div><b>Relisez le cours</b> et sélectionnez un passage pour le surligner (quatre couleurs) ou y attacher une note.</div>
+    <div><b>Refaites la mise en situation</b> : rédigez votre réponse, validez-la, puis comparez-la au corrigé. Une réponse validée ne se modifie plus.</div>
+    <div><b>Évaluez-vous</b> après chaque corrigé : « j'avais trouvé », « en partie » ou « à retravailler ». Votre bilan en tient compte.</div>
+    <div><b>Recommencez</b> quand vous voulez : « Refaire l'exercice » efface vos réponses et vous repartez de zéro.</div>
+    <div><b>Retrouvez vos annotations</b> réunies sur une seule page, et cochez les points d'examen que vous savez expliquer.</div>
+    <div><b>Conservez votre travail</b> : téléchargez votre sauvegarde ou enregistrez le livret en PDF, avec vos notes et vos surlignages.</div>
+  </div>
+
+  <div class="alerte-poste">
+    <b>Votre travail reste dans ce navigateur, sur cet ordinateur.</b> Pour le retrouver ailleurs ou ne pas le perdre, cliquez régulièrement sur <b>« Télécharger ma sauvegarde »</b> : vous rechargez ce fichier avec « Reprendre une sauvegarde ». Sur un poste partagé, effacez vos données avant de partir.
+  </div>
+
+  <h2>Les objectifs de la journée</h2>
+  <div class="trois"><div><b class='tt'>Situer</b>Situer chaque famille de crédit et l'horizon qui lui correspond.</div><div><b class='tt'>Orienter</b>Classer un financement professionnel : financer l'attente ou ce qui dure.</div><div><b class='tt'>Calculer</b>Calculer et interpréter un taux d'endettement et un reste à vivre.</div><div><b class='tt'>Définir</b>Définir le regroupement, ses quatre finalités et sa frontière avec le surendettement.</div><div><b class='tt'>Qualifier</b>Déterminer le régime d'une opération : la garantie d'abord, le seuil ensuite.</div><div><b class='tt'>Expliquer</b>Présenter un rachat hypothécaire et son coût réel, les deux chiffres ensemble.</div></div>
+
+  <div class="champ">
+    <label for="nom">Votre prénom et votre nom — facultatif, ils figureront sur votre PDF et sur le nom de votre sauvegarde</label>
+    <input id="nom" data-k="identite_nom" autocomplete="off" placeholder="Prénom Nom">
+  </div>
+  <div class="suiv">
+    <button class="btn discret" type="button" id="btnReset">Effacer mes données de ce navigateur</button>
+    <a class="btn plein" href="#s1">Commencer par la séquence 1 →</a>
+  </div>
+</section>
+
+
+<section class="page" id="p-s1" data-seq="s1">
+  <div class="bandeau"><div class="k">Séquence 1</div><h1>La typologie des crédits aux particuliers</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s1c1"><header class="ch"><div class="kick">Séquence 1</div><h3>Le fil conducteur</h3></header><div class="annot" data-z="s1c1"><p>Un principe simple permet d'ordonner toutes les formes de crédit : <b>LA DURÉE DU CRÉDIT SUIT LA DURÉE DE VIE DE CE QU'IL FINANCE</b>.</p><p>Un besoin de trésorerie se règle en jours ou en semaines. Un équipement se finance sur quelques années. Un logement sur plusieurs décennies.</p><p>Ce fil resservira cet après-midi : c'est lui qui permet de comprendre pourquoi un regroupement qui allonge la durée coûte davantage.</p></div></article><article class="carte-cours" id="s1c2"><header class="ch"><div class="kick">Séquence 1</div><h3>Les familles</h3></header><div class="annot" data-z="s1c2"><p><b>LA TRÉSORERIE</b> — journée 3 : le découvert autorisé, la facilité de caisse, le dépassement. Des financements de très court terme, destinés à absorber un décalage.</p><p><b>LA CONSOMMATION</b> — journée 3 : le prêt personnel, le crédit affecté, le crédit renouvelable, la location avec option d'achat. Le crédit affecté se distingue par son interdépendance avec le contrat financé.</p><p><b>L'IMMOBILIER</b> — journées 5 et 7 : l'amortissable classique, le relais, l'in fine, la <b>VEFA</b>, le <b>CCMI</b>, les prêts réglementés et aidés.</p><p><b>LE PRÊT VIAGER HYPOTHÉCAIRE</b> — journée 7, module 1 : garanti par une hypothèque, remboursé au décès de l'emprunteur ou à la vente du bien. Destiné à des personnes âgées, propriétaires, à faibles revenus. Peu distribué en pratique.</p><p><b>LE REGROUPEMENT DE CRÉDITS</b> : il fait l'objet de notre après-midi. Nous le situons ici sans le traiter.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 1</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s1">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 1</div><div class="h">Six besoins, six familles</div></div><div class="consigne"><div class="tt">Consigne</div><p>Six situations de particuliers. Pour chacune : de quelle famille relève le besoin, quelle forme précise, et sur quel horizon de temps ?</p></div><div class="cas" data-case="s1_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Mme Bernard change de voiture (14 200 €) et le concessionnaire lui propose un financement au moment de la commande.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s1x1"><p><b>Consommation — crédit affecté.</b> C'est le seul crédit dont le sort est lié au contrat financé : si la vente est annulée, le crédit l'est aussi. Horizon : la durée d'usage du véhicule, quelques années.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">M. et Mme Delaunay sont à découvert de 400 € tous les mois ; le découvert se reconstitue dix jours après les salaires. Ils veulent un crédit pour « remettre les compteurs à zéro ».</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s1x2"><p><b>Aucun crédit — c'est le piège.</b> Un découvert qui revient chaque mois ne révèle pas un besoin de financement mais un <b>déséquilibre budgétaire</b>. Le refinancer le reconstitue à l'identique, avec une dette en plus. Il faut d'abord établir la situation réelle.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">M. Leroux, 78 ans, propriétaire, revenus modestes, veut disposer de 40 000 € sans quitter son logement et sans mensualité.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s1x3"><p><b>Prêt viager hypothécaire</b> (journée 7) : remboursé au décès ou à la vente du bien, sans mensualité. Il est peu distribué en pratique.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Un couple de trente ans achète un appartement ancien de 218 000 € pour y habiter.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s1x4"><p><b>Immobilier — amortissable classique</b>, sur plusieurs décennies.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_5"><div class="ct"><span class="lettre">5</span><span class="tx">Question 5</span><span class="badge"></span></div><p class="enonce">Mme Rousseau, payée le 2, prélevée le 28 : il lui manque quelques centaines d'euros pendant cinq jours, une fois par trimestre.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_5"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s1x5"><p><b>Trésorerie — facilité de caisse</b> : quelques jours, un besoin ponctuel et non récurrent. C'est ce qui la distingue des Delaunay.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s1_6"><div class="ct"><span class="lettre">6</span><span class="tx">Question 6</span><span class="badge"></span></div><p class="enonce">M. Simon rembourse cinq crédits à la consommation, endettement 42 %, aucun impayé ; il veut une seule mensualité.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s1_6"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s1x6"><p><b>Regroupement de crédits</b> — l'absence d'impayés rend l'opération envisageable. <i>Le critère de rattachement est la durée de vie de ce qui est financé, jamais le montant.</i></p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Le fil conducteur</summary><div class="in annot" data-z="s1m1"><div class="enc ex"><span class="t">LE PRINCIPE QUI ORDONNE TOUT</span><p><b>LA DURÉE DU CRÉDIT SUIT LA DURÉE DE VIE DE CE QU'IL FINANCE.</b> Un décalage de trésorerie se règle en <b>jours</b> · un équipement se finance sur <b>quelques années</b> · un logement sur <b>plusieurs décennies</b>. <i>Ce fil explique aussi pourquoi un regroupement qui allonge la durée coûte davantage (modules 4 à 6).</i></p></div>
+<table><thead><tr><th>Famille</th><th>Ce qu'elle recouvre</th><th>Vu en</th></tr></thead><tbody>
+<tr><td><b>La trésorerie</b></td><td>Découvert autorisé · facilité de caisse · dépassement — du très court terme, pour absorber un décalage</td><td>J3</td></tr>
+<tr><td><b>La consommation</b></td><td>Prêt personnel · <b>crédit affecté</b> (le seul dont le sort est lié au contrat financé) · crédit renouvelable · location avec option d'achat</td><td>J3</td></tr>
+<tr><td><b>L'immobilier</b></td><td>Amortissable, relais, in fine, VEFA, CCMI, prêts réglementés et aidés</td><td>J5 · J7</td></tr>
+<tr><td><b>Le prêt viager hypothécaire</b></td><td>Remboursé au <b>décès</b> de l'emprunteur ou à la <b>vente</b> du bien · personnes âgées propriétaires à faibles revenus · peu distribué</td><td>J7</td></tr>
+<tr><td><b>Le regroupement de crédits</b></td><td>Il ne finance pas un besoin nouveau : il <b>restructure</b> des crédits déjà en cours</td><td>J8 · J10</td></tr>
+</tbody></table>
+<div class="enc al"><span class="t">LE PIÈGE CLASSIQUE</span><p>Un découvert qui <b>se reconstitue chaque mois</b> ne révèle pas un besoin de financement mais un <b>déséquilibre budgétaire</b>. Le refinancer sans traiter la cause le reconstitue à l'identique — <b>avec une dette en plus</b>. À l'inverse, un besoin ponctuel de quelques jours relève de la facilité de caisse.</p></div></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s1_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s1_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s1_ex1"><span class="q">La durée du crédit suit la durée de vie de ce qu'il finance.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s1_ex2"><span class="q">Un découvert qui revient chaque mois est un déséquilibre budgétaire, pas un besoin de financement.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s1_ex3"><span class="q">Le crédit affecté est le seul dont le sort est lié au contrat financé.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s1_ex4"><span class="q">Le prêt viager hypothécaire est remboursé au décès ou à la vente du bien.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#accueil">← Accueil</a><a class="btn plein" href="#s2">Séquence 2 →</a></div>
+</section>
+
+<section class="page" id="p-s2" data-seq="s2">
+  <div class="bandeau"><div class="k">Séquence 2</div><h1>Les crédits aux professionnels</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s2c1"><header class="ch"><div class="kick">Séquence 2</div><h3>La question qui structure toute la séquence</h3></header><div class="annot" data-z="s2c1"><p>Une seule question permet de classer tous les financements professionnels : <b>L'ARGENT VA-T-IL REVENIR TOUT SEUL, ET QUAND</b> ?</p><p>Si la réponse est oui, à court terme, il s'agit de <b>FINANCER L'ATTENTE</b>. Si la réponse est non, il s'agit de <b>FINANCER CE QUI DURE</b>.</p><p>Cette question remplace avantageusement les concepts comptables — bilan, fonds de roulement, besoin en fonds de roulement — qui ne sont pas à la portée de ce public et qui feraient perdre la notion.</p></div></article><article class="carte-cours" id="s2c2"><header class="ch"><div class="kick">Séquence 2</div><h3>Financer l'attente</h3></header><div class="annot" data-z="s2c2"><p><b>LE DÉCOUVERT PROFESSIONNEL</b> : il absorbe un décalage court entre encaissements et décaissements.</p><p><b>L'ESCOMPTE</b> : l'entreprise détient une créance à terme et souhaite être payée immédiatement.</p><p><b>L'AFFACTURAGE</b> : l'entreprise cède ses créances et en confie le recouvrement.</p><p><b>LE CRÉDIT DE CAMPAGNE</b> : il vise les activités <b>SAISONNIÈRES</b>, où l'on achète en amont et où l'on encaisse à la saison.</p><p>Le point commun de ces quatre produits : le professionnel a facturé, ou va facturer. Il n'a simplement pas encore encaissé.</p></div></article><article class="carte-cours" id="s2c3"><header class="ch"><div class="kick">Séquence 2</div><h3>Financer ce qui dure</h3></header><div class="annot" data-z="s2c3"><p><b>LE PRÊT PROFESSIONNEL</b> : un investissement financé sur sa durée d'usage.</p><p><b>LE CRÉDIT-BAIL</b> : l'entreprise <b>LOUE</b> le bien avec une option d'achat. Le bien n'entre à son bilan qu'à la levée de l'option.</p><p><b>LA LOCATION SIMPLE</b> : même logique, mais <b>SANS</b> option d'achat.</p></div></article><article class="carte-cours" id="s2c4"><header class="ch"><div class="kick">Séquence 2</div><h3>Ce qui change par rapport aux particuliers</h3></header><div class="annot" data-z="s2c4"><p><b>LE POINT LE PLUS UTILE DE LA SÉQUENCE</b> : le régime protecteur du code de la consommation <b>NE S'APPLIQUE PAS</b> aux crédits professionnels.</p><p>Pas de délai de rétractation, pas de délai de réflexion, pas de <b>TAEG</b> au sens du crédit aux particuliers. Rappel de la journée 5 : c'est le TEG, calculé selon la méthode <b>PROPORTIONNELLE</b>, qui s'applique aux prêts professionnels, là où le <b>TAEG</b> des particuliers se calcule selon la méthode équivalente.</p><p>Ne jamais transposer les délais du crédit aux particuliers à un prêt professionnel.</p></div></article><article class="carte-cours" id="s2c5"><header class="ch"><div class="kick">Séquence 2</div><h3>Les garanties, et une en particulier</h3></header><div class="annot" data-z="s2c5"><p>Au-delà des sûretés vues en journée 6, la <b>CAUTION PERSONNELLE DU DIRIGEANT</b> est très fréquente en financement professionnel.</p><p>Son effet doit être expliqué : elle fait sortir l'engagement du patrimoine de l'entreprise pour entrer dans celui du dirigeant, à titre personnel. C'est un cautionnement, avec tout ce que cela emporte.</p><p>Enfin, savoir passer la main : le financement professionnel suppose une analyse que l'intermédiaire ne conduit pas nécessairement. Orienter vaut mieux que mal instruire.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 2</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s2">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 2</div><div class="h">Financer l'attente ou financer ce qui dure ?</div></div><div class="consigne"><div class="tt">Consigne</div><p>Cinq besoins d'entreprise. Pour chacun : l'argent va-t-il revenir tout seul, et quand ? Quel produit proposez-vous ?</p></div><div class="cas" data-case="s2_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Un client a livré et facturé ; il attend un règlement à soixante jours.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s2x1"><p><b>Financer l'attente</b> : escompte ou affacturage.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s2_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Un artisan achète une machine qu'il utilisera dix ans.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s2x2"><p><b>Financer ce qui dure</b> : prêt professionnel ou crédit-bail.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s2_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Un commerçant saisonnier constitue son stock en février pour vendre en juillet.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s2x3"><p><b>Financer l'attente</b> : crédit de campagne — on achète en amont, on encaisse à la saison.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s2_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Une entreprise renouvelle sa flotte de véhicules.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s2x4"><p><b>Financer ce qui dure</b> : crédit-bail ou location simple, selon qu'elle veut ou non devenir propriétaire au terme.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s2_5"><div class="ct"><span class="lettre">5</span><span class="tx">Question 5</span><span class="badge"></span></div><p class="enonce">Une société connaît un décalage de quelques jours en fin de mois entre encaissements et décaissements.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s2_5"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s2x5"><p><b>Financer l'attente</b> : découvert professionnel. <i>Aucune de ces opérations ne relève du code de la consommation : ni rétractation, ni réflexion, et un TEG en méthode proportionnelle.</i></p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Une seule question structure tout</summary><div class="in annot" data-z="s2m1"><div class="enc al"><span class="t">PAS DE COMPTABILITÉ — UNE QUESTION</span><p><b>« L'ARGENT VA-T-IL REVENIR TOUT SEUL, ET QUAND ? »</b> Si <b>oui</b>, à court terme → <b>financer l'attente</b>. Si <b>non</b> → <b>financer ce qui dure</b>.</p></div>
+<div class="duo"><div><div class="h">Financer l'attente</div><b>Découvert professionnel</b> : un décalage court entre encaissements et décaissements<br><b>Escompte</b> : une créance à terme, un besoin d'être payé maintenant<br><b>Affacturage</b> : cession des créances et de leur recouvrement<br><b>Crédit de campagne</b> : activité saisonnière — acheter en amont, encaisser à la saison</div><div><div class="h">Financer ce qui dure</div><b>Prêt professionnel</b> : un investissement financé sur sa durée d'usage<br><b>Crédit-bail</b> : l'entreprise <b>loue avec option d'achat</b> ; le bien n'entre au bilan qu'à la <b>levée de l'option</b><br><b>Location simple</b> : même logique, <b>sans</b> option d'achat</div></div>
+<p><b>Point commun du financement de l'attente :</b> le professionnel a facturé, ou va facturer — il n'a simplement pas encore encaissé.</p></div></details><details class="bloc"><summary>2 · Ce qui change par rapport aux particuliers</summary><div class="in annot" data-z="s2m2"><table><thead><tr><th>Point</th><th>Crédit aux particuliers</th><th>Crédit aux professionnels</th></tr></thead><tbody>
+<tr><td><b>Régime protecteur du code de la consommation</b></td><td>Oui</td><td><b>Non</b></td></tr>
+<tr><td><b>Délai de rétractation / de réflexion</b></td><td>Selon le régime (journées 3 et 5)</td><td><b>Aucun</b></td></tr>
+<tr><td><b>Taux à afficher</b></td><td>TAEG, méthode équivalente</td><td><b>TEG, méthode proportionnelle</b></td></tr>
+<tr><td><b>Ce qui s'analyse</b></td><td>Les revenus du foyer</td><td>La capacité de l'activité à rembourser</td></tr>
+</tbody></table>
+<div class="enc al"><span class="t">L'ERREUR LOURDE</span><p><b>Transposer les délais du crédit aux particuliers à un prêt professionnel.</b> C'est donner au client une information fausse sur ses droits.</p></div></div></details><details class="bloc"><summary>3 · La caution personnelle du dirigeant</summary><div class="in annot" data-z="s2m3"><div class="enc ci"><span class="t">UNE GARANTIE TRÈS FRÉQUENTE</span><p>Elle fait <b>sortir l'engagement du patrimoine de l'entreprise</b> pour <b>entrer dans celui du dirigeant</b>, à titre personnel. C'est un <b>cautionnement</b> (journée 6) : montant garanti, durée, caractère solidaire à vérifier. <i>Ne pas l'écarter — c'est souvent la condition de l'octroi — mais s'assurer que le dirigeant l'accepte en connaissance de cause.</i></p></div>
+<div class="enc"><span class="t">SAVOIR PASSER LA MAIN</span><p>Le financement professionnel suppose une analyse que l'intermédiaire ne conduit pas nécessairement. <b>Orienter vaut mieux que mal instruire.</b></p></div></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s2_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s2_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s2_ex1"><span class="q">L'argent va-t-il revenir tout seul, et quand ? Oui → financer l'attente ; non → financer ce qui dure.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s2_ex2"><span class="q">Le crédit-bail comporte une option d'achat ; la location simple non.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s2_ex3"><span class="q">Pas de rétractation ni de réflexion pour un crédit professionnel ; TEG en méthode proportionnelle.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s2_ex4"><span class="q">La caution personnelle du dirigeant engage ses biens personnels.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#s1">← Séquence 1</a><a class="btn plein" href="#s3">Séquence 3 →</a></div>
+</section>
+
+<section class="page" id="p-s3" data-seq="s3">
+  <div class="bandeau"><div class="k">Séquence 3</div><h1>Les composantes du crédit et le TAEG</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s3c1"><header class="ch"><div class="kick">Séquence 3</div><h3>Les composantes</h3></header><div class="annot" data-z="s3c1"><p>Les composantes : le capital emprunté, la durée, le taux nominal — fixe, variable ou capé — et le coût total du crédit.</p></div></article><article class="carte-cours" id="s3c2"><header class="ch"><div class="kick">Séquence 3</div><h3>Le TAEG — rappel de la journée 5</h3></header><div class="annot" data-z="s3c2"><p>Le critère est unique : <b>TOUT CE QUI CONDITIONNE L'OCTROI</b> entre dans le <b>TAEG</b>.</p><p>Sont donc inclus : les intérêts, les frais de dossier, l'assurance lorsqu'elle est obligatoire, les frais de garantie déterminables, les frais d'intermédiation.</p><p>Sont exclus : les frais de notaire d'<b>ACQUISITION</b>, dus même en paiement comptant ; les assurances facultatives ; les indemnités de remboursement anticipé.</p><p>La distinction à rappeler, et qui prend tout son sens après la séquence 2 : le <b>TAEG</b> des particuliers se calcule selon la méthode équivalente, le TEG des prêts professionnels selon la méthode proportionnelle.</p></div></article><article class="carte-cours" id="s3c3"><header class="ch"><div class="kick">Séquence 3</div><h3>Le tableau d'amortissement</h3></header><div class="annot" data-z="s3c3"><p>L'échéance est constante, sa composition ne l'est pas. Au début on paie surtout des intérêts, à la fin surtout du capital.</p><p>La conséquence à faire redécouvrir : après cinq ans sur un prêt de vingt ans, on a remboursé bien moins du quart du capital.</p><p>Ce point prépare la séquence 8 : c'est précisément parce que le capital s'amortit lentement au début qu'un regroupement intervenant tôt sur un prêt long est coûteux.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 3</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s3">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 3</div><div class="h">Deux offres : laquelle est la moins chère ?</div></div><div class="consigne"><div class="tt">Consigne</div><p>Prêt de 150 000 € sur 180 mois, assurance exigée dans les deux cas.<br><b>Offre A</b> : taux nominal 3,20 % · assurance 45 €/mois · frais de dossier et de garantie 2 400 € · mensualité hors assurance 1 050,36 €.<br><b>Offre B</b> : taux nominal 3,40 % · assurance 22 €/mois · frais 900 € · mensualité hors assurance 1 064,97 €.</p></div><div class="cas" data-case="s3_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Calculez le coût total du crédit de chaque offre.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s3_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s3x1"><p><b>A</b> : (1 050,36 + 45) × 180 = 197 165 €, + 2 400 € de frais − 150 000 € = <b>49 565 €</b> (TAEG 4,12 %).<br><b>B</b> : (1 064,97 + 22) × 180 = 195 655 €, + 900 € − 150 000 € = <b>46 555 €</b> (TAEG 3,85 %).</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s3_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Laquelle retenez-vous ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s3_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s3x2"><p><b>L'offre B</b>, moins chère de <b>3 010 €</b>, alors que son taux nominal est supérieur de 0,20 point.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s3_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Qu'est-ce qui explique l'écart ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s3_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s3x3"><p>Le taux nominal ne rémunère que le capital. Le <b>TAEG</b> intègre tout ce qui conditionne l'octroi — ici l'assurance exigée et les frais. On compare des coûts totaux, jamais des taux affichés.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Les composantes et le TAEG — rappel de la journée 5</summary><div class="in annot" data-z="s3m1"><table><thead><tr><th>Notion</th><th>Rappel</th></tr></thead><tbody>
+<tr><td><b>Les composantes</b></td><td>Le <b>capital</b> · la <b>durée</b> · le <b>taux nominal</b> (fixe, variable, capé) · le <b>coût total</b></td></tr>
+<tr><td><b>Le critère du TAEG</b></td><td><b>TOUT CE QUI CONDITIONNE L'OCTROI.</b> Inclus : intérêts, frais de dossier, assurance <b>exigée</b>, frais de garantie déterminables, frais d'intermédiation</td></tr>
+<tr><td><b>Ce qui en est exclu</b></td><td>Frais de notaire d'<b>acquisition</b> (dus même pour un achat comptant) · assurances <b>facultatives</b> · indemnités de remboursement anticipé</td></tr>
+<tr><td><b>Particuliers / professionnels</b></td><td><b>TAEG</b> en méthode <b>équivalente</b> (art. R. 314-3) · <b>TEG</b> en méthode <b>proportionnelle</b> (art. R. 314-2)</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">ON COMPARE DES COÛTS TOTAUX, PAS DES TAUX AFFICHÉS</span><p>150 000 € sur 15 ans. Offre A : 3,20 %, assurance exigée 45 €/mois, frais 2 400 € → <b>coût total 49 565 €</b>. Offre B : 3,40 %, assurance 22 €/mois, frais 900 € → <b>coût total 46 555 €</b>. <b>L'offre au taux nominal le plus élevé coûte 3 010 € de moins.</b></p></div></div></details><details class="bloc"><summary>2 · Le tableau d'amortissement</summary><div class="in annot" data-z="s3m2"><div class="duo"><div><div class="h">Ce qui est constant</div>L'<b>échéance</b>, à taux fixe.</div><div><div class="h">Ce qui ne l'est pas</div>Sa <b>composition</b> : au début surtout des <b>intérêts</b>, à la fin surtout du <b>capital</b>.</div></div>
+<div class="enc ci"><span class="t">CE QUE CELA PRÉPARE POUR LE REGROUPEMENT</span><p>Après <b>5 ans sur un prêt de 20 ans</b>, on a remboursé <b>bien moins du quart</b> du capital. Un regroupement qui intervient tôt sur un prêt long repart donc d'un capital encore élevé — c'est l'une des raisons de son coût.</p></div></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s3_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s3_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s3_ex1"><span class="q">Tout ce qui conditionne l'octroi entre dans le TAEG.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s3_ex2"><span class="q">Frais de notaire d'acquisition, assurances facultatives et indemnités de remboursement anticipé en sont exclus.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s3_ex3"><span class="q">On compare des coûts totaux, jamais des taux nominaux.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s3_ex4"><span class="q">Au début du prêt, l'échéance rembourse surtout des intérêts.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#s2">← Séquence 2</a><a class="btn plein" href="#s4">Séquence 4 →</a></div>
+</section>
+
+<section class="page" id="p-s4" data-seq="s4">
+  <div class="bandeau"><div class="k">Séquence 4</div><h1>Taux d'endettement et reste à vivre</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s4c1"><header class="ch"><div class="kick">Séquence 4</div><h3>Deux indicateurs, deux natures</h3></header><div class="annot" data-z="s4c1"><p><b>LE TAUX D'ENDETTEMENT</b> est le rapport entre les charges de crédit et les revenus. C'est un <b>RATIO</b>, exprimé en pourcentage. Il mesure la part des revenus absorbée par les remboursements.</p><p><b>LE RESTE</b> À <b>VIVRE</b> est ce qui demeure disponible une fois les charges de crédit et les charges fixes acquittées. C'est un <b>MONTANT</b>, exprimé en euros. Il mesure ce dont le foyer dispose réellement pour vivre.</p></div></article><article class="carte-cours" id="s4c2"><header class="ch"><div class="kick">Séquence 4</div><h3>Pourquoi les deux, et pas un seul</h3></header><div class="annot" data-z="s4c2"><p>Le taux d'endettement est un ratio : il est donc <b>AVEUGLE AU NIVEAU DE REVENU</b>. Deux foyers présentant le même taux d'endettement peuvent se trouver dans des situations radicalement différentes.</p><p><b>L'EXEMPLE QUI FAIT COMPRENDRE</b> : deux foyers à trente-trois pour cent d'endettement. Le premier dispose de 2 200 € de revenus, le second de 6 500 €. Le premier vit avec un reste à vivre serré, le second confortablement. Le ratio est identique ; les situations ne le sont en rien.</p><p>Le reste à vivre corrige cet angle mort. Mais il doit lui-même s'apprécier selon la <b>COMPOSITION DU FOYER</b> : un même montant n'a pas la même portée pour une personne seule et pour une famille de quatre. On raisonne par unité de consommation.</p></div></article><article class="carte-cours" id="s4c3"><header class="ch"><div class="kick">Séquence 4</div><h3>Ce que cela annonce pour l'après-midi</h3></header><div class="annot" data-z="s4c3"><p>Un regroupement de crédits fait baisser la mensualité, donc le taux d'endettement, donc remonter le reste à vivre.</p><p>La faisabilité se juge sur ces deux indicateurs. En crédit immobilier, la norme du <b>HCSF</b> est de 35 % au plus, assurance comprise. Elle ne vise que la nouvelle production de crédits immobiliers : les rachats et regroupements de crédits en sont exclus, et pour eux chaque prêteur fixe ses limites.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 4</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s4">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 4</div><div class="h">Deux foyers à 33 %</div></div><div class="consigne"><div class="tt">Consigne</div><p><b>Foyer A</b> : couple avec deux enfants de 7 et 11 ans · revenus nets 2 200 € · loyer et mensualités 726 €.<br><b>Foyer B</b> : personne seule · revenus nets 6 500 € · loyer et mensualités 2 145 €.</p></div><div class="cas" data-case="s4_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Calculez le taux d'endettement de chacun.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s4_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s4x1"><p>A : 726 ÷ 2 200 = <b>33,0 %</b>. B : 2 145 ÷ 6 500 = <b>33,0 %</b>. Le ratio est identique.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s4_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Calculez le reste à vivre de chacun, puis par unité de consommation.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s4_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s4x2"><p>A : 2 200 − 726 = <b>1 474 €</b> pour quatre personnes (2,1 UC), soit <b>702 €</b> par UC. B : 6 500 − 2 145 = <b>4 355 €</b> pour une personne (1 UC).</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s4_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Que concluez-vous de la comparaison ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s4_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s4x3"><p>Le taux d'endettement est un <b>ratio</b>, aveugle au niveau de revenu ; le reste à vivre est un <b>montant</b>, qui corrige cet angle mort. Aucun des deux ne suffit seul. La norme du HCSF (35 %) ne vise que la nouvelle production de crédits immobiliers : pour un regroupement, ce sont les seuils du prêteur.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Deux indicateurs, deux natures</summary><div class="in annot" data-z="s4m1"><div class="duo"><div><div class="h">Le taux d'endettement</div>Un <b>RATIO</b>, en pourcentage : charges de crédit ÷ revenus. Il mesure la part des revenus absorbée par les remboursements.<br><b>Sa limite : il est AVEUGLE au niveau de revenu.</b></div><div><div class="h">Le reste à vivre</div>Un <b>MONTANT</b>, en euros : revenus − charges de crédit − charges fixes. Il mesure ce dont le foyer dispose pour vivre.<br><b>Il se lit selon la COMPOSITION du foyer.</b></div></div></div></details><details class="bloc"><summary>2 · L'exemple qui fait comprendre</summary><div class="in annot" data-z="s4m2"><table><thead><tr><th></th><th>Foyer A</th><th>Foyer B</th></tr></thead><tbody>
+<tr><td><b>Composition</b></td><td>Couple, enfants de 7 et 11 ans</td><td>Personne seule</td></tr>
+<tr><td><b>Revenus nets</b></td><td class="n">2 200 €</td><td class="n">6 500 €</td></tr>
+<tr><td><b>Loyer et mensualités</b></td><td class="n">726 €</td><td class="n">2 145 €</td></tr>
+<tr><td><b>Taux d'endettement</b></td><td class="n"><b>33,0 %</b></td><td class="n"><b>33,0 %</b></td></tr>
+<tr><td><b>Reste à vivre</b></td><td class="n">1 474 €</td><td class="n">4 355 €</td></tr>
+<tr class="tot"><td>Par unité de consommation</td><td class="n">702 € (2,1 UC)</td><td class="n">4 355 € (1 UC)</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">L'UNITÉ DE CONSOMMATION — ÉCHELLE COURAMMENT UTILISÉE</span><p><b>1</b> pour le premier adulte · <b>0,5</b> par autre personne de 14 ans ou plus · <b>0,3</b> par enfant de moins de 14 ans. Un même montant n'a pas la même portée pour une personne seule et pour une famille de quatre.</p></div></div></details><details class="bloc"><summary>3 · La norme du HCSF — et sa limite</summary><div class="in annot" data-z="s4m3"><table><thead><tr><th>Point</th><th>Ce qu'il faut savoir</th></tr></thead><tbody>
+<tr><td><b>Ce qu'elle fixe</b></td><td>Un taux d'effort de <b>35 % au plus, assurance comprise</b>, et une durée de 25 ans, avec une marge de dérogation pour les prêteurs</td></tr>
+<tr><td><b>Ce qu'elle vise</b></td><td>La <b>nouvelle production de crédits immobiliers</b> — décision D-HCSF-2021-7, critères maintenus le 15 septembre 2026</td></tr>
+<tr><td><b>Ce qu'elle ne vise pas</b></td><td><b>Les renégociations, rachats et regroupements de crédits</b>, exclus de son champ par sa foire aux questions</td></tr>
+<tr><td><b>Pour un regroupement</b></td><td>Les seuils sont ceux de la <b>politique du prêteur</b> — d'où le poids du reste à vivre</td></tr>
+</tbody></table>
+<div class="enc ex"><span class="t">LE PONT VERS LE REGROUPEMENT</span><p>Un regroupement fait <b>baisser la mensualité</b>, donc le <b>taux d'endettement</b>, donc <b>remonter le reste à vivre</b>. C'est sur ces deux indicateurs, calculés <b>avant et après</b>, que se juge la faisabilité de l'opération.</p></div></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s4_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s4_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s4_ex1"><span class="q">Le taux d'endettement est un ratio ; le reste à vivre, un montant.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s4_ex2"><span class="q">Le reste à vivre se lit par unité de consommation : 1 · 0,5 · 0,3.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s4_ex3"><span class="q">La norme du HCSF (35 %) vise le crédit immobilier neuf, pas les regroupements.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s4_ex4"><span class="q">Un regroupement fait baisser l'endettement et remonter le reste à vivre.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#s3">← Séquence 3</a><a class="btn plein" href="#s5">Séquence 5 →</a></div>
+</section>
+
+<section class="page" id="p-s5" data-seq="s5">
+  <div class="bandeau"><div class="k">Séquence 5</div><h1>Ce qu'est un regroupement, et à quels besoins il répond</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s5c1"><header class="ch"><div class="kick">Séquence 5</div><h3>Avant tout — la bascule</h3></header><div class="annot" data-z="s5c1"><p>Le reste de la journée est consacré au regroupement de crédits. La répartition avec la journée 10 : aujourd'hui le <b>QUOI</b>, en journée 10 le <b>COMMENT</b>.</p><p>Le pont avec la matinée : la faisabilité d'un regroupement se juge sur le taux d'endettement et le reste à vivre, que nous venons de voir.</p></div></article><article class="carte-cours" id="s5c2"><header class="ch"><div class="kick">Séquence 5</div><h3>Le mécanisme</h3></header><div class="annot" data-z="s5c2"><p>Un nouveau prêt est souscrit, qui sert à <b>REMBOURSER PAR ANTICIPATION</b> plusieurs crédits en cours. Ces contrats antérieurs s'éteignent.</p><p>L'emprunteur se retrouve avec un seul crédit, une seule mensualité, un seul interlocuteur.</p></div></article><article class="carte-cours" id="s5c3"><header class="ch"><div class="kick">Séquence 5</div><h3>Les quatre finalités — et elles ne se valent pas</h3></header><div class="annot" data-z="s5c3"><p><b>BAISSER LA MENSUALITÉ</b> en allongeant la durée. C'est la finalité la plus fréquente, et c'est celle qui coûte.</p><p><b>SIMPLIFIER LA GESTION</b> en ramenant plusieurs échéances à une seule.</p><p><b>DÉGAGER UNE TRÉSORERIE</b> complémentaire : un montant supplémentaire peut être inclus dans l'opération.</p><p><b>RÉTABLIR UN ÉQUILIBRE</b> budgétaire dégradé.</p><p>Ces finalités n'appellent ni le même traitement ni le même discours : simplifier la gestion d'un foyer sain n'a rien à voir avec redresser une situation qui se dégrade.</p></div></article><article class="carte-cours" id="s5c4"><header class="ch"><div class="kick">Séquence 5</div><h3>Le public, et une frontière essentielle</h3></header><div class="annot" data-z="s5c4"><p>Le public concerné : des emprunteurs dont le taux d'endettement s'est dégradé, souvent par accumulation de crédits à la consommation, parfois à la suite d'un accident de la vie — perte d'emploi, séparation, maladie.</p><p><b>CE QUE LE REGROUPEMENT N'EST PAS</b> : ce n'est pas une procédure de surendettement. Rappel de la journée 4 : dès lors que la situation est irrémédiablement compromise, ce n'est plus un regroupement qu'il faut proposer, mais une orientation vers les dispositifs compétents.</p><p>Un intermédiaire qui propose un regroupement dans cette situation ne rend pas service à son client : il retarde l'échéance en augmentant le coût.</p></div></article><article class="carte-cours" id="s5c5"><header class="ch"><div class="kick">Séquence 5</div><h3>L'historique, en un mot</h3></header><div class="annot" data-z="s5c5"><p>Jusqu'à la loi Lagarde du 1er juillet 2010, les opérations de regroupement ne bénéficiaient d'aucune réglementation spécifique.</p><p>C'est cette loi qui a posé le principe d'un encadrement, précisé ensuite par deux décrets successifs — un premier en 2010 sur le régime applicable aux opérations mixtes, un second en 2012 sur l'information de l'emprunteur.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 5</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s5">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 5</div><div class="h">Le regroupement est-il la bonne réponse ?</div></div><div class="consigne"><div class="tt">Consigne</div><p>Quatre clients. L'un d'eux ne relève pas du regroupement. Pour chacun : le regroupement répond-il au besoin ? Si oui, pour quelle finalité ? Si non, vers quoi orientez-vous ?</p></div><div class="cas" data-case="s5_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">M. et Mme Aubert : revenus 4 100 €, trois crédits conso (640 €/mois), endettement 26 %, aucun incident. « On voudrait une seule mensualité. »</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s5_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s5x1"><p><b>Simplifier la gestion.</b> Le foyer est sain ; l'intérêt est pratique, et l'opération a un coût, à annoncer d'abord.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s5_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Mme Charpentier : revenus 2 450 €, quatre crédits (940 €/mois), endettement 38 %, aucun impayé, un compte tendu chaque fin de mois.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s5_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s5x2"><p><b>Baisser la mensualité</b> — le cas type. Endettement tendu, reste à vivre encore viable, pas d'impayés : l'opération a du sens.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s5_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">M. et Mme Faure : revenus 3 600 €, deux crédits (480 €/mois), endettement 13 %, 12 000 € de travaux à financer. « Peut-on tout mettre ensemble ? »</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s5_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s5x3"><p><b>Dégager une trésorerie.</b> Vérifier qu'un crédit travaux classique ne serait pas plus simple et moins coûteux : regrouper n'est pas toujours la meilleure réponse.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s5_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">M. Gilbert : revenus 1 780 €, cinq crédits (1 120 €/mois), endettement 63 %, trois échéances impayées, une mise en demeure.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s5_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s5x4"><p><b>Le regroupement n'est pas la réponse.</b> Impayés, mise en demeure, endettement de 63 % : la situation est irrémédiablement compromise. On <b>oriente</b> vers les dispositifs de surendettement ; une opération retarderait l'échéance en augmentant le coût.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Le mécanisme</summary><div class="in annot" data-z="s5m1"><div class="enc ex"><span class="t">EN UNE PHRASE</span><p>Un <b>nouveau prêt</b> est souscrit, qui sert à <b>rembourser par anticipation</b> plusieurs crédits en cours. Les contrats antérieurs <b>s'éteignent</b>. L'emprunteur se retrouve avec <b>un seul crédit, une seule mensualité, un seul interlocuteur</b>.</p></div></div></details><details class="bloc"><summary>2 · Les quatre finalités — et elles ne se valent pas</summary><div class="in annot" data-z="s5m2"><table><thead><tr><th>Finalité</th><th>Ce qu'elle recouvre</th><th>À dire au client</th></tr></thead><tbody>
+<tr><td><b>Baisser la mensualité</b></td><td>En <b>allongeant la durée</b>. La plus fréquente</td><td>Elle <b>coûte</b> : le coût total augmente</td></tr>
+<tr><td><b>Simplifier la gestion</b></td><td>Ramener plusieurs échéances à une seule</td><td>Un intérêt surtout pratique, qui a un coût</td></tr>
+<tr><td><b>Dégager une trésorerie</b></td><td>Un montant supplémentaire inclus dans l'opération</td><td>Vérifier qu'un crédit dédié ne serait pas plus simple</td></tr>
+<tr><td><b>Rétablir un équilibre</b></td><td>Une situation budgétaire dégradée à redresser</td><td>Seulement si le reste à vivre redevient viable</td></tr>
+</tbody></table></div></details><details class="bloc"><summary>3 · La frontière avec le surendettement</summary><div class="in annot" data-z="s5m3"><div class="enc al"><span class="t">CE QUE LE REGROUPEMENT N'EST PAS</span><p><b>CE N'EST PAS UNE PROCÉDURE DE SURENDETTEMENT.</b> Impayés constitués, mise en demeure, reste à vivre négatif : la situation est <b>irrémédiablement compromise</b>. On n'y regroupe pas — on <b>oriente</b> vers les dispositifs compétents (journée 4). Regrouper dans ce cas <b>retarde l'échéance en augmentant le coût</b>.</p></div>
+<div class="tri"><div><div class="h">Foyer sain</div>Simplifier, si le client l'accepte en connaissant le coût</div><div><div class="h">Foyer tendu</div>Baisser la mensualité : le cas type, s'il n'y a pas d'impayés</div><div><div class="h">Situation compromise</div><b>Orienter</b>, et le dire clairement</div></div></div></details><details class="bloc"><summary>4 · Le public et l'histoire</summary><div class="in annot" data-z="s5m4"><p><b>Le public :</b> des emprunteurs dont l'endettement s'est dégradé, souvent par <b>accumulation de crédits à la consommation</b>, parfois après un <b>accident de la vie</b> (perte d'emploi, séparation, maladie). <b>La méthode :</b> qualifier tôt et honnêtement — un client dont le dossier n'aboutira pas doit l'apprendre <b>au premier entretien</b>.</p>
+<p><b>L'histoire :</b> jusqu'à la <b>loi Lagarde du 1er juillet 2010</b>, aucune réglementation spécifique. Deux décrets ont suivi : en 2010 sur le régime des opérations mixtes, en 2012 sur l'information de l'emprunteur. Le cadre actuel figure aux art. L. 314-10 à L. 314-14 du code de la consommation (module 5).</p>
+<div class="enc"><span class="t">AUJOURD'HUI LE QUOI, EN JOURNÉE 10 LE COMMENT</span><p>La journée 10 traitera l'entretien, la bonne information du candidat, la balance bancaire, la situation contractuelle du foyer et les études de cas.</p></div></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s5_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s5_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s5_ex1"><span class="q">Un nouveau prêt rembourse par anticipation les crédits en cours, qui s'éteignent.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s5_ex2"><span class="q">Quatre finalités : baisser la mensualité, simplifier, dégager une trésorerie, rétablir un équilibre.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s5_ex3"><span class="q">Baisser la mensualité, c'est allonger la durée : le coût total augmente.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s5_ex4"><span class="q">Situation compromise (impayés, mise en demeure) : on oriente, on ne regroupe pas.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#s4">← Séquence 4</a><a class="btn plein" href="#s6">Séquence 6 →</a></div>
+</section>
+
+<section class="page" id="p-s6" data-seq="s6">
+  <div class="bandeau"><div class="k">Séquence 6</div><h1>L'encadrement juridique — la garantie d'abord, le seuil ensuite</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s6c1"><header class="ch"><div class="kick">Séquence 6</div><h3>Le siège de la matière</h3></header><div class="annot" data-z="s6c1"><p>La partie législative : articles L. 314-10 à L. 314-14 du code de la consommation, dans une section intitulée « Regroupements de crédits ».</p><p>Son emplacement est significatif : cette section figure au chapitre des <b>DISPOSITIONS COMMUNES</b> au crédit à la consommation et au crédit immobilier. Le regroupement est en effet à cheval sur les deux régimes, et c'est tout son problème.</p><p>La partie réglementaire : articles R. 314-18 à R. 314-21, issus du décret du 29 juin 2016 et modifiés par un décret du 30 mars 2018.</p></div></article><article class="carte-cours" id="s6c2"><header class="ch"><div class="kick">Séquence 6</div><h3>La question centrale</h3></header><div class="annot" data-z="s6c2"><p>Quel régime s'applique à l'opération de regroupement : celui du crédit à la consommation ou celui du crédit immobilier ?</p><p>La réponse n'est pas théorique : elle commande les délais, les documents et les protections dont bénéficie l'emprunteur.</p></div></article><article class="carte-cours" id="s6c3"><header class="ch"><div class="kick">Séquence 6</div><h3>Le seuil de 60 %</h3></header><div class="annot" data-z="s6c3"><p>Le seuil est atteint lorsque la part des <b>CRÉDITS IMMOBILIERS</b> rachetés représente 60 % du montant total de l'opération de regroupement.</p><p>Seuil atteint : régime du crédit immobilier. En deçà : régime du crédit à la consommation (art. L. 314-11, seuil fixé à l'art. R. 314-18).</p><p><b>ATTENTION AU CALCUL DE CETTE PART</b> car ce n'est pas le capital restant dû nu : le montant des crédits immobiliers inclut tous les coûts, intérêts, commissions, taxes, pénalités et autres frais que l'emprunteur est tenu de payer pour le remboursement de ces crédits — pour autant que ces frais figurent dans le montant total de l'opération.</p></div></article><article class="carte-cours" id="s6c4"><header class="ch"><div class="kick">Séquence 6</div><h3>La règle qui prime sur le seuil</h3></header><div class="annot" data-z="s6c4"><p>C'est le point à retenir de toute la séquence, et il rend le seuil inopérant dans un cas de figure entier.</p><p>Toute opération de regroupement <b>GARANTIE PAR UNE HYPOTHÈQUE</b> par une sûreté comparable sur un bien immobilier à usage d'habitation, ou par un droit lié à un tel bien, est soumise au régime du crédit immobilier <b>QUEL QUE SOIT SON OBJET</b> (art. L. 314-12).</p><p><b>CONCRÈTEMENT</b> : un regroupement portant exclusivement sur des crédits à la consommation, mais garanti par une hypothèque, relève intégralement du régime du crédit immobilier. Le seuil de 60 % ne s'applique même pas — la question ne se pose pas.</p><p><b>L'ORDRE</b> À <b>ACQUÉRIR EST DONC LE SUIVANT</b> : vérifier d'abord s'il existe une garantie hypothécaire. Si oui, le régime est immobilier et l'on s'arrête là. Sinon, calculer la part de 60 %.</p><p><b>CE QUE LE RÉGIME CHANGE</b> — <b>RÉGIME DE LA CONSOMMATION</b> : rétractation de quatorze jours calendaires (art. L. 312-19). Pour une opération <b>MIXTE</b> restée sous le seuil, aucun paiement entre le prêteur et l'emprunteur pendant sept jours à compter de l'acceptation (art. L. 314-11-1, en vigueur depuis le 20 novembre 2026 ; ce délai a disparu du régime général). Le plafond de 100 000 € du crédit à la consommation ne s'applique pas au regroupement (art. L. 312-4, 3°).</p><p><b>CE QUE LE RÉGIME CHANGE</b> — <b>RÉGIME DU CRÉDIT IMMOBILIER</b> : délai de réflexion de dix jours à compter de la réception de l'offre, acceptation au onzième jour, offre maintenue au moins trente jours (art. L. 313-34) ; taux d'usure du crédit immobilier.</p></div></article><article class="carte-cours" id="s6c5"><header class="ch"><div class="kick">Séquence 6</div><h3>L'obligation d'information</h3></header><div class="annot" data-z="s6c5"><p>Un document d'information doit être remis à l'emprunteur, établi sur un support durable. Lorsque l'opération donne lieu à l'envoi d'une offre, ce document lui est transmis au plus tard en même temps que celle-ci.</p><p><b>IL S'ÉTABLIT APRÈS DIALOGUE AVEC L'EMPRUNTEUR</b> (art. R. 314-19). Son premier avertissement : l'emprunteur doit <b>CONTINUER</b> À <b>PAYER</b> les mensualités des crédits dont le regroupement est envisagé (art. R. 314-20). Un client qui cesse de payer en attendant l'opération aggrave sa situation.</p><p><b>COMMENT IL S'ÉTABLIT</b> : le prêteur ou l'intermédiaire demande à l'emprunteur communication des pièces, notamment contractuelles, fournies par les prêteurs initiaux pour chaque crédit dont le regroupement est envisagé. Si l'emprunteur ne dispose pas de ces pièces, il l'invite à les demander à ses créanciers.</p><p><b>SI CES PIÈCES N'ONT PU ÊTRE RÉUNIES</b> : le document peut être établi, en tout ou partie, sur le fondement d'éléments <b>DÉCLARATIFS</b> fournis par l'emprunteur. Dans ce cas, le prêteur ou l'intermédiaire doit l'indiquer <b>DE MANIÈRE CLAIRE ET LISIBLE</b> sur le document remis. Cette mention n'est pas une formalité : elle signale au client que le document repose sur ce qu'il a déclaré, et non sur des pièces vérifiées.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 6</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s6">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 6</div><div class="h">Quel régime pour ces opérations ?</div></div><div class="consigne"><div class="tt">Consigne</div><p>Quatre opérations. Commencez toujours par la même question : y a-t-il une garantie hypothécaire ?</p></div><div class="cas" data-case="s6_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Opération 1 : rachat de trois crédits à la consommation, 26 000 €, aucun crédit immobilier, aucune garantie.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s6_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s6x1"><p><b>Régime de la consommation</b> (art. L. 314-10). Rétractation de quatorze jours calendaires (art. L. 312-19).</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s6_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Opération 2 : crédits immobiliers, capital restant dû 61 000 € + indemnité 900 € ; crédits conso 39 000 € ; frais et commission 4 500 € ; caution d'un organisme.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s6_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s6x2"><p>Pas d'hypothèque : on calcule. Crédits immobiliers coûts compris 61 900 € ; montant total 105 400 € ; part <b>58,7 %</b> — sous le seuil de 60 %. <b>Régime de la consommation</b> (art. L. 314-11). Rétractation de quatorze jours <b>et</b>, opération mixte restée sous le seuil, aucun paiement pendant sept jours après l'acceptation (art. L. 314-11-1, depuis le 20 novembre 2026). <i>Le piège : sur le seul capital restant dû, on trouverait 61 % et l'on se tromperait de régime.</i></p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s6_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Opération 3 : crédits immobiliers 95 000 € + indemnité 1 400 € ; crédits conso 30 000 € ; frais 3 000 € ; caution d'un organisme.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s6_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s6x3"><p>Crédits immobiliers 96 400 € ; montant total 129 400 € ; part <b>74,5 %</b>. <b>Régime du crédit immobilier</b> : réflexion de dix jours, acceptation au onzième, offre maintenue trente jours, usure du crédit immobilier.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s6_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Opération 4 : rachat de quatre crédits à la consommation, 52 000 €, hypothèque sur la résidence principale.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s6_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s6x4"><p><b>Garantie hypothécaire : on s'arrête là.</b> Régime du crédit immobilier quel que soit l'objet (art. L. 314-12). Le seuil ne s'applique même pas : calculer une part ici, c'est ne pas avoir retenu l'ordre des questions.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Le siège de la matière</summary><div class="in annot" data-z="s6m1"><table><thead><tr><th>Texte</th><th>Contenu</th></tr></thead><tbody>
+<tr><td><b>Art. L. 314-10 à L. 314-14</b></td><td>Section « Regroupements de crédits », au chapitre des <b>dispositions communes</b> au crédit à la consommation et au crédit immobilier — <i>l'opération est à cheval sur les deux régimes</i></td></tr>
+<tr><td><b>Art. R. 314-18 à R. 314-21</b></td><td>Partie réglementaire — décret n° 2016-884 du 29 juin 2016, modifié par le décret n° 2018-229 du 30 mars 2018</td></tr>
+</tbody></table></div></details><details class="bloc"><summary>2 · Le régime : l'ordre des questions</summary><div class="in annot" data-z="s6m2"><div class="enc al"><span class="t">① LA RÈGLE QUI PRIME — ART. L. 314-12</span><p>Toute opération <b>garantie par une hypothèque</b>, une sûreté comparable sur un bien à usage d'habitation ou un droit lié à un tel bien relève du <b>régime du crédit immobilier, QUEL QUE SOIT SON OBJET</b>. Même si elle ne porte que sur des crédits à la consommation : <b>le seuil ne s'applique pas</b>.</p></div>
+<div class="enc"><span class="t">② SINON SEULEMENT, LE SEUIL — ART. L. 314-11 ET R. 314-18</span><p>La part des <b>crédits immobiliers</b> rachetés dans le <b>montant total de l'opération</b> : <b>60 % atteints → régime du crédit immobilier</b> · en deçà → régime du crédit à la consommation. Sans aucun crédit immobilier : régime de la consommation (art. L. 314-10).</p></div>
+<div class="enc ci"><span class="t">ATTENTION AU CALCUL</span><p>Le montant des crédits immobiliers inclut <b>tous les coûts</b> de leur remboursement — intérêts, commissions, taxes, pénalités, indemnités, frais — <b>pour autant qu'ils figurent dans le montant total de l'opération</b>. Ce n'est <b>pas</b> le capital restant dû nu.</p></div></div></details><details class="bloc"><summary>3 · Ce que le régime change pour l'emprunteur</summary><div class="in annot" data-z="s6m3"><table><thead><tr><th>Point</th><th>Régime de la consommation</th><th>Régime du crédit immobilier</th></tr></thead><tbody>
+<tr><td><b>Délai</b></td><td><b>Rétractation de 14 jours</b> calendaires (art. L. 312-19)</td><td><b>Réflexion de 10 jours</b> : acceptation au 11e jour au plus tôt (art. L. 313-34)</td></tr>
+<tr><td><b>Paiements</b></td><td>Opération <b>mixte</b> restée sous le seuil : <b>aucun paiement pendant 7 jours</b> à compter de l'acceptation (art. L. 314-11-1)</td><td>Offre maintenue <b>au moins 30 jours</b></td></tr>
+<tr><td><b>Usure</b></td><td>Catégorie des crédits à la consommation</td><td>Catégorie du crédit immobilier</td></tr>
+<tr><td><b>Plafond</b></td><td>Le plafond de 100 000 € du crédit à la consommation <b>ne s'applique pas</b> au regroupement (art. L. 312-4, 3°)</td><td>—</td></tr>
+</tbody></table>
+<div class="enc ex"><span class="t">LA RÉFORME DU 20 NOVEMBRE 2026</span><p>Le délai de sept jours sans paiement a <b>disparu du régime général</b> du crédit à la consommation (art. L. 312-25 n'interdit plus que les paiements <b>avant</b> l'acceptation). Il <b>subsiste pour le regroupement</b> : « Pour les opérations relevant de l'article L. 314-10 et soumises au chapitre II en application de l'article L. 314-11 » (art. L. 314-11-1, ord. n° 2025-880, art. 31). Les contrats signés avant le 20 novembre 2026 restent régis par l'ancien texte.</p></div></div></details><details class="bloc"><summary>4 · Le document d'information</summary><div class="in annot" data-z="s6m4"><table><thead><tr><th>Point</th><th>Contenu</th></tr></thead><tbody>
+<tr><td><b>Comment</b></td><td>Établi <b>après dialogue avec l'emprunteur</b> (art. R. 314-19), sur <b>support durable</b>, transmis au plus tard <b>en même temps que l'offre</b></td></tr>
+<tr><td><b>Premier avertissement</b></td><td>L'emprunteur doit <b>continuer à payer</b> les mensualités des crédits dont le regroupement est envisagé (art. R. 314-20)</td></tr>
+<tr><td><b>Sur quoi il s'établit</b></td><td>Les <b>pièces</b> des prêteurs initiaux ; à défaut, l'emprunteur est invité à les demander à ses créanciers</td></tr>
+<tr><td><b>Si les pièces manquent</b></td><td>Éléments <b>déclaratifs</b>, à signaler <b>de manière claire et lisible</b> sur le document (art. R. 314-21)</td></tr>
+<tr><td><b>Sa nature</b></td><td>Un document de <b>comparaison</b> avant / après — pas un document de vente</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">JURISPRUDENCE</span><p>Le non-respect des modalités d'information propres au regroupement <b>n'entraîne pas la déchéance du droit aux intérêts</b> (Cass. 1re civ., 9 janvier 2019, n° 17-20.565). L'obligation n'en est pas facultative : la responsabilité peut être engagée sur d'autres fondements.</p></div></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s6_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s6_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s6_ex1"><span class="q">La garantie hypothécaire d'abord : si oui, régime immobilier quel que soit l'objet.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s6_ex2"><span class="q">Sinon, la part des crédits immobiliers, coûts compris, dans le montant total : 60 % atteints → immobilier.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s6_ex3"><span class="q">Consommation : 14 jours de rétractation ; opération mixte sous le seuil : 7 jours sans paiement.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s6_ex4"><span class="q">Le document d'information s'établit après dialogue ; premier avertissement : continuer à payer.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#s5">← Séquence 5</a><a class="btn plein" href="#s7">Séquence 7 →</a></div>
+</section>
+
+<section class="page" id="p-s7" data-seq="s7">
+  <div class="bandeau"><div class="k">Séquence 7</div><h1>Les types de regroupement, dont le rachat hypothécaire</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s7c1"><header class="ch"><div class="kick">Séquence 7</div><h3>Les trois types</h3></header><div class="annot" data-z="s7c1"><p><b>LE REGROUPEMENT DE CRÉDITS</b> À <b>LA CONSOMMATION</b> : l'opération ne porte que sur des crédits à la consommation et n'est assortie d'aucune garantie hypothécaire. Régime du crédit à la consommation.</p><p><b>LE REGROUPEMENT MIXTE</b> : l'opération porte à la fois sur des crédits à la consommation et sur des crédits immobiliers. C'est ici que le seuil de 60 % joue son rôle d'aiguillage.</p><p><b>LE RACHAT HYPOTHÉCAIRE</b> : l'opération est garantie par une hypothèque sur un bien immobilier à usage d'habitation. Elle relève du régime du crédit immobilier quel que soit son objet.</p></div></article><article class="carte-cours" id="s7c2"><header class="ch"><div class="kick">Séquence 7</div><h3>Ce que le rachat hypothécaire permet</h3></header><div class="annot" data-z="s7c2"><p>Il permet de regrouper des montants plus importants, sur des durées plus longues, à des taux généralement plus favorables.</p><p>La raison en est simple : le prêteur dispose d'une garantie réelle, et son risque s'en trouve réduit.</p></div></article><article class="carte-cours" id="s7c3"><header class="ch"><div class="kick">Séquence 7</div><h3>Et ce qu'il coûte — à dire sans détour</h3></header><div class="annot" data-z="s7c3"><p>Il fait entrer <b>LE LOGEMENT</b> dans l'opération.</p><p>Des dettes qui étaient chirographaires deviennent garanties par le logement du client. En cas de défaillance, le bien peut être saisi.</p><p>Ce n'est pas une raison d'écarter le produit : il répond à des situations réelles et permet des montages impossibles autrement. Mais c'est une information que le client doit avoir <b>REÇUE ET COMPRISE</b> — application directe de l'obligation d'explications adéquates.</p><p>Le critère de la compréhension n'est pas d'avoir prononcé la phrase : c'est que le client puisse la reformuler.</p></div></article><article class="carte-cours" id="s7c4"><header class="ch"><div class="kick">Séquence 7</div><h3>Les conséquences pratiques du régime immobilier</h3></header><div class="annot" data-z="s7c4"><p>Rappel de la journée 5 : délai de réflexion de dix jours à compter de la réception de l'offre, acceptation au onzième jour, règle d'ordre public sanctionnée par la nullité ; maintien des conditions pendant au moins trente jours ; application du taux d'usure du crédit immobilier.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 7</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s7">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 7</div><div class="h">Présenter un rachat hypothécaire</div></div><div class="consigne"><div class="tt">Consigne</div><p>M. et Mme Moreau, propriétaires d'une maison estimée 235 000 €, remboursent quatre crédits à la consommation (1 060 €/mois, endettement 41 %), sans impayé mais sans capacité d'épargne. Opération envisagée : un rachat garanti par une hypothèque sur la maison, sur quinze ans.</p></div><div class="cas" data-case="s7_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Qu'est-ce que le rachat hypothécaire leur permet ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s7_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s7x1"><p>Des montants plus importants, une durée plus longue, un taux généralement plus favorable — parce que le prêteur dispose d'une <b>garantie réelle</b>.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s7_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Qu'est-ce qu'il change pour eux ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s7_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s7x2"><p>La <b>maison entre dans l'opération</b> : des dettes qui n'étaient garanties par rien deviennent garanties par le logement. En cas de défaillance, le bien peut être saisi.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s7_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Rédigez la phrase que vous leur dites sur le risque.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s7_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s7x3"><p>« Votre maison sert de garantie : si vous ne pouvez plus payer, elle peut être vendue. » — et non « l'opération est assortie d'une sûreté réelle ».</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s7_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Comment vérifiez-vous qu'ils ont compris ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s7_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s7x4"><p>Par la <b>reformulation</b> : ils doivent pouvoir redire eux-mêmes ce qu'ils risquent. Sans dramatiser pour autant : l'opération répond à des situations réelles.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Les trois types de regroupement</summary><div class="in annot" data-z="s7m1"><table><thead><tr><th>Type</th><th>Ce qui le caractérise</th><th>Régime</th></tr></thead><tbody>
+<tr><td><b>Crédits à la consommation</b></td><td>Uniquement des crédits conso, aucune garantie hypothécaire</td><td>Consommation</td></tr>
+<tr><td><b>Mixte</b></td><td>Crédits conso <b>et</b> immobiliers — le seuil joue son rôle d'aiguillage</td><td>Selon le seuil</td></tr>
+<tr><td><b>Rachat hypothécaire</b></td><td>Garanti par une <b>hypothèque</b> sur un bien à usage d'habitation</td><td><b>Immobilier</b>, quel que soit l'objet</td></tr>
+</tbody></table>
+<div class="duo"><div><div class="h">Ce que le rachat hypothécaire permet</div>Des <b>montants plus importants</b>, des <b>durées plus longues</b>, des <b>taux plus favorables</b> — parce que le prêteur dispose d'une <b>garantie réelle</b>.</div><div><div class="h">Et ce qu'il coûte</div>Il fait <b>entrer le logement</b> dans l'opération : des dettes <b>chirographaires</b> deviennent garanties par le logement. En cas de défaillance, <b>le bien peut être saisi</b>.</div></div>
+<div class="enc al"><span class="t">L'INFORMATION À DONNER — ET À FAIRE REFORMULER</span><p>« Votre maison sert de garantie : si vous ne pouvez plus payer, elle peut être vendue » est clair ; « l'opération est assortie d'une sûreté réelle » ne l'est pas. <b>Le critère de la compréhension : le client reformule ce qu'il risque.</b> Obligation d'explications adéquates (journée 4). <i>Ce n'est pas une raison d'écarter le produit — ni de dramatiser au point de dissuader un client pour qui l'opération est pertinente.</i></p></div></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s7_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s7_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s7_ex1"><span class="q">Trois types : crédits conso, mixte, rachat hypothécaire.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s7_ex2"><span class="q">Le rachat hypothécaire permet plus de montant, de durée, un meilleur taux, grâce à la garantie réelle.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s7_ex3"><span class="q">Le logement entre dans l'opération et peut être saisi.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s7_ex4"><span class="q">Le critère de la compréhension : le client reformule ce qu'il risque.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#s6">← Séquence 6</a><a class="btn plein" href="#s8">Séquence 8 →</a></div>
+</section>
+
+<section class="page" id="p-s8" data-seq="s8">
+  <div class="bandeau"><div class="k">Séquence 8</div><h1>Le coût réel et le taux de transformation</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s8c1"><header class="ch"><div class="kick">Séquence 8</div><h3>Ce que le client voit, ce qu'il ne voit pas</h3></header><div class="annot" data-z="s8c1"><p><b>CE QU'IL VOIT</b> : une mensualité qui baisse, parfois de moitié. C'est ce qu'il est venu chercher, et c'est parfaitement réel.</p><p><b>CE QU'IL NE VOIT PAS</b> : que cette baisse s'obtient presque toujours par un <b>ALLONGEMENT DE LA DURÉE</b> et que l'allongement de la durée augmente le coût total.</p><p>Rappel de la séquence 3 : les intérêts se calculent sur le capital restant dû, qui s'amortit lentement au début. Allonger la durée, c'est maintenir plus longtemps un capital élevé — donc payer davantage d'intérêts.</p></div></article><article class="carte-cours" id="s8c2"><header class="ch"><div class="kick">Séquence 8</div><h3>Les autres composantes du coût</h3></header><div class="annot" data-z="s8c2"><p><b>LES INDEMNITÉS DE REMBOURSEMENT ANTICIPÉ</b> des prêts rachetés. Rappel de la journée 7 : elles sont doublement plafonnées — un semestre d'intérêt et 3 % du capital restant dû, le plus faible des deux s'imposant — et elles sont parfois nulles.</p><p><b>LES FRAIS DE DOSSIER</b> du nouveau prêt.</p><p><b>LES FRAIS DE GARANTIE</b> particulièrement lorsqu'une hypothèque est prise. Penser aussi aux frais de <b>MAINLEVÉE</b>, qui interviendront plus tard mais qui existent.</p><p><b>LA COMMISSION DE L'INTERMÉDIAIRE</b> à annoncer et non à laisser découvrir.</p><p><b>LE TAEG DE L'OPÉRATION</b> se compare au seuil de l'usure de sa catégorie — celle du crédit immobilier lorsque le régime est immobilier. Le seuil change chaque trimestre : un dossier utile au client peut être impossible à financer à ce prix.</p><p><b>L'ASSURANCE EMPRUNTEUR</b> du nouveau prêt.</p></div></article><article class="carte-cours" id="s8c3"><header class="ch"><div class="kick">Séquence 8</div><h3>L'obligation qui en découle</h3></header><div class="annot" data-z="s8c3"><p>Le document d'information doit permettre au client de comparer sa situation <b>AVANT</b> et <b>APRÈS</b> l'opération.</p><p>Ce n'est pas un document de vente : c'est un document de comparaison. La distinction n'est pas rhétorique — elle commande la façon dont on le présente.</p></div></article><article class="carte-cours" id="s8c4"><header class="ch"><div class="kick">Séquence 8</div><h3>Le taux de transformation</h3></header><div class="annot" data-z="s8c4"><p>Dans la pratique du courtage en regroupement, le taux de transformation désigne le rapport entre les dossiers étudiés et les dossiers effectivement financés. C'est un indicateur d'activité, et non une notion juridique.</p><p>Un taux faible signale une mauvaise qualification en amont : des dossiers ont été instruits alors qu'ils n'avaient aucune chance d'aboutir.</p><p><b>CE QUE CELA IMPLIQUE POUR LA PRATIQUE</b> : qualifier tôt et honnêtement vaut mieux qu'instruire beaucoup. Un client dont le dossier n'aboutira pas doit l'apprendre au premier entretien, et non après six semaines d'attente et de constitution de pièces.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 8</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s8">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 8</div><div class="h">De combien le coût augmente-t-il ?</div></div><div class="consigne"><div class="tt">Consigne</div><p>Crédits en cours : prêt auto 385 €/mois (32 échéances) · renouvelable 210 € (36) · crédit travaux 245 € (42) · prêt personnel 240 € (24) — soit 1 080 €/mois.<br>Opération : capital 34 905 € (indemnités 185 €, frais de dossier 950 €, commission 1 730 € compris) · 144 mois · mensualité 338,82 €.</p></div><div class="cas" data-case="s8_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">De combien la mensualité baisse-t-elle ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s8_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s8x1"><p>1 080 − 338,82 = <b>741,18 €</b>, soit 69 % de moins.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s8_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Combien le foyer paie-t-il encore sur ses crédits en cours ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s8_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s8x2"><p>385 × 32 + 210 × 36 + 245 × 42 + 240 × 24 = 12 320 + 7 560 + 10 290 + 5 760 = <b>35 930 €</b>.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s8_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Combien paiera-t-il au total après l'opération, et de combien le coût augmente-t-il ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s8_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s8x3"><p>338,82 × 144 = <b>48 790 €</b> ; hausse : 48 790 − 35 930 = <b>12 860 €</b>. C'est l'allongement de 42 à 144 mois, avec les frais et la commission, qui produit l'écart.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s8_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Comment présentez-vous ces deux chiffres au client ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s8_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s8x4"><p>« Votre mensualité baisse de 741 €, et au total vous paierez 12 860 € de plus. » Les deux chiffres dans la même phrase. <i>Pour un foyer dont le reste à vivre est intenable, cela peut rester la bonne solution : le coût n'est pas l'unique critère, mais il doit être connu.</i></p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><details class="bloc"><summary>1 · Le coût réel</summary><div class="in annot" data-z="s8m1"><div class="duo"><div><div class="h">Ce que le client voit</div>Une mensualité qui <b>baisse</b>, parfois de moitié.</div><div><div class="h">Ce qu'il ne voit pas</div>La baisse vient presque toujours de l'<b>allongement de la durée</b> — qui <b>augmente le coût total</b>.</div></div>
+<table><thead><tr><th>Poste de coût</th><th>À anticiper</th></tr></thead><tbody>
+<tr><td><b>Indemnités de remboursement anticipé</b></td><td>Des prêts rachetés. Crédit immobilier : <b>le plus faible</b> de six mois d'intérêts et de 3 % du capital restant dû (art. R. 313-25, journée 7) — parfois nulles</td></tr>
+<tr><td><b>Frais de dossier</b></td><td>Du nouveau prêt</td></tr>
+<tr><td><b>Frais de garantie</b></td><td>Surtout si hypothèque — et penser à la <b>mainlevée</b></td></tr>
+<tr><td><b>Commission de l'intermédiaire</b></td><td>À <b>annoncer</b>, pas à laisser découvrir</td></tr>
+<tr><td><b>Assurance emprunteur</b></td><td>Du nouveau prêt</td></tr>
+</tbody></table>
+<div class="enc ci"><span class="t">LE TAEG ET L'USURE</span><p>Le TAEG de l'opération — frais, garantie, commission et assurance exigée compris — se compare au <b>seuil de l'usure de sa catégorie</b> : celle du crédit immobilier si le régime est immobilier. Le seuil change chaque trimestre (Banque de France). <b>Un dossier utile au client peut être impossible à financer à ce prix.</b></p></div>
+<div class="enc ex"><span class="t">LA PHRASE À PRONONCER DEVANT LE CLIENT</span><p><b>« Votre mensualité baisse de tant, et au total vous paierez tant de plus. »</b> Les deux chiffres <b>dans la même phrase</b>. <i>Un regroupement plus coûteux peut rester la bonne solution pour un foyer dont le reste à vivre est intenable : le coût n'est pas l'unique critère, mais il doit être connu.</i></p></div></div></details><details class="bloc"><summary>2 · Le taux de transformation</summary><div class="in annot" data-z="s8m2"><div class="enc"><span class="t">UN INDICATEUR D'ACTIVITÉ, PAS UNE NOTION JURIDIQUE</span><p>Dans la pratique du courtage : le rapport entre les dossiers <b>étudiés</b> et les dossiers <b>financés</b>. Un taux faible signale une <b>mauvaise qualification en amont</b>. Qualifier tôt et honnêtement vaut mieux qu'instruire beaucoup. <i>Aucune définition normative relevée.</i></p></div></div></details></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s8_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s8_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s8_ex1"><span class="q">La baisse de mensualité vient presque toujours de l'allongement de la durée.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s8_ex2"><span class="q">Indemnités, frais, garantie, mainlevée, commission, assurance : le coût réel.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s8_ex3"><span class="q">Les deux chiffres dans la même phrase : la baisse et la hausse.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s8_ex4"><span class="q">Le TAEG de l'opération se compare à l'usure de sa catégorie.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#s7">← Séquence 7</a><a class="btn plein" href="#s9">Séquence 9 →</a></div>
+</section>
+
+<section class="page" id="p-s9" data-seq="s9">
+  <div class="bandeau"><div class="k">Séquence 9</div><h1>Atelier de synthèse — un dossier complet</h1></div>
+  <div class="onglets" role="tablist"><button type="button" data-t="cours">Le cours</button><button type="button" data-t="exo">Mise en situation</button><button type="button" data-t="memo">Fiche mémo</button><button type="button" data-t="moi">Mes notes</button></div>
+  <div class="tab" data-t="cours"><h2 class="ptitre">Le cours</h2><p class="aide-annot no-print">Sélectionnez un passage pour le surligner ou y ajouter une note. Cliquez sur un passage surligné pour le modifier.</p><article class="carte-cours" id="s9c1"><header class="ch"><div class="kick">Séquence 9</div><h3>Méthode</h3></header><div class="annot" data-z="s9c1"><p>Un dossier complet est remis aux binômes : une situation de client avec ses crédits en cours, ses revenus et ses charges.</p><p>Le dossier fait mobiliser <b>LES DEUX PARTIES</b> de la journée : les indicateurs de la matinée servent à juger la faisabilité de l'après-midi.</p></div></article><article class="carte-cours" id="s9c2"><header class="ch"><div class="kick">Séquence 9</div><h3>Clôture</h3></header><div class="annot" data-z="s9c2"><p>Ce que traitera la journée 10 : l'entretien, l'analyse, la balance bancaire, la situation contractuelle selon le régime matrimonial, et les études de cas.</p></div></article></div>
+  <div class="tab" data-t="exo"><h2 class="ptitre">Mise en situation n° 9</h2><div class="exo-barre no-print"><span class="exo-etat"></span><button type="button" class="btn discret refaire" data-seq="s9">↻ Refaire l'exercice</button></div><div class="mes-tete"><div class="k">Mise en situation n° 9</div><div class="h">Le dossier Vasseur</div></div><div class="consigne"><div class="tt">Consigne</div><p>M. et Mme Vasseur, deux enfants de 7 et 11 ans, revenus 3 900 €, maison estimée 245 000 €, aucun impayé. Crédits : prêt immobilier 690 €/mois (144 échéances, capital restant dû 89 040 €, taux 1,85 %) · auto 315 € · travaux 240 € · renouvelable 265 € · prêt personnel 220 €.<br>Opération : hypothèque sur la résidence principale · indemnités 824 € (immobilier) et 190 € (conso) · frais de dossier 1 400 € · garantie 1 800 € · commission 2 000 € · capital 125 419 € sur 240 mois · mensualité 773,30 €.</p></div><div class="cas" data-case="s9_1"><div class="ct"><span class="lettre">1</span><span class="tx">Question 1</span><span class="badge"></span></div><p class="enonce">Calculez le taux d'endettement et le reste à vivre actuels.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s9_1"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s9x1"><p>Mensualités : 1 730 €. Taux d'endettement : 1 730 ÷ 3 900 = <b>44,4 %</b>. Reste à vivre : <b>2 170 €</b>, soit 1 033 € par unité de consommation (2,1 UC).</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s9_2"><div class="ct"><span class="lettre">2</span><span class="tx">Question 2</span><span class="badge"></span></div><p class="enonce">Le regroupement est-il la bonne réponse ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s9_2"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s9x2"><p><b>Oui</b> : aucun impayé, reste à vivre positif, endettement élevé mais non compromis. Après opération : 19,8 % d'endettement et 3 127 € de reste à vivre.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s9_3"><div class="ct"><span class="lettre">3</span><span class="tx">Question 3</span><span class="badge"></span></div><p class="enonce">Quel régime s'applique ? Justifiez.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s9_3"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s9x3"><p><b>Crédit immobilier, par la garantie</b> (art. L. 314-12) : on ne calcule pas le seuil. Réflexion de dix jours, offre maintenue trente jours, usure du crédit immobilier. TAEG, frais et commission compris : environ 4,80 % hors assurance, 5,30 % avec une assurance de 0,30 % — sous le seuil de l'usure du 4e trimestre 2026 (5,40 %).</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s9_4"><div class="ct"><span class="lettre">4</span><span class="tx">Question 4</span><span class="badge"></span></div><p class="enonce">Vérifiez l'indemnité du prêt immobilier.</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s9_4"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s9x4"><p>Six mois d'intérêts : 89 040 × 1,85 % ÷ 2 = <b>824 €</b> ; 3 % du capital restant dû : 2 671 €. Le plus faible s'impose : <b>824 €</b>.</p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div><div class="cas" data-case="s9_5"><div class="ct"><span class="lettre">5</span><span class="tx">Question 5</span><span class="badge"></span></div><p class="enonce">Qu'expliquez-vous au client, et comment ?</p> <div class="zone"><label class="lab">Votre réponse</label><textarea class="rep" data-k="s9_5"></textarea></div><div class="actions"><button type="button" class="btn plein valider">Valider ma réponse et voir le corrigé</button></div> <div class="corrige"><div class="ra">Réponse attendue</div><div class="annot" data-z="s9x5"><p>La maison entre dans l'opération et peut être saisie. Le coût : il restait 133 935 € à payer ; l'opération représente 773,30 × 240 = 185 592 €, soit <b>51 657 € de plus</b>. La phrase : « votre mensualité baisse de 957 €, et au total vous paierez 51 657 € de plus ». <i>Une durée plus courte donnerait une mensualité plus élevée mais un coût moindre : c'est un arbitrage à présenter.</i></p></div><div class="auto"><span>Mon auto-évaluation :</span><button type="button" data-v="ok">J'avais trouvé</button><button type="button" data-v="partiel">En partie</button><button type="button" data-v="ko">À retravailler</button></div></div></div></div>
+  <div class="tab" data-t="memo"><h2 class="ptitre">Fiche mémo</h2><div class="no-print memo-outils"><button type="button" class="btn discret tout-ouvrir">Tout déplier</button></div><p class="carte">Cette séquence mobilise toutes les fiches mémo de la journée : reprenez celles des séquences 4, 6, 7 et 8.</p></div>
+  <div class="tab" data-t="moi"><h2 class="ptitre">Mes notes</h2> <div class="zone notes"><textarea data-k="s9_notes" placeholder="Vos notes libres sur cette séquence : ce que vous retenez, vos questions, vos exemples tirés de votre pratique…"></textarea></div> <div class="photos" data-k="s9_photos"></div> <h3>Les points clés — cochez ce que vous savez expliquer</h3><div class="exam"><label><input type="checkbox" data-k="s9_ex1"><span class="q">Deux calculs posés séparément : ratio et reste à vivre.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s9_ex2"><span class="q">Hypothèque : régime immobilier sans calcul de part.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s9_ex3"><span class="q">L'indemnité d'un prêt immobilier : le plus faible de six mois d'intérêts et de 3 % du capital restant dû.</span><span class="etat"></span></label><label><input type="checkbox" data-k="s9_ex4"><span class="q">Une durée plus courte : mensualité plus haute, coût moindre — un arbitrage à présenter.</span><span class="etat"></span></label></div></div>
+  <div class="suiv"><a class="btn discret" href="#s8">← Séquence 8</a><a class="btn plein" href="#annotations">Mes annotations →</a></div>
+</section>
+
+<section class="page" id="p-annotations">
+  <div class="bandeau"><div class="k">Toute la journée</div><h1>Mes annotations</h1><div class="s">Vos passages surlignés et vos notes, séquence par séquence</div></div>
+  <div class="liste-annot" id="listeAnnot"></div>
+</section>
+
+<section class="page" id="p-bilan">
+  <div class="bandeau"><div class="k">Toute la journée</div><h1>Mon bilan de révision</h1><div class="s">Où vous en êtes, et ce qu'il vous reste à retravailler</div></div>
+  <div class="bilan-grille" id="bilanGrille"></div>
+  <h2><span class="pastille">À reprendre</span> Ce qu'il vous reste à retravailler</h2>
+  <div class="carte" id="aRevoir"></div>
+  <h2><span class="pastille">Synthèse</span> Les huit phrases à retenir</h2>
+  <div class="carte synthese annot" data-z="bilanSynth"><ol><li>La durée d'un crédit suit la durée de vie de ce qu'il finance : c'est pourquoi un regroupement qui allonge la durée coûte davantage.</li><li>Pour un professionnel, une seule question : l'argent va-t-il revenir tout seul, et quand ? Et jamais les délais du crédit aux particuliers.</li><li>On compare des coûts totaux, jamais des taux affichés : le TAEG intègre tout ce qui conditionne l'octroi.</li><li>Le taux d'endettement est un ratio aveugle au revenu ; le reste à vivre, un montant à lire selon la composition du foyer. Il faut les deux.</li><li>Le regroupement n'est pas une procédure de surendettement : quand la situation est compromise, on oriente.</li><li>La garantie hypothécaire d'abord, le seuil de 60 % ensuite — et le seuil se calcule sur le montant total de l'opération, coûts compris.</li><li>Le rachat hypothécaire fait entrer le logement dans l'opération : le client doit pouvoir reformuler ce qu'il risque.</li><li>« Votre mensualité baisse de tant, et au total vous paierez tant de plus » : les deux chiffres dans la même phrase.</li></ol></div>
+  <h2><span class="pastille">Moi</span> Ce que je retiens de la journée</h2>
+  <div class="zone notes"><textarea data-k="bilan_retiens" placeholder="Les trois idées que vous retenez, et la question que vous voulez poser à votre formateur…"></textarea></div>
+  <h2><span class="pastille">Conserver</span> Garder mon travail</h2>
+  <div class="carte">
+    <p><b>Télécharger ma sauvegarde</b> : un petit fichier que vous rechargez plus tard, ici ou sur un autre ordinateur, avec « Reprendre une sauvegarde ». Il contient tout : réponses, corrigés validés, auto-évaluations, surlignages, notes et photos.</p>
+    <p><b>Enregistrer en PDF</b> : la fenêtre d'impression s'ouvre ; choisissez « Enregistrer au format PDF » comme imprimante. Le PDF reprend le cours avec vos surlignages et vos notes, vos réponses et les corrigés des exercices validés.</p>
+    <div class="suiv" style="margin-top:12px;justify-content:flex-start"><button class="btn" type="button" data-act="export">⬇ Télécharger ma sauvegarde</button><button class="btn plein" type="button" data-act="print">Enregistrer en PDF</button></div>
+  </div>
+</section>
+
+<footer class="pied">TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</main>
+
+<div id="hlBar" role="toolbar" aria-label="Surligner">
+  <button type="button" class="sw c1" data-c="1" title="Surligner en jaune"></button>
+  <button type="button" class="sw c2" data-c="2" title="Surligner en vert"></button>
+  <button type="button" class="sw c3" data-c="3" title="Surligner en rose"></button>
+  <button type="button" class="sw c4" data-c="4" title="Surligner en bleu"></button>
+  <button type="button" class="nt" data-c="note" title="Surligner et ajouter une note">✎ Note</button>
+</div>
+<div id="hlPop">
+  <div class="ex"></div>
+  <textarea placeholder="Votre note sur ce passage…"></textarea>
+  <div class="row">
+    <span class="sw c1" data-c="1"></span><span class="sw c2" data-c="2"></span><span class="sw c3" data-c="3"></span><span class="sw c4" data-c="4"></span>
+    <button type="button" class="sup">Retirer</button>
+    <button type="button" class="fermer">OK</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var CLE="tmk_iobsp_b2_j8_revision_v1", LIVRET="IOBSP-B2-J8-REVISION";
+var SEQS=["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"];
+var TITRES={"s1": "Les crédits aux particuliers", "s2": "Les crédits aux professionnels", "s3": "Composantes et TAEG", "s4": "Endettement et reste à vivre", "s5": "Ce qu'est un regroupement", "s6": "Le régime applicable", "s7": "Le rachat hypothécaire", "s8": "Le coût réel", "s9": "Le dossier complet"};
+var ONGLETS={cours:"Le cours",exo:"Mise en situation",memo:"Fiche mémo",moi:"Mes notes"};
+function neuf(){return {v:1,champs:{},valide:{},auto:{},essais:{},hl:[],photos:{},maj:null};}
+var etat=neuf(), stockageOK=true;
+
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on");},2600);}
+function seqDe(z){var m=/^(s\d)/.exec(z);return m?m[1]:"bilan";}
+
+/* ================= Construction ================= */
+$$(".photos").forEach(function(p){
+  p.innerHTML='<div class="tt">📷 Joindre une photo de mon travail</div><div class="aide">Photo d\'une feuille, d\'un schéma, d\'une page de cahier. Elle reste dans votre livret et votre sauvegarde ; elle n\'est envoyée à personne. 4 photos au plus.</div><label class="btn no-print" style="display:inline-block">Choisir une photo<input type="file" accept="image/*" hidden></label><div class="vignettes"></div>';
+  p.querySelector("input").addEventListener("change",function(e){ajouterPhotos(p.dataset.k,e.target.files);e.target.value="";});
+});
+$$("textarea").forEach(function(t){if(t.closest("#hlPop"))return;var c=document.createElement("div");c.className="print-copy";t.parentNode.insertBefore(c,t.nextSibling);});
+
+/* ================= Sauvegarde ================= */
+function lire(){
+  try{var s=localStorage.getItem(CLE);if(s){var o=JSON.parse(s);if(o&&o.champs)etat=Object.assign(neuf(),o);}}
+  catch(e){stockageOK=false;}
+}
+function sauver(){
+  etat.maj=new Date().toISOString();
+  try{localStorage.setItem(CLE,JSON.stringify(etat));stockageOK=true;majStatut();}
+  catch(e){stockageOK=false;majStatut(true);}
+}
+function majStatut(quota){
+  var s=$("#status");
+  if(quota){s.innerHTML='<span style="color:#B3261E">Espace du navigateur plein : retirez une photo ou téléchargez votre sauvegarde.</span>';return;}
+  if(!stockageOK){s.innerHTML='<span style="color:#B3261E">Ce navigateur n\'enregistre pas automatiquement : pensez à télécharger votre sauvegarde.</span>';return;}
+  if(etat.maj){var d=new Date(etat.maj);s.innerHTML='<b>✓ Enregistré</b> dans ce navigateur à '+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'.';}
+}
+var timer;function planifier(){clearTimeout(timer);timer=setTimeout(sauver,400);}
+
+function remplir(){
+  $$("[data-k]").forEach(function(el){
+    if(el.classList.contains("photos"))return;
+    var v=etat.champs[el.dataset.k];
+    if(el.type==="checkbox"||el.type==="radio")el.checked=!!v; else el.value=(v==null?"":v);
+  });
+  $$(".photos").forEach(function(p){rendrePhotos(p.dataset.k);});
+  $$(".cas").forEach(majCas);
+  rendreTousHL();
+  majTout();
+}
+function surSaisie(e){
+  var el=e.target;if(!el.dataset||!el.dataset.k||el.type==="file")return;
+  if(el.type==="radio"){$$('input[type=radio][name="'+el.name+'"]').forEach(function(r){etat.champs[r.dataset.k]=r.checked;});}
+  else etat.champs[el.dataset.k]=(el.type==="checkbox")?el.checked:el.value;
+  majTout();planifier();
+}
+document.addEventListener("input",surSaisie);
+document.addEventListener("change",surSaisie);
+
+/* ================= Photos ================= */
+function ajouterPhotos(k,files){
+  var liste=etat.photos[k]=etat.photos[k]||[];
+  Array.prototype.slice.call(files).forEach(function(f){
+    if(liste.length>=4){toast("4 photos au plus.");return;}
+    if(!/^image\//.test(f.type)){toast("Seules les images sont acceptées.");return;}
+    var r=new FileReader();
+    r.onload=function(){var img=new Image();img.onload=function(){
+      var max=1400,sc=Math.min(1,max/Math.max(img.width,img.height));
+      var cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      liste.push({nom:f.name,data:cv.toDataURL("image/jpeg",0.72)});rendrePhotos(k);sauver();
+    };img.src=r.result;};
+    r.readAsDataURL(f);
+  });
+}
+function rendrePhotos(k){
+  var p=$('.photos[data-k="'+k+'"]');if(!p)return;
+  var box=p.querySelector(".vignettes");box.innerHTML="";
+  (etat.photos[k]||[]).forEach(function(ph,i){
+    var fig=document.createElement("figure"),im=document.createElement("img"),b=document.createElement("button");
+    im.src=ph.data;im.alt=ph.nom||"photo";b.type="button";b.textContent="✕";b.title="Retirer cette photo";
+    b.onclick=function(){etat.photos[k].splice(i,1);rendrePhotos(k);sauver();};
+    fig.appendChild(im);fig.appendChild(b);box.appendChild(fig);
+  });
+  p.classList.toggle("vide",!(etat.photos[k]||[]).length);
+}
+
+/* ================= Exercices ================= */
+function qcmJuste(c){
+  var bon=c.dataset.correct.split(",").map(Number);
+  return $$(".opt input",c).every(function(i){return i.checked===(bon.indexOf(+i.dataset.i)>-1);});
+}
+function majCas(c){
+  var k=c.dataset.case,v=!!etat.valide[k],a=etat.auto[k];
+  if(c.classList.contains("qcm")){
+    var bon=c.dataset.correct.split(",").map(Number);
+    $$(".opt",c).forEach(function(l){var i=l.querySelector("input"),ok=bon.indexOf(+i.dataset.i)>-1,m=l.querySelector(".marque");
+      l.classList.toggle("bonne",v&&ok);l.classList.toggle("faux",v&&i.checked&&!ok);
+      m.textContent=!v?"":ok?(i.checked?"✓ bonne réponse":"✓ bonne réponse, non cochée"):(i.checked?"✗ ne fallait pas cocher":"");});
+  }
+  c.classList.toggle("valide",v);
+  $$(".rep",c).forEach(function(f){f.disabled=v;});
+  $$(".auto button",c).forEach(function(b){b.classList.toggle("on",b.dataset.v===a);});
+  var bd=c.querySelector(".badge");
+  bd.className="badge"+(a?" "+a:(v?" val":""));
+  var q=c.classList.contains("qcm");
+  bd.textContent=q?(a==="ok"?"✓ Juste":a==="ko"?"✗ À retravailler":""):(a==="ok"?"✓ J'avais trouvé":a==="partiel"?"◐ En partie":a==="ko"?"✗ À retravailler":v?"Corrigé affiché":"");
+  $$("tr[data-attendu]",c).forEach(function(tr){
+    var att=tr.dataset.attendu,sel=etat.champs[tr.dataset.sel]||"",vd=tr.querySelector(".verdict");
+    if(!v){vd.textContent="";return;}
+    if(att==="En cours"){vd.className="verdict";vd.textContent=sel?"Vous aviez : "+sel:"";return;}
+    var ok=sel===att;vd.className="verdict "+(ok?"bon":"faux");vd.textContent=sel?(ok?"✓ comme vous":"✗ vous aviez : "+sel):"✗ non renseigné";
+  });
+  var sc=c.querySelector(".score");
+  if(sc){var rows=$$("tr[data-attendu]",c).filter(function(tr){return tr.dataset.attendu!=="En cours";});
+    var bons=rows.filter(function(tr){return (etat.champs[tr.dataset.sel]||"")===tr.dataset.attendu;}).length;
+    sc.textContent=v?("Vos classements : "+bons+" bon"+(bons>1?"s":"")+" sur "+rows.length+"."):"";}
+}
+function majExoBarre(seq){
+  var page=$("#p-"+seq),cas=$$(".cas",page),v=cas.filter(function(c){return etat.valide[c.dataset.case];}).length;
+  var n=etat.essais[seq]||0;
+  page.querySelector(".exo-etat").textContent="Questions corrigées : "+v+" sur "+cas.length+(n?" · exercice recommencé "+n+" fois":"");
+}
+$$(".cas").forEach(function(c){
+  c.querySelector(".valider").addEventListener("click",function(){
+    if(c.classList.contains("qcm")){
+      if(!$$(".rep",c).some(rempli)){toast("Cochez d'abord votre réponse.");return;}
+      etat.valide[c.dataset.case]=true;etat.auto[c.dataset.case]=qcmJuste(c)?"ok":"ko";majCas(c);majTout();sauver();return;
+    }
+    var vides=$$(".rep",c).filter(function(f){return !String(f.value||"").trim();});
+    if(vides.length===$$(".rep",c).length){toast("Rédigez d'abord votre réponse.");return;}
+    if(vides.length&&!confirm("Une partie de votre réponse est vide. Valider quand même ? Vos réponses seront figées."))return;
+    etat.valide[c.dataset.case]=true;majCas(c);majTout();sauver();
+    c.querySelector(".corrige").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $$(".auto button",c).forEach(function(b){b.addEventListener("click",function(){
+    etat.auto[c.dataset.case]=b.dataset.v;majCas(c);majTout();sauver();
+  });});
+});
+$$(".refaire").forEach(function(b){b.addEventListener("click",function(){
+  var seq=b.dataset.seq;
+  if(!confirm("Refaire l'exercice ? Vos réponses et vos auto-évaluations de cette mise en situation seront effacées. Vos surlignages dans les corrigés sont conservés."))return;
+  $$("#p-"+seq+" .cas").forEach(function(c){
+    var k=c.dataset.case;delete etat.valide[k];delete etat.auto[k];
+    $$(".rep",c).forEach(function(f){delete etat.champs[f.dataset.k];if(f.type==="checkbox"||f.type==="radio")f.checked=false;else f.value="";});
+    majCas(c);
+  });
+  etat.essais[seq]=(etat.essais[seq]||0)+1;majTout();sauver();window.scrollTo(0,0);toast("Exercice remis à zéro.");
+});});
+
+/* ================= Surlignage et notes ================= */
+function textNodes(zone){
+  var w=document.createTreeWalker(zone,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode;
+    if(p.closest(".outil,textarea,select,button,input,.no-annot"))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var out=[],n;while((n=w.nextNode()))out.push(n);return out;
+}
+function offsetDe(zone,cont,off){
+  var nodes=textNodes(zone),acc=0,r=document.createRange();
+  for(var i=0;i<nodes.length;i++){
+    var t=nodes[i];
+    if(t===cont)return acc+off;
+    if(cont.nodeType!==3){r.setStart(cont,off);r.collapse(true);try{if(r.comparePoint(t,0)>=0)return acc;}catch(e){}}
+    acc+=t.data.length;
+  }
+  return acc;
+}
+function appliquer(zone,h){
+  var nodes=textNodes(zone),acc=0;
+  nodes.forEach(function(t){
+    var len=t.data.length,a=Math.max(h.s,acc),b=Math.min(h.e,acc+len);
+    if(b>a&&t.data.slice(a-acc,b-acc).trim().length){
+      var mid=t;if(a-acc>0)mid=t.splitText(a-acc);
+      if(b-a<mid.data.length)mid.splitText(b-a);
+      var m=document.createElement("mark");m.className="hl c"+h.c;m.dataset.h=h.id;
+      if(h.note)m.setAttribute("data-note",h.note);
+      mid.parentNode.insertBefore(m,mid);m.appendChild(mid);
+    }
+    acc+=len;
+  });
+}
+function rendreZone(zone){
+  $$("mark.hl",zone).forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);});
+  zone.normalize();
+  etat.hl.filter(function(h){return h.z===zone.dataset.z;}).sort(function(a,b){return a.s-b.s;}).forEach(function(h){appliquer(zone,h);});
+}
+function rendreTousHL(){$$(".annot").forEach(rendreZone);majAnnotations();}
+
+var bar=$("#hlBar"),pop=$("#hlPop"),selCourante=null,hlOuvert=null;
+function cacherBar(){bar.classList.remove("on");selCourante=null;}
+function analyserSelection(){
+  var sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount){cacherBar();return;}
+  var r=sel.getRangeAt(0);
+  var za=(r.startContainer.nodeType===3?r.startContainer.parentNode:r.startContainer).closest(".annot");
+  var zb=(r.endContainer.nodeType===3?r.endContainer.parentNode:r.endContainer).closest(".annot");
+  if(!za||za!==zb||!za.offsetParent){cacherBar();return;}
+  var s=offsetDe(za,r.startContainer,r.startOffset),e=offsetDe(za,r.endContainer,r.endOffset);
+  var txt=(function(){var nodes=textNodes(za),acc=0,out="",last=null;nodes.forEach(function(t){var a=Math.max(s,acc),b=Math.min(e,acc+t.data.length);
+    if(b>a){var bl=t.parentNode.closest("td,th,li,p,div");if(last&&bl!==last&&!/\s$/.test(out))out+=" ";out+=t.data.slice(a-acc,b-acc);last=bl;}acc+=t.data.length;});return out.replace(/\s+/g," ").trim();})();
+  if(e<=s||!txt){cacherBar();return;}
+  selCourante={z:za.dataset.z,s:s,e:e,txt:txt.slice(0,400)};
+  var rc=r.getBoundingClientRect();
+  bar.classList.add("on");
+  var x=rc.left+window.scrollX+rc.width/2-bar.offsetWidth/2;
+  bar.style.left=Math.max(8,Math.min(x,document.documentElement.clientWidth-bar.offsetWidth-8))+"px";
+  bar.style.top=(rc.top+window.scrollY-bar.offsetHeight-8)+"px";
+}
+var selTimer;
+document.addEventListener("selectionchange",function(){clearTimeout(selTimer);selTimer=setTimeout(analyserSelection,250);});
+bar.addEventListener("mousedown",function(e){e.preventDefault();});
+$$("#hlBar button").forEach(function(b){b.addEventListener("click",function(ev){
+  ev.stopPropagation();
+  if(!selCourante)return;
+  var note=b.dataset.c==="note";
+  var h={id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),z:selCourante.z,s:selCourante.s,e:selCourante.e,c:note?1:+b.dataset.c,txt:selCourante.txt,note:"",d:new Date().toISOString()};
+  etat.hl.push(h);
+  var zone=$('.annot[data-z="'+h.z+'"]');rendreZone(zone);
+  window.getSelection().removeAllRanges();cacherBar();sauver();majAnnotations();majTout();
+  if(note){var m=$('mark.hl[data-h="'+h.id+'"]');if(m)ouvrirPop(h,m);}
+});});
+function ouvrirPop(h,m){
+  hlOuvert=h;
+  pop.querySelector(".ex").textContent="« "+h.txt+" »";
+  pop.querySelector("textarea").value=h.note||"";
+  $$("#hlPop .sw").forEach(function(s){s.classList.toggle("on",+s.dataset.c===h.c);});
+  pop.classList.add("on");
+  var rc=m.getBoundingClientRect();
+  var x=rc.left+window.scrollX;pop.style.left=Math.max(8,Math.min(x,document.documentElement.clientWidth-pop.offsetWidth-8))+"px";
+  pop.style.top=(rc.bottom+window.scrollY+6)+"px";
+  setTimeout(function(){pop.querySelector("textarea").focus();},30);
+}
+function fermerPop(){
+  if(!hlOuvert)return;
+  pop.classList.remove("on");
+  var zone=$('.annot[data-z="'+hlOuvert.z+'"]');if(zone)rendreZone(zone);
+  hlOuvert=null;sauver();majAnnotations();
+}
+document.addEventListener("click",function(e){
+  var m=e.target.closest&&e.target.closest("mark.hl");
+  if(m&&!window.getSelection().toString()){
+    var h=etat.hl.filter(function(x){return x.id===m.dataset.h;})[0];
+    if(h){if(hlOuvert&&hlOuvert!==h)fermerPop();ouvrirPop(h,m);e.stopPropagation();return;}
+  }
+  if(hlOuvert&&!pop.contains(e.target))fermerPop();
+});
+pop.querySelector("textarea").addEventListener("input",function(e){e.stopPropagation();if(hlOuvert){hlOuvert.note=this.value;planifier();}});
+$$("#hlPop .sw").forEach(function(s){s.addEventListener("click",function(ev){ev.stopPropagation();
+  if(!hlOuvert)return;hlOuvert.c=+s.dataset.c;$$("#hlPop .sw").forEach(function(x){x.classList.toggle("on",x===s);});
+  var zone=$('.annot[data-z="'+hlOuvert.z+'"]');rendreZone(zone);sauver();majAnnotations();
+});});
+pop.querySelector(".sup").addEventListener("click",function(){
+  if(!hlOuvert)return;var z=hlOuvert.z;
+  etat.hl=etat.hl.filter(function(x){return x!==hlOuvert;});hlOuvert=null;pop.classList.remove("on");
+  rendreZone($('.annot[data-z="'+z+'"]'));sauver();majAnnotations();majTout();
+});
+pop.querySelector(".fermer").addEventListener("click",fermerPop);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){fermerPop();cacherBar();}});
+
+function ongletDeZone(z){if(/c\d+$/.test(z))return "cours";if(/m\d+$/.test(z))return "memo";if(/x\w+$/.test(z))return "exo";return null;}
+function majAnnotations(){
+  var box=$("#listeAnnot"),html="",n=etat.hl.length;
+  $("#nbAnnot").textContent=n?n:"";
+  if(!n){box.innerHTML='<p class="vide-msg">Vous n\'avez encore rien surligné. Dans le cours, la fiche mémo ou un corrigé, sélectionnez un passage : une barre apparaît pour le surligner ou y ajouter une note.</p>';return;}
+  var ordre=SEQS.concat(["bilan"]);
+  ordre.forEach(function(seq){
+    var l=etat.hl.filter(function(h){return seqDe(h.z)===seq;});
+    if(!l.length)return;
+    html+="<h3>"+(seq==="bilan"?"Synthèse de la journée":"Séquence "+seq.slice(1)+" — "+TITRES[seq])+"</h3>";
+    l.sort(function(a,b){return a.z<b.z?-1:a.z>b.z?1:a.s-b.s;}).forEach(function(h){
+      var o=ongletDeZone(h.z);
+      html+='<div class="item c'+h.c+'"><div class="ex">« '+esc(h.txt)+' »</div>'+(h.note?'<div class="nt">✎ '+esc(h.note)+'</div>':'')+
+        '<span class="lien" data-go="'+h.id+'">Voir dans '+(o?("« "+ONGLETS[o]+" »"):"la synthèse")+'</span></div>';
+    });
+  });
+  box.innerHTML=html;
+  $$(".lien",box).forEach(function(a){a.onclick=function(){allerVers(a.dataset.go);};});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function allerVers(id){
+  var h=etat.hl.filter(function(x){return x.id===id;})[0];if(!h)return;
+  var seq=seqDe(h.z),o=ongletDeZone(h.z);
+  location.hash=seq==="bilan"?"#bilan":"#"+seq+"/"+o;
+  setTimeout(function(){
+    var m=$('mark.hl[data-h="'+id+'"]');if(!m)return;
+    var d=m.closest("details");if(d)d.open=true;
+    m.scrollIntoView({behavior:"smooth",block:"center"});m.classList.add("flash");setTimeout(function(){m.classList.remove("flash");},1800);
+  },120);
+}
+
+/* ================= Progression et bilan ================= */
+function rempli(el){return (el.type==="checkbox"||el.type==="radio")?el.checked:String(el.value||"").trim().length>0;}
+function compte(seq){
+  var page=$("#p-"+seq),cas=$$(".cas",page),exs=$$(".exam input",page);
+  var v=cas.filter(function(c){return etat.valide[c.dataset.case];}).length;
+  var au={ok:0,partiel:0,ko:0};cas.forEach(function(c){var a=etat.auto[c.dataset.case];if(a)au[a]++;});
+  var x=exs.filter(rempli).length;
+  var hl=etat.hl.filter(function(h){return seqDe(h.z)===seq;}).length;
+  return {v:v,vt:cas.length,x:x,xt:exs.length,au:au,hl:hl,f:v+x,t:cas.length+exs.length};
+}
+function majTout(){
+  var F=0,T=0,V=0,VT=0,X=0,XT=0;
+  SEQS.forEach(function(s){
+    var c=compte(s);F+=c.f;T+=c.t;V+=c.v;VT+=c.vt;X+=c.x;XT+=c.xt;
+    var pc=c.t?Math.round(100*c.f/c.t):0,el=$('#nav a[data-p="'+s+'"] .p');
+    el.textContent=pc+" %";el.classList.toggle("full",pc===100);
+    majExoBarre(s);
+    var p=$("#p-"+s);
+    p.querySelector('.onglets [data-t="exo"]').innerHTML="Mise en situation<span class='cpt'>"+c.v+"/"+c.vt+"</span>";
+    p.querySelector('.onglets [data-t="moi"]').innerHTML="Mes notes<span class='cpt'>"+c.x+"/"+c.xt+"</span>";
+  });
+  var pct=T?Math.round(100*F/T):0;
+  $("#pctTotal").textContent=pct+" %";$("#barTotal").style.width=pct+"%";
+  $("#detailTotal").textContent=V+"/"+VT+" questions corrigées · "+X+"/"+XT+" points d'examen";
+  $$("textarea").forEach(function(t){t.classList.toggle("rempli",rempli(t));});
+  $$(".exam label").forEach(function(l){l.querySelector(".etat").textContent=l.querySelector("input").checked?"Je sais l'expliquer":"À revoir";});
+  majBilan();
+}
+function majBilan(){
+  var g=$("#bilanGrille");g.innerHTML="";
+  SEQS.forEach(function(s,i){
+    var c=compte(s),pc=c.t?Math.round(100*c.f/c.t):0,d=document.createElement("div");
+    d.innerHTML='<div class="n">Séquence '+(i+1)+'</div><div class="t"></div><div class="mini"><i style="width:'+pc+'%"></i></div><div class="c">'+c.v+'/'+c.vt+' questions corrigées · '+c.x+'/'+c.xt+' points d\'examen<br>Auto-évaluation : '+c.au.ok+' ✓ · '+c.au.partiel+' ◐ · '+c.au.ko+' ✗ · '+c.hl+' annotation'+(c.hl>1?'s':'')+'</div>';
+    d.querySelector(".t").textContent=TITRES[s];g.appendChild(d);
+  });
+  var html="",n=0;
+  SEQS.forEach(function(s,i){
+    var page=$("#p-"+s),items=[];
+    $$(".cas",page).forEach(function(c){
+      var a=etat.auto[c.dataset.case],t=c.querySelector(".ct .tx").textContent;
+      if(a==="ko"||a==="partiel")items.push('<li><b>'+(a==="ko"?"À retravailler":"En partie")+'</b> — '+ONGLETS.exo.toLowerCase()+' : '+esc(t)+'</li>');
+      else if(!etat.valide[c.dataset.case])items.push('<li>Pas encore fait — '+ONGLETS.exo.toLowerCase()+' : '+esc(t)+'</li>');
+    });
+    $$(".exam label",page).forEach(function(l){if(!l.querySelector("input").checked)items.push("<li>Point d'examen : "+l.querySelector(".q").innerHTML+"</li>");});
+    if(items.length){n+=items.length;html+='<p style="margin:10px 0 4px"><a href="#'+s+'" style="color:#5E1349;font-weight:700">Séquence '+(i+1)+' — '+TITRES[s]+'</a></p><ul>'+items.join("")+'</ul>';}
+  });
+  $("#aRevoir").innerHTML=n?html:"<p><b>Tout est fait, et rien n'est à retravailler.</b> Relisez les fiches mémo la veille de l'épreuve.</p>";
+}
+
+/* ================= Navigation ================= */
+function aller(){
+  var h=(location.hash||"#accueil").slice(1).split("/"),p=h[0],o=h[1];
+  if(!$("#p-"+p))p="accueil";
+  $$(".page").forEach(function(x){x.classList.toggle("on",x.id==="p-"+p);});
+  $$("#nav a").forEach(function(a){a.classList.toggle("on",a.dataset.p===p);});
+  var page=$("#p-"+p);
+  if(page.querySelector(".onglets")){
+    o=ONGLETS[o]?o:(etat.champs["_onglet_"+p]||"cours");
+    $$(".onglets button",page).forEach(function(b){b.classList.toggle("on",b.dataset.t===o);});
+    $$(".tab",page).forEach(function(t){t.classList.toggle("on",t.dataset.t===o);});
+  }
+  document.body.classList.remove("menu");cacherBar();if(hlOuvert)fermerPop();
+  window.scrollTo(0,0);
+}
+$$(".onglets button").forEach(function(b){b.addEventListener("click",function(){
+  var p=b.closest(".page").dataset.seq;etat.champs["_onglet_"+p]=b.dataset.t;planifier();
+  location.hash="#"+p+"/"+b.dataset.t;
+});});
+$$(".tout-ouvrir").forEach(function(b){b.addEventListener("click",function(){
+  var ds=$$("details",b.closest(".tab")),tous=ds.every(function(d){return d.open;});
+  ds.forEach(function(d){d.open=!tous;});b.textContent=tous?"Tout déplier":"Tout replier";
+});});
+window.addEventListener("hashchange",aller);
+$("#menuBtn").onclick=function(){document.body.classList.toggle("menu");};
+
+/* ================= Export, import, effacement ================= */
+function nomFichier(){
+  var n=(etat.champs.identite_nom||"").trim().replace(/[^A-Za-zÀ-ÿ0-9]+/g,"_").replace(/^_|_$/g,"");
+  return "Revision_IOBSP_J8"+(n?"_"+n:"")+"_"+new Date().toISOString().slice(0,10)+".json";
+}
+function exporter(){
+  etat.maj=new Date().toISOString();
+  var blob=new Blob([JSON.stringify(Object.assign({livret:LIVRET},etat))],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nomFichier();
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  toast("Sauvegarde téléchargée : "+a.download);
+}
+$("#btnExport").onclick=exporter;
+$("#btnImport").onclick=function(){$("#fileImport").click();};
+$("#fileImport").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){
+    try{var o=JSON.parse(r.result);if(o.livret!==LIVRET||!o.champs)throw 0;
+      if(!confirm("Remplacer le contenu actuel du livret par cette sauvegarde ?"))return;
+      delete o.livret;etat=Object.assign(neuf(),o);sauver();remplir();aller();toast("Sauvegarde rechargée.");
+    }catch(err){toast("Ce fichier n'est pas une sauvegarde de ce livret.");}
+  };
+  r.readAsText(f);e.target.value="";
+});
+$("#btnReset").onclick=function(){
+  if(!confirm("Effacer tout votre travail de ce navigateur (réponses, notes, surlignages, photos) ? Téléchargez votre sauvegarde avant si vous voulez le conserver."))return;
+  try{localStorage.removeItem(CLE);}catch(e){}
+  etat=neuf();remplir();$("#status").textContent="Données effacées de ce navigateur.";
+};
+
+/* ================= Impression ================= */
+function preparerImpression(){
+  fermerPop();cacherBar();
+  $$("textarea").forEach(function(t){
+    var c=t.nextElementSibling;if(!c||!c.classList.contains("print-copy"))return;
+    var v=String(t.value||"").trim();c.textContent=v||"(pas de réponse)";c.classList.toggle("vide",!v);
+  });
+  $$(".bloc-print").forEach(function(x){x.remove();});
+  $$("details.bloc").forEach(function(d){
+    var c=document.createElement("div");c.className="bloc-print";
+    var h=document.createElement("h3");h.textContent=d.querySelector("summary").textContent;c.appendChild(h);
+    var corps=d.querySelector(".in").cloneNode(true);
+    $$(".outil",corps).forEach(function(o){o.remove();});
+    $$("[id]",corps).forEach(function(o){o.removeAttribute("id");});
+    c.appendChild(corps);d.parentNode.insertBefore(c,d.nextSibling);
+  });
+  var nom=(etat.champs.identite_nom||"").trim();
+  $("#printNom").textContent=(nom?nom+" · ":"")+"édité le "+new Date().toLocaleDateString("fr-FR");
+}
+window.addEventListener("beforeprint",preparerImpression);
+function imprimer(){preparerImpression();setTimeout(function(){window.print();},50);}
+$("#btnPrint").onclick=imprimer;
+$$("[data-act]").forEach(function(b){b.onclick=function(){b.dataset.act==="print"?imprimer():exporter();};});
+
+/* ================= Outils de la fiche mémo ================= */
+function testerSeuils(){
+  var type=$("#ts_type").value,nb=+$("#ts_nb").value||0,mt=+$("#ts_mt").value||0;
+  var compl=$("#ts_compl").checked,dem=$("#ts_dem").checked,ge=$("#ts_ge").checked,res=$("#ts_res"),ok,msg;
+  var fmt=function(n){return n.toLocaleString("fr-FR");};
+  if(dem){ok=false;msg="<b>Pas de dispense.</b> Le recours au démarchage pour l'intermédiation rend IOBSP, sans considération de seuil ni de caractère complémentaire.";}
+  else if(type==="immo"){ok=false;msg="<b>Pas de dispense.</b> En crédit immobilier, regroupement de crédits et prêt viager hypothécaire, aucun seuil ne joue : une activité habituelle suffit.";}
+  else if(!compl){ok=false;msg="<b>La dispense de l'article R. 519-2, 1° ne s'applique pas.</b> Elle vise seulement l'intermédiation complémentaire aux biens ou services que l'on fournit.";}
+  else if(ge){ok=false;msg="<b>Pas de dispense.</b> À compter du 20 novembre 2026, la dispense ne bénéficie pas aux grandes entreprises pour le crédit à la consommation.";}
+  else if(type==="paiement"){ok=nb<=20;msg=ok?"<b>Dispensé d'immatriculation.</b> "+fmt(nb)+" opération(s) : le seuil de 20 opérations par an n'est pas dépassé.":"<b>Dispense perdue.</b> "+fmt(nb)+" opérations : le seuil de 20 opérations par an est dépassé.";}
+  else{var sN=type==="fract"?1000:20,sM=type==="fract"?500000:200000,dN=nb>sN,dM=mt>sM;ok=!(dN&&dM);
+    msg=(ok?"<b>Dispensé d'immatriculation.</b> ":"<b>Dispense perdue.</b> ")+"Nombre : "+fmt(nb)+(dN?" — dépasse ":" — ne dépasse pas ")+fmt(sN)+". Montant : "+fmt(mt)+" €"+(dM?" — dépasse ":" — ne dépasse pas ")+fmt(sM)+" €. "+(ok?(dN||dM?"Un seul seuil est dépassé : cela ne suffit pas, il faut dépasser les deux.":"Aucun seuil n'est dépassé."):"Les deux seuils sont dépassés.");}
+  msg+='<br><span style="font-size:13px;color:#8A7A85">Appréciation au 1er janvier, sur l\'année civile écoulée ; en cas de franchissement, six mois pour se mettre en conformité. Les seuils ne dispensent que de l\'immatriculation : les quatre critères de l\'article L. 519-1 restent la porte d\'entrée.</span>';
+  res.className="res "+(ok?"oui":"non");res.innerHTML=msg;
+}
+if($("#ts_type")){["ts_type","ts_nb","ts_mt","ts_compl","ts_dem","ts_ge"].forEach(function(id){$("#"+id).addEventListener("input",testerSeuils);$("#"+id).addEventListener("change",testerSeuils);});testerSeuils();}
+var CAT={
+  client:{t:"Courtier — COBSP",l:["Exclusivité : non","Capacité : niveau I (hors activité complémentaire)","RC professionnelle : obligatoire, à son nom","Association agréée : obligatoire","Clientèle propre : oui"]},
+  excl:{t:"Mandataire exclusif — MEOBSP",l:["Exclusivité : oui, par catégorie d'opérations — il doit l'annoncer au client","Capacité : niveau II (hors activité complémentaire)","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : dispensé","Clientèle propre : non"]},
+  nonexcl:{t:"Mandataire non exclusif — MOBSP",l:["Exclusivité : non — il compare les offres de ses mandants, pas le marché","Capacité : niveau I, comme le courtier (point d'examen)","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : dispensé","Clientèle propre : non"]},
+  c:{t:"Mandataire d'intermédiaire — MIOBSP, mandaté par un courtier",l:["Capacité : niveau I","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : obligatoire — le mandataire d'un courtier doit adhérer","Clientèle propre : non"]},
+  mn:{t:"Mandataire d'intermédiaire — MIOBSP, mandaté par un mandataire non exclusif",l:["Capacité : niveau I","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : dispensé","Clientèle propre : non"]},
+  me:{t:"Mandataire d'intermédiaire — MIOBSP, mandaté par un mandataire exclusif",l:["Capacité : niveau II","RC professionnelle : couverte par le mandant (art. L. 519-3-4)","Association agréée : dispensé","Clientèle propre : non"]}
+};
+function afficherCat(k){var c=CAT[k],r=$("#md_res");r.className="res oui";
+  r.innerHTML="<b>"+c.t+"</b><ul style='margin:6px 0 0'>"+c.l.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul><span style='font-size:13px;color:#8A7A85'>Garantie financière, pour toutes les catégories : dès que des fonds sont confiés, même à titre occasionnel.</span>";}
+$$("#md_q1 button").forEach(function(b){b.onclick=function(){
+  $$("#md_q1 button").forEach(function(x){x.classList.toggle("on",x===b);});$$("#md_q2 button").forEach(function(x){x.classList.remove("on");});
+  if(b.dataset.v==="interm"){$("#md_q2").style.display="flex";var r=$("#md_res");r.className="res";r.textContent="Qui est cet intermédiaire ? C'est lui qui fixe le niveau de capacité et l'obligation d'adhésion.";}
+  else{$("#md_q2").style.display="none";afficherCat(b.dataset.v);}
+};});
+$$("#md_q2 button").forEach(function(b){b.onclick=function(){$$("#md_q2 button").forEach(function(x){x.classList.toggle("on",x===b);});afficherCat(b.dataset.v);};});
+
+/* ================= Démarrage ================= */
+lire();remplir();aller();majStatut();
+})();
+</script>
+</body>
+</html>
