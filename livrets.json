@@ -60,6 +60,13 @@
       "titre": "Les assurances emprunteurs",
       "description": "Le cours des six séquences à annoter, les ateliers corrigés (dont le courrier Vasseur), les fiches mémo avec les avis du CCSF de 2026 et votre bilan.",
       "dossier": "J9_livret_revision/"
+    },
+    {
+      "id": "J10",
+      "journee": "Journée 10",
+      "titre": "Le regroupement de crédits en pratique",
+      "description": "Le cours des six séquences à annoter, les ateliers corrigés (information, entretien, balance, situation du foyer, trois dossiers), les fiches mémo et votre bilan.",
+      "dossier": "J10_livret_revision/"
     }
   ],
   "groupes": [
